@@ -12,6 +12,11 @@
   ],
   "redirects": [
     {
+      "source": "/pep",
+      "destination": "/app/pep",
+      "permanent": false
+    },
+    {
       "source": "/app/",
       "destination": "/app",
       "permanent": false

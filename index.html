@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Lite mode on Macs and other high-density screens: real cursor, no tilt/parallax, no heavy animated blur. Those effects made the mouse lag and scrolling stutter on Mac. */(function(){try{var n=navigator,mac=(n.userAgentData&&n.userAgentData.platform==='macOS')||/Mac/.test(n.platform||'')||/Macintosh/.test(n.userAgent);if(mac||window.devicePixelRatio>=2)document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistaa · AI-powered back office for ecommerce brands</title>
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
@@ -957,6 +958,15 @@ footer .glass-logo .logo-mark{width:32px;height:auto}
 .spot-q .w{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 .spot-q{animation:qfade .45s ease both}
 @keyframes qfade{from{opacity:0}to{opacity:1}}
+/* Lite mode (Mac / high-density screens), same calm set as phones */
+html.lite .pfx i{filter:none!important;animation:none!important;opacity:.5!important}
+html.lite .pfx i:nth-child(odd){background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 55%,transparent),transparent 100%)!important}
+html.lite .pfx i:nth-child(even){background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 50%,transparent),transparent 100%)!important}
+html.lite .bgfx .blob{filter:blur(50px);will-change:auto;translate:none!important}
+html.lite .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .cur-dot,html.lite .cur-ring{display:none!important}
+html.lite .tilt{transform:none!important}
+html.lite .tilt .glare{display:none}
 @media (min-width:641px){.spot-q{min-height:8.4em}}
 /* No sideways scrolling on any device (the globe canvas and wide strips stay inside the page) */
 html{overflow-x:clip}
@@ -1887,7 +1897,8 @@ addEventListener('pointermove',e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/
 ,{passive:true}
 );
 }
-if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+const LITE=document.documentElement.classList.contains('lite');
+if (!reduce && !LITE && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 document.querySelectorAll('.tilt').forEach(el=>{
 const max = el.classList.contains('console') ? 9 : 6;
 el.addEventListener('pointermove',e=>{
@@ -1938,11 +1949,11 @@ addEventListener('hashchange',()=>requestAnimationFrame(()=>{pinTops();stack();}
 if ('ResizeObserver' in window){ const ro=new ResizeObserver(()=>pinTops()); pages.forEach(pg=>ro.observe(pg)); }
 }
 const blobs=document.querySelectorAll('.bgfx .blob');
-if (!reduce){ addEventListener('scroll',()=>{ const y=scrollY; blobs.forEach((b,idx)=>{ b.style.translate = '0 ' + (-y*(.05+idx*.03)) + 'px'; }
+if (!reduce && !LITE){ addEventListener('scroll',()=>{ const y=scrollY; blobs.forEach((b,idx)=>{ b.style.translate = '0 ' + (-y*(.05+idx*.03)) + 'px'; }
 ); }
 ,{passive:true}
 ); }
-if (window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+if (!LITE && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 const dot=document.getElementById('curDot'), ring=document.getElementById('curRing');
 let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,shown=false;
 addEventListener('pointermove',e=>{

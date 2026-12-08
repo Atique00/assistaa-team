@@ -1044,7 +1044,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .bgfx{transform:translateZ(0);contain:strict}
 .bgfx .blob,.pfx i{animation:none!important;will-change:auto!important}
 .page{will-change:auto!important;contain:paint}
-.tilt{transform:none!important;will-change:auto!important}
+.tilt:not(.console){transform:none!important;will-change:auto!important}
+html.v-smooth .console.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)!important;will-change:transform!important}
 .cur-dot,.cur-ring{display:none!important}
 header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important}
 .rv{transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform .9s cubic-bezier(.25,.1,.25,1)!important}
@@ -1948,8 +1949,8 @@ addEventListener('pointermove',e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/
 );
 }
 const LITE=document.documentElement.classList.contains('lite');
-if (!reduce && !LITE && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-document.querySelectorAll('.tilt').forEach(el=>{
+if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+document.querySelectorAll('.console.tilt').forEach(el=>{
 const max = el.classList.contains('console') ? 9 : 6;
 el.addEventListener('pointermove',e=>{
 const r=el.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
@@ -2124,7 +2125,7 @@ msg.textContent = 'That didn\'t go through. Please try again in a minute.';
 }
 )();
 </script>
-<nav class="vswitch" aria-label="Design versions"><span>Design</span><a href="/1" aria-label="Design 1">1</a><a href="/2" aria-label="Design 2">2</a><a href="/3" aria-label="Design 3">3</a><a href="/4" aria-label="Design 4">4</a><a href="/5" class=on aria-label="Design 5">5</a><a href="/" aria-label="Current site">Live</a></nav>
+<nav class="vswitch" aria-label="Design versions"><span>Design</span><a href="/1" aria-label="Design 1">1</a><a href="/2" aria-label="Design 2">2</a><a href="/3" aria-label="Design 3">3</a><a href="/" aria-label="Current site">Live</a></nav>
 <script>
 /* Variants: pause the globe while it is off screen, so scrolling never pays for it. */
 (function(){var cv=document.getElementById('globe');if(!cv||!('IntersectionObserver' in window))return;

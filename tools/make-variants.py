@@ -82,7 +82,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .bgfx{transform:translateZ(0);contain:strict}
 .bgfx .blob,.pfx i{animation:none!important;will-change:auto!important}
 .page{will-change:auto!important;contain:paint}
-.tilt{transform:none!important;will-change:auto!important}
+.tilt:not(.console){transform:none!important;will-change:auto!important}
+html.v-smooth .console.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)!important;will-change:transform!important}
 .cur-dot,.cur-ring{display:none!important}
 header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important}
 .rv{transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform .9s cubic-bezier(.25,.1,.25,1)!important}
@@ -107,7 +108,7 @@ window.__globeRaf=function(f){if(vis)return _raf(f);parked=f;return 0;};})();
 
 def switcher(n):
     links = "".join(
-        f'<a href="/{i}"{" class=on" if i == n else ""} aria-label="Design {i}">{i}</a>' for i in (1, 2, 3, 4, 5)
+        f'<a href="/{i}"{" class=on" if i == n else ""} aria-label="Design {i}">{i}</a>' for i in (1, 2, 3)
     )
     return f'<nav class="vswitch" aria-label="Design versions"><span>Design</span>{links}<a href="/" aria-label="Current site">Live</a></nav>'
 
@@ -149,6 +150,8 @@ transform:skewY(-6deg);opacity:.9}}
 .btn-primary{{box-shadow:0 0 0 1px rgba({AUR_RGB},.5),0 14px 40px -14px rgba({AUR_RGB},.9)}}
 .stars{{color:{AUR}}}
 header.nav{{background:rgba(8,16,31,.66)!important}}
+.hero .cta .btn-ghost{{border:1.5px solid rgba({FROST_RGB},.6);background:rgba({FROST_RGB},.10);color:{FROST};box-shadow:inset 0 1px 0 rgba({FROST_RGB},.12)}}
+.hero .cta .btn-ghost:hover{{border-color:{AUR};background:rgba({AUR_RGB},.12);color:{FROST};transform:translateY(-2px)}}
 """
 
 # Light version: invert the dark palette into Frost White with night ink.
@@ -263,6 +266,9 @@ def build(n, write=True):
     if n == 3:
         s = s.replace('<section class="hero">', '<section class="hero">' + AURORA_SVG, 1)
     s = s.replace("<title>Assistaa · ", f"<title>Design {n} · Assistaa · ", 1)
+    # console card tilts with the mouse again (only the console: cheap, and it was missed)
+    s = s.replace("if (!reduce && !LITE && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.tilt')",
+                  "if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.console.tilt')", 1)
     # globe loop goes through the pausing helper
     s = s.replace("if (!reduce) requestAnimationFrame(frame);", "if (!reduce) (window.__globeRaf||requestAnimationFrame)(frame);", 1)
     # last stylesheet before </head> gets the variant CSS
@@ -410,16 +416,100 @@ def design3_logo(v3):
 """)
 
 
+def globe_parts():
+    raw = (ROOT / "tools" / "globe-section.html").read_text()
+    land = (ROOT / "tools" / "land-points.json").read_text().strip()
+    part = {}
+    for name in ("CSS", "SECTION", "HERO", "STAGE", "SCRIPT"):
+        m = re.search(r"<!--" + name + r"-->(.*?)(?=<!--[A-Z]+-->|\Z)", raw, flags=re.S)
+        part[name] = m.group(1).strip()
+    part["SECTION"] = part["SECTION"].replace("__STAGE__", part["STAGE"])
+    part["HERO"] = part["HERO"].replace("__STAGE__", part["STAGE"])
+    part["SCRIPT"] = part["SCRIPT"].replace("__LAND__", land)
+    return part
+
+
+def cut_block(s, start_marker, tag="div"):
+    """Remove the element that starts at start_marker (balanced by tag) and return (s_without, block)."""
+    i = s.index(start_marker)
+    depth, j = 0, i
+    pat = re.compile(r"<" + tag + r"\b|</" + tag + r">")
+    for m in pat.finditer(s, i):
+        depth += 1 if m.group(0).startswith("<" + tag) else -1
+        if depth == 0:
+            j = m.end()
+            break
+    return s[:i] + s[j:], s[i:j]
+
+
+def with_globe_css_js(s, g):
+    s = add_css(s, g["CSS"].replace("<style>", "").replace("</style>", ""))
+    return s.replace("</body>", g["SCRIPT"] + "\n</body>", 1)
+
+
+HOME_END = '</div>\n<div class="page pp pp-svc"'
+
+
+def layout_hero_globe(s):
+    """Option A (/1): globe in the hero where the console was; the Store X-Ray report right below the hero."""
+    g = globe_parts()
+    s = s.replace('<canvas id="globe" aria-hidden="true"></canvas>', "", 1)
+    # the console stays in the page (its script fills it) but is hidden; the globe takes its column
+    s = add_css(s, ".hero .console{display:none!important}")
+    # put the globe as the hero's second column
+    i = s.index('<div class="wrap hero-grid">')
+    end_hero = s.index("</section>", i)
+    k = s.rfind("</div>", i, end_hero)  # closes hero-grid
+    s = s[:k] + g["HERO"] + "\n" + s[k:]
+    s, xr = cut_block(s, '<section id="xray"', tag="section")
+    xr_page = '<div class="page pp pp-how" data-page="Store X-Ray"><div class="pfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n' + xr.replace('style="padding-top:0"', "", 1) + "\n</div>\n"
+    s = s.replace(HOME_END, "</div>\n" + xr_page + '<div class="page pp pp-svc"', 1)
+    return with_globe_css_js(s, g)
+
+
+def layout_globe_after_xray(s):
+    """Option B (/2): hero as before (console + background globe), full interactive globe right after the X-Ray report."""
+    g = globe_parts()
+    i = s.index('<section id="xray"')
+    j = s.index("</section>", i) + len("</section>")
+    s = s[:j] + "\n" + g["SECTION"] + s[j:]
+    return with_globe_css_js(s, g)
+
+
 def add_world_globe(s):
     """Design 3 / homepage: the hero globe becomes its own 'One team in Dhaka, stores in 16+ countries' section
     with real continents, client countries and sample work flowing in and out."""
-    import json
-    land = (ROOT / "tools" / "land-points.json").read_text().strip()
-    sec = (ROOT / "tools" / "globe-section.html").read_text().replace("__LAND__", land)
+    g = globe_parts()
     s = s.replace('<canvas id="globe" aria-hidden="true"></canvas>', "", 1)
-    anchor = '</div>\n<div class="page pp pp-svc"'
-    assert anchor in s, "globe anchor missing"
-    return s.replace(anchor, sec + "\n" + anchor, 1)
+    assert HOME_END in s, "globe anchor missing"
+    s = s.replace(HOME_END, g["SECTION"] + "\n" + HOME_END, 1)
+    return with_globe_css_js(s, g)
+
+
+NO_GOLD_HEX = {
+    "#FFC14A": "#7FE0FF", "#FFB43A": "#7FE0FF", "#FFD27A": "#BDEFFF", "#FFE29A": "#BDEFFF", "#FFF3C4": "#E6F8FF",
+    "#C7801C": "#0E6E7C", "#E88A00": "#2CC0FF", "#F59E0B": "#2CC0FF", "#E07B00": "#2CC0FF", "#C97F00": "#0A7CC4",
+    "#D9C49A": "#B9C5D4", "#1A1205": "#021019", "#1A1405": "#021019",
+    "#B6FF3B": "#7FE0FF", "#E8FFC9": "#E6F8FF", "#26331A": "#0A2639", "#5E7A3A": "#0E6E7C", "#0B1205": "#021019",
+}
+NO_GOLD_RGBA = [(r"255,\s*180,\s*58", "127,224,255"), (r"255,\s*176,\s*40", "127,224,255"),
+                (r"255,\s*170,\s*40", "127,224,255"), (r"182,\s*255,\s*59", "127,224,255")]
+
+
+def original_no_gold():
+    """/3: the site as it was before the redesign (cyan on navy), with the gold/amber and lime accents taken out."""
+    s = recolour(SRC, NO_GOLD_HEX, NO_GOLD_RGBA)
+    s = s.replace("<head>", "<head>\n" + PERF_HEAD, 1)
+    s = s.replace("<title>Assistaa · ", "<title>Design 3 · Assistaa · ", 1)
+    s = s.replace("if (!reduce && !LITE && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.tilt')",
+                  "if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.console.tilt')", 1)
+    s = s.replace("if (!reduce) requestAnimationFrame(frame);", "if (!reduce) (window.__globeRaf||requestAnimationFrame)(frame);", 1)
+    s = add_css(s, PERF_CSS + """
+.hero .cta .btn-ghost{border:1.5px solid rgba(220,232,245,.6);background:rgba(220,232,245,.10);color:#F3F6FA}
+.hero .cta .btn-ghost:hover{border-color:#2CC0FF;background:rgba(44,192,255,.12);transform:translateY(-2px)}
+.vswitch a.on{background:#2CC0FF!important;color:#021019!important}
+""")
+    return s.replace("</body>", switcher(3) + "\n" + PERF_JS + "\n</body>", 1)
 
 
 def homepage(v3):
@@ -430,10 +520,16 @@ def homepage(v3):
     print("wrote index.html (homepage = Design 3)", len(s))
 
 
-v = {n: build(n, write=False) for n in (1, 2, 3)}
-v[3] = add_world_globe(design3_logo(v[3]))
-v[4] = design4(v[2])
-v[5] = design5(v[1])
+# Dec 8 round 2: compare layouts of the Aurora design (current homepage look)
+base = {n: build(n, write=False) for n in (1, 2, 3)}
+aurora = design3_logo(base[3])
+v = {
+    1: layout_hero_globe(aurora),          # globe up in the hero, Store X-Ray report right below
+    2: layout_globe_after_xray(aurora),    # as before, interactive globe below the X-Ray report
+    3: original_no_gold(),                 # the original site, gold removed
+    4: design4(base[2]),                   # kept, not in the switcher
+    5: design5(base[1]),
+}
 for n in v:
     save(n, switcher_all(v[n], n))
-homepage(v[3])
+homepage(add_world_globe(aurora))

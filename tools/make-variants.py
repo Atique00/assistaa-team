@@ -546,7 +546,8 @@ hs.forEach(function(h){io.observe(h);});})();
 def homepage(v3):
     s = v3.replace('<meta name="robots" content="noindex,nofollow">\n', "", 1)
     s = s.replace("<title>Design 3 · ", "<title>", 1)
-    s = re.sub(r'<nav class="vswitch".*?</nav>\n?', "", s, count=1, flags=re.S)
+    s = re.sub(r'<nav class="vswitch[^"]*".*?</nav>\n?', "", s, count=1, flags=re.S)
+    s = re.sub(r"<title>Lights \d+ · ", "<title>", s, count=1)
     (ROOT / "index.html").write_text(s)
     print("wrote index.html (homepage = Design 3)", len(s))
 
@@ -560,9 +561,10 @@ LIGHTS = [
     ("Deep ocean", "#0E6E7C", "#0A3D66", ("#0E6E7C", "#0A3D66", "#0A2639"), .45, ""),
     ("Aurora", "#00AEEF", "#3DF5A6", ("#00AEEF", "#3DF5A6", "#0E6E7C"), .45, ""),
     ("Midnight clean", "#0091D4", "#0A3D66", ("#0A3D66", "#0A2639", "#0A2639"), .18, ".bgfx .b2,.bgfx .b3{display:none}"),
-    ("Top spotlight", "#00AEEF", "#00AEEF", ("#00AEEF", "#0A2639", "#0A2639"), .5,
-     ".pfx i:nth-child(n+2){display:none!important}.pfx i:nth-child(1){width:1200px!important;height:700px!important;top:-380px!important;left:50%!important;right:auto!important;margin-left:-600px}"
-     ".bgfx .b2,.bgfx .b3{display:none}.bgfx .b1{left:50%!important;right:auto!important;margin-left:-280px;top:-300px!important}"),
+    # Locked for the homepage on 8 Dec 2026 ("lock /6 and add bit more"): stronger, wider spotlight
+    ("Top spotlight", "#00AEEF", "#00AEEF", ("#00AEEF", "#0A2639", "#0A2639"), .68,
+     ".pfx i:nth-child(n+2){display:none!important}.pfx i:nth-child(1){width:1400px!important;height:820px!important;top:-430px!important;left:50%!important;right:auto!important;margin-left:-700px}"
+     ".bgfx .b2,.bgfx .b3{display:none}.bgfx .b1{width:720px!important;height:720px!important;left:50%!important;right:auto!important;margin-left:-360px;top:-340px!important;opacity:.62!important}"),
     ("Side beams", "#00AEEF", "#2F55D4", ("#00AEEF", "#2F55D4", "#0A2639"), .55,
      ".pfx i:nth-child(n+3){display:none!important}"
      ".pfx i:nth-child(1){width:520px!important;height:900px!important;top:20%!important;right:-330px!important;left:auto!important;bottom:auto!important}"
@@ -608,4 +610,5 @@ def lights_variant(base, n):
 home = original_no_gold()
 for n in range(1, 11):
     save(n, lights_variant(home, n))
-homepage(home)
+HOME_LIGHTS = 6  # locked by Atiq, 8 Dec 2026
+homepage(lights_variant(home, HOME_LIGHTS))

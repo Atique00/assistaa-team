@@ -34,7 +34,8 @@ const HQ={v:toV(23.8,90.4)};
 const C=[
  ['Netherlands',52.2,5.3,1],['United States',39,-98,1],['United Kingdom',52.5,-1.5,1],
  ['Canada',53,-106,0],['France',46.6,2.4,0],['Italy',42.5,12.5,0],['Poland',52,19,0],['Chile',-33.5,-70.6,0],['Venezuela',8,-66,0],['Australia',-25,134,0],
- ['Mexico',23.6,-102.5,0],['Morocco',31.8,-7.1,0]
+ ['Mexico',23.6,-102.5,0],['Morocco',31.8,-7.1,0],
+ ['Germany',51.2,10.4,0],['Ireland',53.3,-8,0],['Qatar',25.3,51.2,0],['Saudi Arabia',24,45,0],['Singapore',1.35,103.8,0]
 ].map(c=>({name:c[0],v:toV(c[1],c[2]),top:!!c[3],ph:Math.random()*TAU}));
 const BASE_P=-0.22;
 let yaw=-Math.PI/2-(-45)*R2D,pitch=BASE_P,vYaw=0,drag=null,W=0,H=0,R=0,cx=0,cy=0,mx=0,my=0;

@@ -1066,7 +1066,9 @@ header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-
   -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
 .sheen.go{animation:sheen 4.7s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes sheen{0%{background-position:100% 0}52%,100%{background-position:0 0}}
-.hero h1 .line span.sheen.go{animation:rise .9s cubic-bezier(.2,.8,.2,1) both,sheen 4.7s cubic-bezier(.45,0,.25,1) 1s infinite}
+/* headline stays still (no rise on load, no jump when it scrolls back into view); only the light moves */
+.hero h1 .line span{animation:none!important;transform:none!important}
+.hero h1 .line span.sheen.go{animation:sheen 4.7s cubic-bezier(.45,0,.25,1) .6s infinite!important}
 @media (prefers-reduced-motion:reduce){.sheen.go{animation:none}}
 .vswitch a.on{background:#2CC0FF!important;color:#021019!important}
 

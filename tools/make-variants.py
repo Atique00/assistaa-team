@@ -105,7 +105,7 @@ window.__globeRaf=function(f){if(vis)return _raf(f);parked=f;return 0;};})();
 
 def switcher(n):
     links = "".join(
-        f'<a href="/{i}"{" class=on" if i == n else ""} aria-label="Design {i}">{i}</a>' for i in (1, 2, 3)
+        f'<a href="/{i}"{" class=on" if i == n else ""} aria-label="Design {i}">{i}</a>' for i in (1, 2, 3, 4, 5)
     )
     return f'<nav class="vswitch" aria-label="Design versions"><span>Design</span>{links}<a href="/" aria-label="Current site">Live</a></nav>'
 
@@ -241,7 +241,7 @@ def accent_text_selectors(src):
     return sorted(sels)
 
 
-def build(n):
+def build(n, write=True):
     s = SRC
     if n == 2:
         s = recolour(s, LIGHT_HEX, LIGHT_RGBA)
@@ -267,11 +267,136 @@ def build(n):
     idx = s.rfind("</style>", 0, s.find("</head>"))
     s = s[:idx] + PERF_CSS + extra + s[idx:]
     s = s.replace("</body>", switcher(n) + "\n" + PERF_JS + "\n</body>", 1)
+    if write:
+        save(n, s)
+    return s
+
+
+def save(n, s):
     out = ROOT / str(n) / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(s)
     print("wrote", out.relative_to(ROOT), len(s))
 
 
-for n in (1, 2, 3):
-    build(n)
+# ================= Designs 4 and 5 (Dec 2026) =================
+# 4 · Cloud Dancer: Polar Night + Aurora Green on a warm off-white (Pantone 2026 "Cloud Dancer" style)
+# 5 · Teal Noir:    near-black + deep teal + warm off-white (calm, "premium agency")
+# The logo keeps its real shapes; only its colours follow each palette (Atiq's request, 8 Dec 2026).
+CLOUD = "#F0EEE9"; CLOUD_RGB = "240,238,233"
+NOIR = "#0A0C0E"; TEAL = "#1F5C63"; TEAL_RGB = "31,92,99"
+TEAL_LT = "#2E7F87"; TEAL_LT_RGB = "46,127,135"  # lighter tint of the teal, for glows and small marks on black
+
+
+def sub_all(s, pairs):
+    for a, b in pairs:
+        s = re.sub(re.escape(a), b, s, flags=re.I)
+    return s
+
+
+def recolour_svg(src, fill):
+    return re.sub(r'fill="#[0-9A-Fa-f]{6}"', f'fill="{fill}"', (ROOT / src).read_text())
+
+
+def logo_files(tag, mark_fill, word_fill):
+    d = ROOT / "brand" / "variants"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"mark-{tag}.svg").write_text(recolour_svg("brand/assistaa-mark.svg", mark_fill))
+    (d / f"wordmark-{tag}.svg").write_text(recolour_svg("brand/assistaa-wordmark.svg", word_fill))
+    (d / f"logo-word-{tag}.svg").write_text(recolour_svg("logo-word.svg", word_fill))
+
+
+def use_logo(s, tag):
+    s = s.replace("/brand/assistaa-mark.svg", f"/brand/variants/mark-{tag}.svg")
+    s = s.replace("/brand/assistaa-wordmark.svg", f"/brand/variants/wordmark-{tag}.svg")
+    s = s.replace('src="/logo-mark.svg"', f'src="/brand/variants/mark-{tag}.svg"')
+    s = s.replace('href="/mark.svg"', f'href="/brand/variants/mark-{tag}.svg"')
+    s = s.replace("url(/logo-word.svg)", f"url(/brand/variants/logo-word-{tag}.svg)")
+    return s
+
+
+def add_css(s, css):
+    idx = s.rfind("</style>", 0, s.find("</head>"))
+    return s[:idx] + css + s[idx:]
+
+
+def retitle(s, n):
+    s = re.sub(r"<title>Design \d · ", f"<title>Design {n} · ", s, count=1)
+    return re.sub(r'<nav class="vswitch".*?</nav>', switcher(n), s, count=1, flags=re.S)
+
+
+def design4(v2):
+    s = sub_all(v2, [
+        (FROST, CLOUD), (f"rgba({FROST_RGB},", f"rgba({CLOUD_RGB},"),
+        ("#F5F8FB", "#F7F5F1"), ("#E4EAF1", "#E8E4DC"), ("#DCE3EC", "#E1DCD3"), ("#D5DDE8", "#DAD4CA"),
+        ("#C5CFDC", "#CEC7BB"), ("#C9D6E6", "#E2DDD4"), ("#C9D3E0", "#D9D3C8"),
+    ])
+    logo_files("cloud", AUR, CLOUD)
+    s = use_logo(s, "cloud")
+    s = add_css(s, f"""
+/* ===== Design 4 · Cloud Dancer: warm off-white, Polar Night ink, Aurora Green light ===== */
+:root{{--bg:{CLOUD};--line:#DAD4CA;--page-bg:radial-gradient(1100px 560px at 80% -10%,rgba({AUR_RGB},.16),transparent 62%),linear-gradient(180deg,#F7F5F1,{CLOUD})}}
+header.nav{{background:rgba(240,238,233,.74)!important;border-bottom-color:#DAD4CA!important}}
+/* logo capsule in Polar Night so the Aurora mark and Cloud wordmark read clearly */
+.glass-logo{{background:{NIGHT}!important;box-shadow:0 8px 22px -12px rgba(11,20,38,.6)!important;border:0!important}}
+.glass-logo .mark-glow{{background:radial-gradient(circle,rgba({AUR_RGB},.45),transparent 70%)!important}}
+.glass-logo::after{{background:radial-gradient(closest-side,rgba({AUR_RGB},.25),transparent)!important}}
+footer{{background:{NIGHT}!important;color:{CLOUD}!important}}
+footer a,footer span,footer p{{color:rgba({CLOUD_RGB},.78)!important}}
+footer a:hover{{color:{CLOUD}!important}}
+""")
+    return retitle(s.replace(f'content="{FROST}"', f'content="{CLOUD}"'), 4)
+
+
+def design5(v1):
+    s = sub_all(v1, [
+        # night family -> near-black family
+        (NIGHT, NOIR), ("#08101F", "#060708"), ("#0D182D", "#101315"), ("#101C33", "#14181B"),
+        ("#111D35", "#14181B"), ("#1A2742", "#1B2024"), ("#22314F", "#262C31"), ("#2A3A5C", "#22292E"),
+        ("#14304A", "#18393D"), ("#1E6B55", TEAL), ("#12324A", "#12302F"),
+        (f"rgba({NIGHT_RGB},", "rgba(10,12,14,"), ("rgba(17,29,53,", "rgba(20,24,27,"),
+        ("rgba(8,16,31,", "rgba(6,7,8,"), ("rgba(4,9,20,", "rgba(3,4,5,"),
+        # aurora green -> teal; light greens -> off-white
+        (AUR, TEAL_LT), (f"rgba({AUR_RGB},", f"rgba({TEAL_LT_RGB},"),
+        ("#9DF9CF", CLOUD), ("#BDFBDF", CLOUD), ("#D6FDEB", CLOUD), ("#C8FCE4", CLOUD), ("#B9FBDD", CLOUD),
+        # frost -> warm off-white, cool greys -> warm greys
+        (FROST, CLOUD), (f"rgba({FROST_RGB},", f"rgba({CLOUD_RGB},"),
+        ("#A9B6C8", "#ACA79E"), ("#9AA9BE", "#9C978E"), ("#AEB9C9", "#ACA79E"), ("#9AA6B6", "#9C978E"),
+        ("#B9C5D4", "#BDB8AE"), ("#B3C0D0", "#B6B1A7"), ("#DCE4EE", "#E4E0D8"), ("#8E9AAB", "#8F8A82"),
+        ("#7D8A9C", "#827D75"), ("#C9D3E0", "#D3CEC4"),
+    ])
+    sels = accent_text_selectors(v1)
+    logo_files("teal", CLOUD, CLOUD)
+    s = use_logo(s, "teal")
+    s = add_css(s, f"""
+/* ===== Design 5 · Teal Noir: near-black, deep teal, warm off-white ===== */
+:root{{--bg:{NOIR};--surface:#14181B;--ink:{CLOUD};--muted:#ACA79E;--line:#262C31;--accent:{TEAL};--accent-ink:{CLOUD};
+--accent-soft:#12302F;--brand:{TEAL_LT};--signal:{CLOUD};--good:{TEAL_LT};--blob1:{TEAL};--blob2:#1B2024;--blob3:{TEAL};
+--dot:{CLOUD};--con-bg:#101315;--con-fg:{CLOUD};--con-muted:#9C978E;--con-line:#262C31;
+--page-bg:radial-gradient(1100px 560px at 78% -8%,rgba({TEAL_RGB},.30),transparent 62%),linear-gradient(180deg,#101315,{NOIR})}}
+{",".join(sels)}{{color:{CLOUD}!important}}
+.hero h1 em{{color:{CLOUD}!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:none!important;
+  text-decoration:underline;text-decoration-color:{TEAL_LT};text-decoration-thickness:.08em;text-underline-offset:.12em}}
+.btn-primary{{background:{TEAL}!important;color:{CLOUD}!important;box-shadow:inset 0 1px 0 rgba(240,238,233,.12)}}
+.btn-primary *{{color:{CLOUD}!important}}
+.btn-primary:hover{{background:#256C74!important;box-shadow:0 10px 28px -12px rgba({TEAL_LT_RGB},.7)!important}}
+.stars{{color:{CLOUD}}}
+header.nav{{background:rgba(10,12,14,.72)!important}}
+.vswitch a.on{{background:{TEAL}!important;color:{CLOUD}!important}}
+/* logo capsule in deep teal, off-white logo */
+.glass-logo{{background:{TEAL}!important;border:0!important;box-shadow:0 8px 24px -12px rgba({TEAL_LT_RGB},.8)!important}}
+.glass-logo .mark-glow{{background:radial-gradient(circle,rgba({CLOUD_RGB},.25),transparent 70%)!important}}
+.glass-logo::after{{display:none}}
+""")
+    return retitle(s.replace(f'content="{NIGHT}"', f'content="{NOIR}"'), 5)
+
+
+def switcher_all(s, n):
+    return re.sub(r'<nav class="vswitch".*?</nav>', switcher(n), s, count=1, flags=re.S)
+
+
+v = {n: build(n, write=False) for n in (1, 2, 3)}
+v[4] = design4(v[2])
+v[5] = design5(v[1])
+for n in v:
+    save(n, switcher_all(v[n], n))

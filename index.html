@@ -922,6 +922,16 @@ footer .glass-logo .logo-mark{width:32px;height:auto}
 .glass-logo .mark-wrap{width:36px;height:36px}
 @media (max-width:420px){.wq{font-size:19px}.glass-logo{padding-right:12px}}
 @media (prefers-reduced-motion:reduce){.wq,.glass-logo::before{animation:none}}
+/* Logo option C: liquid gradient, no pill */
+.liquid-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.liquid-logo:hover{transform:translateY(-1px);filter:brightness(1.15)}
+.lq{display:block;flex:none;background:linear-gradient(110deg,#00AEEF 0%,#00AEEF 35%,#B9F1FF 50%,#00AEEF 65%,#0077D9 100%) 0 0/220% 100%;animation:lqsh 5s linear infinite}
+.lq-mark{width:36px;height:37px;-webkit-mask:url(/brand/assistaa-mark.svg) center/contain no-repeat;mask:url(/brand/assistaa-mark.svg) center/contain no-repeat}
+.lq-word{width:118px;height:24px;-webkit-mask:url(/brand/assistaa-wordmark.svg) center/contain no-repeat;mask:url(/brand/assistaa-wordmark.svg) center/contain no-repeat}
+footer .liquid-logo{gap:10px}footer .lq-mark{width:30px;height:31px}footer .lq-word{width:94px;height:19px}
+@keyframes lqsh{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.lq{animation:none}}
+@media (max-width:380px){.liquid-logo .lq-word{display:none}}
 
 /* Menu links: bold, larger, glass hover pill + glowing underline */
 .nav-links{gap:4px;font:700 16.5px/1 var(--f-display);letter-spacing:-.01em;color:#DCE4EE}
@@ -1119,7 +1129,7 @@ html .pfx i{opacity:0.68!important}html .bgfx .blob{opacity:0.6!important}
 <div class="cur-ring" id="curRing" aria-hidden="true"><svg class="cur-cart" viewBox="0 0 34 34"><path d="M2 3h5l4 18h16l4-12H9" fill="none" stroke="#00AEEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21h16" stroke="#00AEEF" stroke-width="3"/><circle cx="13" cy="28" r="2.8" fill="#00AEEF"/><circle cx="25" cy="28" r="2.8" fill="#00AEEF"/><rect class="ci" x="15" y="10" width="9" height="8" rx="1.6" fill="#7FE0FF"/></svg><svg class="cur-bag" viewBox="0 0 30 34"><g class="cb"><path d="M10 9V7a5 5 0 0 1 10 0v2" fill="none" stroke="#00AEEF" stroke-width="2.6" stroke-linecap="round"/><path d="M4 9h22l-1.6 21H5.6z" fill="#00AEEF"/><path d="M11 15a4 4 0 0 0 8 0" fill="none" stroke="#021019" stroke-width="2.2" stroke-linecap="round"/></g></svg><span class="cur-plus">+1</span></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
 <header class="nav" id="top">
 <div class="wrap nav-in">
-<a class="logo live-logo glass-logo lockup" href="#home" aria-label="Assistaa home"><span class="mark-wrap"><span class="mark-glow"></span><img class="mark-img" src="/brand/assistaa-mark.svg" alt="" width="34" height="35"></span><img class="lk-word" src="/brand/assistaa-wordmark.svg" alt="Assistaa" width="84" height="17"></a>
+<a class="logo liquid-logo" href="#home" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav class="nav-links" aria-label="Main">
 <a href="#services">Services</a>
 <a href="#how">How it works</a>
@@ -1550,7 +1560,7 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
 </div>
 <footer>
 <div class="wrap foot">
-<a class="logo glass-logo lockup" href="#home" aria-label="Assistaa home"><img src="/brand/assistaa-mark.svg" alt="" width="32" height="32" class="logo-mark"><img class="lk-word" src="/brand/assistaa-wordmark.svg" alt="Assistaa" width="69" height="14"></a>
+<a class="logo liquid-logo" href="#home" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav aria-label="Footer">
 <a href="#services">Services</a><a href="/xray">Store X-Ray</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#book">Contact</a>
 </nav>

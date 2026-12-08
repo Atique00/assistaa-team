@@ -15,7 +15,9 @@ The real logo files (/brand/*.svg, cyan) are left untouched on purpose.
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = (ROOT / "index.html").read_text()
+# The editable homepage source lives in tools/site-source.html (not deployed).
+# This script writes the live homepage (index.html = Design 3 + world globe) and /1-/5 from it.
+SRC = (ROOT / "tools" / "site-source.html").read_text()
 
 NIGHT, FROST, AUR = "#0B1426", "#EEF2F6", "#3DF5A6"
 AUR_RGB, FROST_RGB, NIGHT_RGB = "61,245,166", "238,242,246", "11,20,38"
@@ -408,9 +410,30 @@ def design3_logo(v3):
 """)
 
 
+def add_world_globe(s):
+    """Design 3 / homepage: the hero globe becomes its own 'One team in Dhaka, stores in 16+ countries' section
+    with real continents, client countries and sample work flowing in and out."""
+    import json
+    land = (ROOT / "tools" / "land-points.json").read_text().strip()
+    sec = (ROOT / "tools" / "globe-section.html").read_text().replace("__LAND__", land)
+    s = s.replace('<canvas id="globe" aria-hidden="true"></canvas>', "", 1)
+    anchor = '</div>\n<div class="page pp pp-svc"'
+    assert anchor in s, "globe anchor missing"
+    return s.replace(anchor, sec + "\n" + anchor, 1)
+
+
+def homepage(v3):
+    s = v3.replace('<meta name="robots" content="noindex,nofollow">\n', "", 1)
+    s = s.replace("<title>Design 3 · ", "<title>", 1)
+    s = re.sub(r'<nav class="vswitch".*?</nav>\n?', "", s, count=1, flags=re.S)
+    (ROOT / "index.html").write_text(s)
+    print("wrote index.html (homepage = Design 3)", len(s))
+
+
 v = {n: build(n, write=False) for n in (1, 2, 3)}
-v[3] = design3_logo(v[3])
+v[3] = add_world_globe(design3_logo(v[3]))
 v[4] = design4(v[2])
 v[5] = design5(v[1])
 for n in v:
     save(n, switcher_all(v[n], n))
+homepage(v[3])

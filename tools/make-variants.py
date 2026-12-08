@@ -395,7 +395,21 @@ def switcher_all(s, n):
     return re.sub(r'<nav class="vswitch".*?</nav>', switcher(n), s, count=1, flags=re.S)
 
 
+def design3_logo(v3):
+    """Design 3: real logo shapes, recoloured to the aurora palette (Atiq, 8 Dec 2026)."""
+    logo_files("aurora", AUR, FROST)
+    s = use_logo(v3, "aurora")
+    return add_css(s, f"""
+/* Design 3 logo: Aurora mark + Frost wordmark in a Polar Night capsule with a soft aurora edge */
+.glass-logo{{background:linear-gradient(180deg,#0F1B33,{NIGHT})!important;border:0!important;
+  box-shadow:inset 0 1px 0 rgba({FROST_RGB},.08),0 0 0 1px rgba({AUR_RGB},.28),0 10px 30px -12px rgba({AUR_RGB},.55)!important}}
+.glass-logo .mark-glow{{background:radial-gradient(circle,rgba({AUR_RGB},.5),transparent 70%)!important}}
+.glass-logo::after{{background:radial-gradient(closest-side,rgba({AUR_RGB},.22),transparent)!important}}
+""")
+
+
 v = {n: build(n, write=False) for n in (1, 2, 3)}
+v[3] = design3_logo(v[3])
 v[4] = design4(v[2])
 v[5] = design5(v[1])
 for n in v:

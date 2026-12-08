@@ -551,16 +551,61 @@ def homepage(v3):
     print("wrote index.html (homepage = Design 3)", len(s))
 
 
-# Dec 8 round 2: compare layouts of the Aurora design (current homepage look)
-base = {n: build(n, write=False) for n in (1, 2, 3)}
-aurora = design3_logo(base[3])
-v = {
-    1: layout_hero_globe(aurora),          # globe up in the hero, Store X-Ray report right below
-    2: layout_globe_after_xray(aurora),    # as before, interactive globe below the X-Ray report
-    3: original_no_gold(),                 # the original site, gold removed
-    4: design4(base[2]),                   # kept, not in the switcher
-    5: design5(base[1]),
-}
-for n in v:
-    save(n, switcher_all(v[n], n))
-homepage(add_world_globe(aurora))
+# Dec 8 round 3: the original cyan design (old /3) is the homepage. /1-/10 are the same page with
+# 10 different background-light treatments for Atiq to pick from. Nothing else changes between them.
+LIGHTS = [
+    # name, page glow 1, page glow 2, fixed blobs (3), glow opacity, extra css
+    ("Original", None, None, None, None, ""),
+    ("Pure cyan", "#00AEEF", "#0091D4", ("#00AEEF", "#0091D4", "#0E6E7C"), .5, ""),
+    ("Deep ocean", "#0E6E7C", "#0A3D66", ("#0E6E7C", "#0A3D66", "#0A2639"), .45, ""),
+    ("Aurora", "#00AEEF", "#3DF5A6", ("#00AEEF", "#3DF5A6", "#0E6E7C"), .45, ""),
+    ("Midnight clean", "#0091D4", "#0A3D66", ("#0A3D66", "#0A2639", "#0A2639"), .18, ".bgfx .b2,.bgfx .b3{display:none}"),
+    ("Top spotlight", "#00AEEF", "#00AEEF", ("#00AEEF", "#0A2639", "#0A2639"), .5,
+     ".pfx i:nth-child(n+2){display:none!important}.pfx i:nth-child(1){width:1200px!important;height:700px!important;top:-380px!important;left:50%!important;right:auto!important;margin-left:-600px}"
+     ".bgfx .b2,.bgfx .b3{display:none}.bgfx .b1{left:50%!important;right:auto!important;margin-left:-280px;top:-300px!important}"),
+    ("Side beams", "#00AEEF", "#2F55D4", ("#00AEEF", "#2F55D4", "#0A2639"), .55,
+     ".pfx i:nth-child(n+3){display:none!important}"
+     ".pfx i:nth-child(1){width:520px!important;height:900px!important;top:20%!important;right:-330px!important;left:auto!important;bottom:auto!important}"
+     ".pfx i:nth-child(2){width:520px!important;height:900px!important;top:10%!important;left:-330px!important;right:auto!important;bottom:auto!important}"),
+    ("Cyan and violet", "#00AEEF", "#7A4BD6", ("#00AEEF", "#7A4BD6", "#2F55D4"), .6, ""),
+    ("Ice", "#BDEFFF", "#7FE0FF", ("#BDEFFF", "#7FE0FF", "#0E6E7C"), .22, ""),
+    ("Living lights", "#00AEEF", "#0E6E7C", ("#00AEEF", "#2F55D4", "#0E6E7C"), .5,
+     ".pfx i,.bgfx .blob{will-change:transform!important}"
+     ".pfx i:nth-child(1),.bgfx .b1{animation:drift1 26s ease-in-out infinite alternate!important}"
+     ".pfx i:nth-child(2),.bgfx .b2{animation:drift2 30s ease-in-out infinite alternate!important}"
+     ".pfx i:nth-child(3),.bgfx .b3{animation:drift3 32s ease-in-out infinite alternate!important}"
+     ".pfx i:nth-child(4){animation:drift1 28s ease-in-out infinite alternate-reverse!important}"
+     "@media (prefers-reduced-motion:reduce){.pfx i,.bgfx .blob{animation:none!important}}"),
+]
+
+
+def lights_switcher(n):
+    links = "".join(f'<a href="/{i}"{" class=on" if i == n else ""} aria-label="Lights {i}: {LIGHTS[i-1][0]}" title="{LIGHTS[i-1][0]}">{i}</a>' for i in range(1, 11))
+    return f'<nav class="vswitch lights" aria-label="Background light versions"><span>{LIGHTS[n-1][0]}</span>{links}<a href="/" aria-label="Current site">Live</a></nav>'
+
+
+LIGHTS_UI = """
+.vswitch.lights{max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none}
+.vswitch.lights a{min-width:32px;padding:0 9px}
+.vswitch.lights span{white-space:nowrap;min-width:9.5em}
+@media (max-width:520px){.vswitch.lights span{display:none}.vswitch.lights a{min-width:30px;padding:0 6px}}
+"""
+
+
+def lights_variant(base, n):
+    name, c1, c2, blobs, op, extra = LIGHTS[n - 1]
+    css = LIGHTS_UI
+    if c1:
+        css += f"html .page.pp{{--c1:{c1}!important;--c2:{c2}!important}}\n"
+        css += f":root{{--blob1:{blobs[0]}!important;--blob2:{blobs[1]}!important;--blob3:{blobs[2]}!important}}\n"
+        css += f"html .pfx i{{opacity:{op}!important}}html .bgfx .blob{{opacity:{min(.6, op + .05)}!important}}\n"
+    css += extra
+    s = add_css(base, "\n/* ===== Background lights " + str(n) + " · " + name + " ===== */\n" + css)
+    s = re.sub(r'<nav class="vswitch".*?</nav>', lights_switcher(n), s, count=1, flags=re.S)
+    return s.replace("<title>Design 3 · ", f"<title>Lights {n} · ", 1)
+
+
+home = original_no_gold()
+for n in range(1, 11):
+    save(n, lights_variant(home, n))
+homepage(home)

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <script>/* Lite mode on Macs and other high-density screens: real cursor, no tilt/parallax, no heavy animated blur. Those effects made the mouse lag and scrolling stutter on Mac. */(function(){try{var n=navigator,mac=(n.userAgentData&&n.userAgentData.platform==='macOS')||/Mac/.test(n.platform||'')||/Macintosh/.test(n.userAgent);if(mac||window.devicePixelRatio>=2)document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Design 3 · Assistaa · AI-powered back office for ecommerce brands</title>
+<title>Lights 3 · Assistaa · AI-powered back office for ecommerce brands</title>
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <meta property="og:title" content="Assistaa · The back office your store runs on">
 <meta property="og:description" content="Customer support, disputes, product listings and creatives for ecommerce brands, by an experienced team working with AI.">
@@ -1088,6 +1088,16 @@ header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-
 .gtag.hq{border-color:#00AEEF;box-shadow:0 0 0 1px rgba(0,174,239,.35),0 8px 24px -8px rgba(0,174,239,.55)}
 .gtag.top{border-color:rgba(127,224,255,.6)}
 .gtag.below{transform:translate(-50%,14px)}
+
+/* ===== Background lights 3 · Deep ocean ===== */
+
+.vswitch.lights{max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none}
+.vswitch.lights a{min-width:32px;padding:0 9px}
+.vswitch.lights span{white-space:nowrap;min-width:9.5em}
+@media (max-width:520px){.vswitch.lights span{display:none}.vswitch.lights a{min-width:30px;padding:0 6px}}
+html .page.pp{--c1:#0E6E7C!important;--c2:#0A3D66!important}
+:root{--blob1:#0E6E7C!important;--blob2:#0A3D66!important;--blob3:#0A2639!important}
+html .pfx i{opacity:0.45!important}html .bgfx .blob{opacity:0.5!important}
 </style>
 </head>
 <body>
@@ -2222,7 +2232,7 @@ hs.forEach(function(h,i){h.classList.add('sheen');h.style.animationDelay=(i%4)*0
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('go',e.isIntersecting);});});
 hs.forEach(function(h){io.observe(h);});})();
 </script>
-<nav class="vswitch" aria-label="Design versions"><span>Design</span><a href="/1" aria-label="Design 1">1</a><a href="/2" aria-label="Design 2">2</a><a href="/3" class=on aria-label="Design 3">3</a><a href="/" aria-label="Current site">Live</a></nav>
+<nav class="vswitch lights" aria-label="Background light versions"><span>Deep ocean</span><a href="/1" aria-label="Lights 1: Original" title="Original">1</a><a href="/2" aria-label="Lights 2: Pure cyan" title="Pure cyan">2</a><a href="/3" class=on aria-label="Lights 3: Deep ocean" title="Deep ocean">3</a><a href="/4" aria-label="Lights 4: Aurora" title="Aurora">4</a><a href="/5" aria-label="Lights 5: Midnight clean" title="Midnight clean">5</a><a href="/6" aria-label="Lights 6: Top spotlight" title="Top spotlight">6</a><a href="/7" aria-label="Lights 7: Side beams" title="Side beams">7</a><a href="/8" aria-label="Lights 8: Cyan and violet" title="Cyan and violet">8</a><a href="/9" aria-label="Lights 9: Ice" title="Ice">9</a><a href="/10" aria-label="Lights 10: Living lights" title="Living lights">10</a><a href="/" aria-label="Current site">Live</a></nav>
 <script>
 /* Variants: pause the globe while it is off screen, so scrolling never pays for it. */
 (function(){var cv=document.getElementById('globe');if(!cv||!('IntersectionObserver' in window))return;

@@ -524,9 +524,9 @@ def original_no_gold():
 /* soft moving light that passes over headings while they are on screen */
 .sheen{background:linear-gradient(100deg,#F3F6FA 0%,#F3F6FA 42%,#BDEFFF 48%,#7FE0FF 50%,#BDEFFF 52%,#F3F6FA 58%,#F3F6FA 100%) 0 0/250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
-.sheen.go{animation:sheen 7s cubic-bezier(.45,0,.25,1) infinite}
-@keyframes sheen{0%{background-position:100% 0}35%,100%{background-position:0 0}}
-.hero h1 .line span.sheen.go{animation:rise .9s cubic-bezier(.2,.8,.2,1) both,sheen 7s cubic-bezier(.45,0,.25,1) 1s infinite}
+.sheen.go{animation:sheen 4.7s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes sheen{0%{background-position:100% 0}52%,100%{background-position:0 0}}
+.hero h1 .line span.sheen.go{animation:rise .9s cubic-bezier(.2,.8,.2,1) both,sheen 4.7s cubic-bezier(.45,0,.25,1) 1s infinite}
 @media (prefers-reduced-motion:reduce){.sheen.go{animation:none}}
 .vswitch a.on{background:#2CC0FF!important;color:#021019!important}
 """)

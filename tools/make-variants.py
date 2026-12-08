@@ -496,6 +496,18 @@ NO_GOLD_RGBA = [(r"255,\s*180,\s*58", "127,224,255"), (r"255,\s*176,\s*40", "127
                 (r"255,\s*170,\s*40", "127,224,255"), (r"182,\s*255,\s*59", "127,224,255")]
 
 
+def hero_world_globe(s):
+    """Original design: the hero globe keeps its size and place, but becomes a real world map you can spin,
+    with Assistaa HQ in Dhaka and the countries we serve (Netherlands, US, UK always labelled)."""
+    raw = (ROOT / "tools" / "globe-hero.html").read_text()
+    land = (ROOT / "tools" / "land-points.json").read_text().strip()
+    part = {n: re.search(r"<!--" + n + r"-->(.*?)(?=<!--[A-Z]+-->|\Z)", raw, flags=re.S).group(1).strip() for n in ("CSS", "MARKUP", "SCRIPT")}
+    assert '<canvas id="globe" aria-hidden="true"></canvas>' in s
+    s = s.replace('<canvas id="globe" aria-hidden="true"></canvas>', part["MARKUP"], 1)
+    s = add_css(s, part["CSS"].replace("<style>", "").replace("</style>", ""))
+    return s.replace("</body>", part["SCRIPT"].replace("__LAND__", land) + "\n</body>", 1)
+
+
 def original_no_gold():
     """/3: the site as it was before the redesign (cyan on navy), with the gold/amber and lime accents taken out."""
     s = recolour(SRC, NO_GOLD_HEX, NO_GOLD_RGBA)
@@ -505,10 +517,29 @@ def original_no_gold():
                   "if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.console.tilt')", 1)
     s = s.replace("if (!reduce) requestAnimationFrame(frame);", "if (!reduce) (window.__globeRaf||requestAnimationFrame)(frame);", 1)
     s = add_css(s, PERF_CSS + """
-.hero .cta .btn-ghost{border:1.5px solid rgba(220,232,245,.6);background:rgba(220,232,245,.10);color:#F3F6FA}
-.hero .cta .btn-ghost:hover{border-color:#2CC0FF;background:rgba(44,192,255,.12);transform:translateY(-2px)}
+.hero .cta .btn{font-size:17px;padding:18px 28px}
+.hero .cta .btn-ghost{font-weight:700;border:2px solid rgba(220,232,245,.75);background:rgba(220,232,245,.12);color:#FFFFFF;box-shadow:0 0 0 4px rgba(44,192,255,.08),0 10px 28px -14px rgba(44,192,255,.7)}
+.hero .cta .btn-ghost:hover{border-color:#2CC0FF;background:rgba(44,192,255,.16);transform:translateY(-2px)}
+@media (max-width:520px){.hero .cta .btn{font-size:16px;padding:16px 22px}}
+/* soft moving light that passes over headings while they are on screen */
+.sheen{background:linear-gradient(100deg,#F3F6FA 0%,#F3F6FA 42%,#BDEFFF 48%,#7FE0FF 50%,#BDEFFF 52%,#F3F6FA 58%,#F3F6FA 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.sheen.go{animation:sheen 7s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes sheen{0%{background-position:100% 0}35%,100%{background-position:0 0}}
+.hero h1 .line span.sheen.go{animation:rise .9s cubic-bezier(.2,.8,.2,1) both,sheen 7s cubic-bezier(.45,0,.25,1) 1s infinite}
+@media (prefers-reduced-motion:reduce){.sheen.go{animation:none}}
 .vswitch a.on{background:#2CC0FF!important;color:#021019!important}
 """)
+    s = hero_world_globe(s)
+    sheen_js = """<script>
+/* soft light sweep over headings, only while they are visible */
+(function(){var hs=[].slice.call(document.querySelectorAll('.hero h1 .line:not(:last-child) span, .sec-head h2, .case-head h2, .xray h2, .book h2'));
+if(!hs.length||!('IntersectionObserver' in window))return;
+hs.forEach(function(h,i){h.classList.add('sheen');h.style.animationDelay=(i%4)*0.6+'s';});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('go',e.isIntersecting);});});
+hs.forEach(function(h){io.observe(h);});})();
+</script>"""
+    s = s.replace("</body>", sheen_js + "\n</body>", 1)
     return s.replace("</body>", switcher(3) + "\n" + PERF_JS + "\n</body>", 1)
 
 

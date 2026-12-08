@@ -517,6 +517,19 @@ def original_no_gold():
                   "if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){\ndocument.querySelectorAll('.console.tilt')", 1)
     s = s.replace("if (!reduce) requestAnimationFrame(frame);", "if (!reduce) (window.__globeRaf||requestAnimationFrame)(frame);", 1)
     s = add_css(s, PERF_CSS + """
+/* X-Ray scan panel: score area and waiting steps easier to see */
+.xr-nums small{color:#BDEFFF!important;opacity:1}
+.xr-nums strong{color:#7FE0FF!important;text-shadow:0 0 18px rgba(44,192,255,.55),0 0 2px rgba(127,224,255,.6)}
+.xr-nums span{color:#D6E6F5!important}
+.xr-ring circle{stroke:rgba(127,224,255,.22)}
+.xr-ring #xrArc{stroke:#2CC0FF!important;filter:drop-shadow(0 0 6px rgba(44,192,255,.7))}
+.xr-steps li{opacity:.5}
+.xr-steps li.in{opacity:1}
+/* smoothness: sections that are off screen pause their decorative animations */
+.page.off *,.page.off *::before,.page.off *::after{animation-play-state:paused!important}
+/* smoothness: the reviews glow was blurred and animated (repainted every frame); soft gradients need neither */
+.tw::before{filter:none!important;animation:none!important}
+.tw-spot,.tw-row,.svc,.pp .plan,.pp .form,.split{contain:paint}
 .hero .cta .btn{font-size:17px;padding:18px 28px}
 .hero .cta .btn-ghost{font-weight:700;border:2px solid rgba(220,232,245,.75);background:rgba(220,232,245,.12);color:#FFFFFF;box-shadow:0 0 0 4px rgba(44,192,255,.08),0 10px 28px -14px rgba(44,192,255,.7)}
 .hero .cta .btn-ghost:hover{border-color:#2CC0FF;background:rgba(44,192,255,.16);transform:translateY(-2px)}
@@ -534,6 +547,11 @@ def original_no_gold():
 """)
     s = hero_world_globe(s)
     sheen_js = """<script>
+/* pause decorative animations in sections that are off screen (big win on phones) */
+(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'200px 0px'});
+[].forEach.call(document.querySelectorAll('.page'),function(pg){io.observe(pg);});})();
+</script>
+<script>
 /* soft light sweep over headings, only while they are visible */
 (function(){var hs=[].slice.call(document.querySelectorAll('.hero h1 .line:not(:last-child) span, .sec-head h2, .case-head h2, .xray h2, .book h2'));
 if(!hs.length||!('IntersectionObserver' in window))return;

@@ -1057,6 +1057,19 @@ header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-
 .vswitch span{padding:0 8px 0 10px;color:#EEF2F6;opacity:.6;font-weight:500}
 @media (max-width:520px){.vswitch span{display:none}}
 
+/* X-Ray scan panel: score area and waiting steps easier to see */
+.xr-nums small{color:#BDEFFF!important;opacity:1}
+.xr-nums strong{color:#7FE0FF!important;text-shadow:0 0 18px rgba(44,192,255,.55),0 0 2px rgba(127,224,255,.6)}
+.xr-nums span{color:#D6E6F5!important}
+.xr-ring circle{stroke:rgba(127,224,255,.22)}
+.xr-ring #xrArc{stroke:#2CC0FF!important;filter:drop-shadow(0 0 6px rgba(44,192,255,.7))}
+.xr-steps li{opacity:.5}
+.xr-steps li.in{opacity:1}
+/* smoothness: sections that are off screen pause their decorative animations */
+.page.off *,.page.off *::before,.page.off *::after{animation-play-state:paused!important}
+/* smoothness: the reviews glow was blurred and animated (repainted every frame); soft gradients need neither */
+.tw::before{filter:none!important;animation:none!important}
+.tw-spot,.tw-row,.svc,.pp .plan,.pp .form,.split{contain:paint}
 .hero .cta .btn{font-size:17px;padding:18px 28px}
 .hero .cta .btn-ghost{font-weight:700;border:2px solid rgba(220,232,245,.75);background:rgba(220,232,245,.12);color:#FFFFFF;box-shadow:0 0 0 4px rgba(44,192,255,.08),0 10px 28px -14px rgba(44,192,255,.7)}
 .hero .cta .btn-ghost:hover{border-color:#2CC0FF;background:rgba(44,192,255,.16);transform:translateY(-2px)}
@@ -2163,6 +2176,8 @@ const C=[
 const SPOT=[0.6,0.7];
 let yaw=-Math.PI/2+45*R2D,pitch=0,drag=null,W=0,H=0,R=0,cx=0,cy=0;
 const dpr=Math.min(2,devicePixelRatio||1);
+// phones and small screens: the globe sits behind the text there, so draw every 2nd land dot
+const STEP=matchMedia('(max-width:960px)').matches?2:1;
 function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.42;cx=W/2;cy=H/2;body=null;}
 let body=null;
 size();addEventListener('resize',size);
@@ -2243,7 +2258,10 @@ function frame(now){
  if(!body)makeBody();
  ctx.clearRect(0,0,W,H);ctx.drawImage(body,cx-R*1.4,cy-R*1.4,R*2.8,R*2.8);
  const ds=Math.max(.9,R/240);
- for(const v of land){const r=rot(v);if(r[2]<-0.05)continue;const p=P(r),f=Math.max(0,r[2]);ctx.globalAlpha=.1+f*.8;ctx.fillStyle=f>.45?'rgb('+LIGHT+')':'rgb('+INK+')';ctx.fillRect(p[0]-ds*.6,p[1]-ds*.6,ds*1.2,ds*1.2);}
+ // land dots batched into 6 brightness bands: one fill per band instead of one per dot
+ const bands=[];for(let k=0;k<6;k++)bands.push(new Path2D());const w=ds*1.2,h=ds*.6;
+ for(let i=0;i<land.length;i+=STEP){const r=rot(land[i]);if(r[2]<0)continue;const k=Math.min(5,(r[2]*6)|0);bands[k].rect(cx+r[0]*R-h,cy-r[1]*R-h,w,w);}
+ for(let k=0;k<6;k++){const f=(k+.5)/6;ctx.globalAlpha=.1+f*.8;ctx.fillStyle=f>.45?'rgb('+LIGHT+')':'rgb('+INK+')';ctx.fill(bands[k]);}
  ctx.globalAlpha=1;
  const hq=rot(HQ.v);
  for(const c of C){const cr=rot(c.v);ctx.beginPath();let f=true;for(let s=0;s<=30;s++){const q=arcPt(hq,cr,s/30,.26);if(!seen(q)){f=true;continue;}const p=P(q);if(f){ctx.moveTo(p[0],p[1]);f=false;}else ctx.lineTo(p[0],p[1]);}ctx.strokeStyle='rgba('+BRAND+','+(c===holding?.6:.18)+')';ctx.lineWidth=c===holding?1.6:1;ctx.stroke();}
@@ -2267,6 +2285,11 @@ function frame(now){
 raf=requestAnimationFrame(frame);
 }
 }
+</script>
+<script>
+/* pause decorative animations in sections that are off screen (big win on phones) */
+(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'200px 0px'});
+[].forEach.call(document.querySelectorAll('.page'),function(pg){io.observe(pg);});})();
 </script>
 <script>
 /* soft light sweep over headings, only while they are visible */

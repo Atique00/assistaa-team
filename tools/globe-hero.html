@@ -33,7 +33,8 @@ const HQ={v:toV(23.8,90.4)};
 // countries we serve; top ones are always labelled and drawn bigger
 const C=[
  ['Netherlands',52.2,5.3,1],['United States',39,-98,1],['United Kingdom',52.5,-1.5,1],
- ['Canada',53,-106,0],['France',46.6,2.4,0],['Italy',42.5,12.5,0],['Poland',52,19,0],['Chile',-33.5,-70.6,0],['Venezuela',8,-66,0],['Australia',-25,134,0]
+ ['Canada',53,-106,0],['France',46.6,2.4,0],['Italy',42.5,12.5,0],['Poland',52,19,0],['Chile',-33.5,-70.6,0],['Venezuela',8,-66,0],['Australia',-25,134,0],
+ ['Mexico',23.6,-102.5,0],['Morocco',31.8,-7.1,0]
 ].map(c=>({name:c[0],v:toV(c[1],c[2]),top:!!c[3],ph:Math.random()*TAU}));
 const BASE_P=-0.22;
 let yaw=-Math.PI/2-(-45)*R2D,pitch=BASE_P,vYaw=0,drag=null,W=0,H=0,R=0,cx=0,cy=0,mx=0,my=0;
@@ -51,7 +52,7 @@ C.forEach(c=>{if(c.top)c.tag=tag('top','<small>Stores served</small>'+c.name);})
 const hoverTag=tag('','');let hoverC=null,hoverUntil=0;
 function place(el,v,min){const r=rot(v);if(r[2]<(min==null?0.12:min)){el.classList.remove('show');return;}const p=P(r);const sb=stage.getBoundingClientRect(),hw=(el.offsetWidth||120)/2+10;const x=Math.max(hw-sb.left,Math.min(innerWidth-sb.left-hw,p[0]));el.style.left=x+'px';el.style.top=p[1]+'px';el.classList.add('show');}
 // drag to spin (like the new globe); gentle mouse parallax kept from the original
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
+stage.addEventListener('pointerdown',e=>{introT0=-1e9;drag={x:e.clientX,y:e.clientY,yaw,pitch};stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
 stage.addEventListener('pointermove',e=>{
  if(drag){const ny=drag.yaw+(e.clientX-drag.x)*0.006;vYaw=ny-yaw;yaw=ny;pitch=Math.max(-1,Math.min(1.1,drag.pitch+(e.clientY-drag.y)*0.004));return;}
  const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=28*28;
@@ -62,6 +63,7 @@ const end=()=>{drag=null;stage.classList.remove('drag');};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
 let vis=true,raf=0,last=performance.now(),nextAt=0;const flights=[],rips=[];
+const YAW0=yaw,INTRO=reduce?0:1900;let introT0=null;
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}}).observe(stage);
 function makeBody(){const s=Math.ceil(R*2.8*dpr);body=document.createElement('canvas');body.width=body.height=s;const b=body.getContext('2d');b.scale(dpr,dpr);const o=R*1.4;
  let g=b.createRadialGradient(o,o,R*.95,o,o,R*1.38);g.addColorStop(0,'rgba('+BRAND+',.22)');g.addColorStop(.4,'rgba('+BRAND+',.07)');g.addColorStop(1,'rgba('+BRAND+',0)');b.fillStyle=g;b.beginPath();b.arc(o,o,R*1.38,0,TAU);b.fill();
@@ -72,7 +74,10 @@ function makeBody(){const s=Math.ceil(R*2.8*dpr);body=document.createElement('ca
 function frame(now){
  raf=0;if(!vis)return;
  const dt=Math.min(50,now-last);last=now;
- if(!drag){vYaw*=0.94;yaw+=vYaw+(reduce?0:dt*0.00008)+mx*0.0004;pitch+=(BASE_P-pitch)*0.01;}
+ if(introT0===null)introT0=now;
+ const it=INTRO?Math.min(1,(now-introT0)/INTRO):1;
+ if(it<1&&!drag){const e=1-Math.pow(1-it,3);yaw=YAW0-TAU*(1-e);}
+ else if(!drag){vYaw*=0.94;yaw+=vYaw+(reduce?0:dt*0.00008)+mx*0.0004;pitch+=(BASE_P-pitch)*0.01;}
  if(!body)makeBody();
  ctx.clearRect(0,0,W,H);ctx.drawImage(body,cx-R*1.4,cy-R*1.4,R*2.8,R*2.8);
  const ds=Math.max(.9,R/240);

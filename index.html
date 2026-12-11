@@ -2211,30 +2211,45 @@ const tourTag=tag('top','');
 const hoverTag=tag('','');let hoverC=null,hoverUntil=0;
 const served=c=>(c.many?'Served clients from':'Served a client from');
 function place(el,v,min){const r=rot(v);if(r[2]<(min==null?0.12:min)){el.classList.remove('show');return false;}const p=P(r);const sb=stage.getBoundingClientRect(),hw=(el.offsetWidth||140)/2+10;const x=Math.max(hw-sb.left,Math.min(innerWidth-sb.left-hw,p[0]));el.style.left=x+'px';el.style.top=p[1]+'px';el.classList.add('show');return true;}
-// ---- motion plan: fast full spin -> HQ for 1s -> country tour, forever ----
-const TRAVEL=520, HQ_HOLD=1000, KEY_HOLD=700, HOLD=400, DRIFT=0.00006;
-let seg=null, idx=-1, phase='intro';
-function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-function startTravel(to,dur,now,label){seg={y0:yaw,p0:pitch,y1:to.yaw,p1:to.pitch,t0:now,dur,label};}
-function next(now){
- idx=(idx+1)%(C.length+1);
- const place_=idx===C.length?HQ:C[idx];
- startTravel(aimAt(place_,yaw),TRAVEL,now,place_);phase='travel';
-}
+// ---- motion plan: calm, continuous spin (about 80 s a turn) with a fixed tilt ----
+// The place passing the front of the globe gets its label; nothing jumps or snaps.
+const SPIN=TAU/80000, TILT=0.38, INTRO=2600;
+let phase='intro', introStart=null, holding=null, spinV=SPIN, alpha=0;
 const hqAim=aimAt(HQ,yaw);
-let introStart=null,holdUntil=0,holding=null;
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};phase='drag';seg=null;holding=null;stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
+const startYaw=hqAim.yaw-0.9;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,t:performance.now()};phase='drag';stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
 stage.addEventListener('pointermove',e=>{
  if(drag){yaw=drag.yaw+(e.clientX-drag.x)*0.006;pitch=Math.max(-1.1,Math.min(1.1,drag.pitch+(e.clientY-drag.y)*0.004));return;}
  const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=28*28;
  for(const c of C){const r=rot(c.v);if(r[2]<0.05)continue;const p=P(r),d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=c;}}
  if(best){hoverC=best;hoverUntil=performance.now()+1500;}
 });
-const end=()=>{if(!drag)return;drag=null;stage.classList.remove('drag');
- // carry on from where the visitor left it: next place further west of what's in view now
- let best=0,bd=1e9;C.forEach((c,i)=>{const d=((-(c.lon*R2D)-Math.PI/2-yaw)%TAU+TAU)%TAU;if(d<bd){bd=d;best=i;}});
- idx=best-1;phase='resume';};
+const end=()=>{if(!drag)return;drag=null;stage.classList.remove('drag');phase='spin';spinV=0;};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+// the featured place: the one nearest the front-right of the globe; keep it until it turns away
+function pickFeatured(){
+ const all=C.concat([HQ]);
+ if(holding){const r=rot(holding.v);if(r[2]>0.5&&r[0]>-0.35)return;}
+ let best=null,bs=-1;
+ for(const c of all){const r=rot(c.v);if(r[2]<0.7||r[0]<-0.1)continue;const sc=r[2]+r[0]*0.6+(c===HQ?0.15:0)+(c.key?0.1:0);if(sc>bs){bs=sc;best=c;}}
+ holding=best;
+}
+function motion(now,dt){
+ if(phase==='drag')return;
+ if(introStart===null)introStart=now;
+ if(reduce){yaw=hqAim.yaw;pitch=TILT;alpha=1;holding=HQ;return;}
+ if(phase==='intro'){
+  const t=Math.min(1,(now-introStart)/INTRO),e=1-Math.pow(1-t,3);
+  yaw=startYaw+(hqAim.yaw-startYaw)*e;pitch=TILT*e;alpha=Math.min(1,t*1.6);
+  holding=t>0.7?HQ:null;
+  if(t>=1){phase='spin';spinV=SPIN;}
+  return;
+ }
+ spinV+=(SPIN-spinV)*Math.min(1,dt/1200);      // ease back up to speed after a drag
+ yaw+=dt*spinV;
+ pitch+=(TILT-pitch)*Math.min(1,dt/1500);       // drift back to the resting tilt
+ pickFeatured();
+}
 let vis=true,raf=0,last=performance.now(),nextAt=0;const flights=[],rips=[];
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}}).observe(stage);
 function makeBody(){const s=Math.ceil(R*2.8*dpr);body=document.createElement('canvas');body.width=body.height=s;const b=body.getContext('2d');b.scale(dpr,dpr);const o=R*1.4;
@@ -2242,40 +2257,21 @@ function makeBody(){const s=Math.ceil(R*2.8*dpr);body=document.createElement('ca
  g=b.createRadialGradient(o-R*.4,o-R*.45,R*.05,o,o,R*1.02);g.addColorStop(0,'rgba(18,40,66,.95)');g.addColorStop(.6,'rgba(9,20,36,.92)');g.addColorStop(1,'rgba(5,9,18,.9)');b.fillStyle=g;b.beginPath();b.arc(o,o,R,0,TAU);b.fill();
  b.strokeStyle='rgba('+BRAND+',.35)';b.lineWidth=1.2;b.beginPath();b.arc(o,o,R,0,TAU);b.stroke();
  b.strokeStyle='rgba('+LIGHT+',.06)';b.lineWidth=1;for(let k=-2;k<=2;k++){b.beginPath();b.ellipse(o,o+k*R*.33,Math.sqrt(Math.max(0,1-(k*.33)**2))*R,R*.06,0,0,TAU);b.stroke();}}
-function motion(now,dt){
- if(phase==='drag')return;
- if(reduce){ if(phase==='intro'){yaw=hqAim.yaw;pitch=hqAim.pitch;phase='hold';holding=HQ;holdUntil=Infinity;} return; }
- if(phase==='intro'){
-  if(introStart===null)introStart=now;
-  const t=Math.min(1,(now-introStart)/1900),e=1-Math.pow(1-t,3);
-  yaw=hqAim.yaw-TAU*(1-e);pitch=hqAim.pitch*e;
-  if(t>=1){phase='hold';holding=HQ;holdUntil=now+HQ_HOLD;idx=-1;}
-  return;
- }
- if(phase==='resume'){next(now);return;}
- if(phase==='travel'&&seg){
-  const t=Math.min(1,(now-seg.t0)/seg.dur),e=ease(t);
-  yaw=seg.y0+(seg.y1-seg.y0)*e;pitch=seg.p0+(seg.p1-seg.p0)*e;
-  if(t>=1){holding=seg.label;holdUntil=now+(holding===HQ?HQ_HOLD:(holding.key?KEY_HOLD:HOLD));phase='hold';seg=null;}
-  return;
- }
- if(phase==='hold'){yaw+=dt*DRIFT;if(now>=holdUntil){holding=null;next(now);}}
-}
 function frame(now){
  raf=0;if(!vis)return;
  const dt=Math.min(50,now-last);last=now;
  motion(now,dt);
  if(!body)makeBody();
- ctx.clearRect(0,0,W,H);ctx.drawImage(body,cx-R*1.4,cy-R*1.4,R*2.8,R*2.8);
+ ctx.clearRect(0,0,W,H);ctx.globalAlpha=alpha;ctx.drawImage(body,cx-R*1.4,cy-R*1.4,R*2.8,R*2.8);
  const ds=Math.max(.9,R/240);
  // land dots batched into 6 brightness bands: one fill per band instead of one per dot
  const bands=[];for(let k=0;k<6;k++)bands.push(new Path2D());const w=ds*1.2,h=ds*.6;
  for(let i=0;i<land.length;i+=STEP){const r=rot(land[i]);if(r[2]<0)continue;const k=Math.min(5,(r[2]*6)|0);bands[k].rect(cx+r[0]*R-h,cy-r[1]*R-h,w,w);}
- for(let k=0;k<6;k++){const f=(k+.5)/6;ctx.globalAlpha=.1+f*.8;ctx.fillStyle=f>.45?'rgb('+LIGHT+')':'rgb('+INK+')';ctx.fill(bands[k]);}
+ for(let k=0;k<6;k++){const f=(k+.5)/6;ctx.globalAlpha=(.1+f*.8)*alpha;ctx.fillStyle=f>.45?'rgb('+LIGHT+')':'rgb('+INK+')';ctx.fill(bands[k]);}
  ctx.globalAlpha=1;
  const hq=rot(HQ.v);
  for(const c of C){const cr=rot(c.v);ctx.beginPath();let f=true;for(let s=0;s<=30;s++){const q=arcPt(hq,cr,s/30,.26);if(!seen(q)){f=true;continue;}const p=P(q);if(f){ctx.moveTo(p[0],p[1]);f=false;}else ctx.lineTo(p[0],p[1]);}ctx.strokeStyle='rgba('+BRAND+','+(c===holding?.6:.18)+')';ctx.lineWidth=c===holding?1.6:1;ctx.stroke();}
- if(!reduce&&now>nextAt){const c=C[(Math.random()*C.length)|0];flights.push({c,start:now,dur:1500+Math.random()*600,dir:Math.random()<.5?1:-1});nextAt=now+500+Math.random()*500;}
+ if(!reduce&&now>nextAt){const c=C[(Math.random()*C.length)|0];flights.push({c,start:now,dur:2600+Math.random()*900,dir:Math.random()<.5?1:-1});nextAt=now+1100+Math.random()*900;}
  ctx.lineCap='round';
  for(let i=flights.length-1;i>=0;i--){const f=flights[i],t=Math.min(1,(now-f.start)/f.dur),cr=rot(f.c.v),a=f.dir===1?cr:hq,b=f.dir===1?hq:cr;
   let prev=null;for(let s=Math.max(0,t-.3);s<=t+1e-6;s+=.02){const q=arcPt(a,b,s,.26);if(!seen(q)){prev=null;continue;}const p=P(q);if(prev){ctx.strokeStyle='rgba('+LIGHT+','+(0.1+0.9*((s-(t-.3))/.3))+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();}prev=p;}

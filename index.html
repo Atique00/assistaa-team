@@ -35,6 +35,17 @@ img{max-width:100%}
 .xmore .btn{padding:10px 16px}
 .xmore a{color:var(--brand);font-weight:600}
 .xerr{color:#FFA79C}
+.dm-off,.dm-off *,.dm-off *::before,.dm-off *::after{animation-play-state:paused!important}
+.svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.svc-more::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.svc:hover .svc-more span{transform:translateX(3px)}.svc-more span{transition:transform .2s}
+.nav-dd{position:relative}
+.nav-dd .dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:300px;padding:8px;border-radius:16px;background:#0C1422;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.nav-dd:hover .dd,.nav-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-dd .dd a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.nav-dd .dd a:hover{background:#13203A}
+.nav-dd .dd b{display:block;font-size:14px;font-weight:600}.nav-dd .dd span{display:block;font-size:12.5px;color:var(--muted)}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Assistaa runs the back office for Shopify and ecommerce brands: customer support, chargeback and dispute handling, product listings and ad creatives, by an experienced team working with AI. 1M+ tickets resolved since 2019.">
@@ -44,7 +55,7 @@ img{max-width:100%}
 <style> :root{--bg:#050912;--surface:#0C1422;--ink:#F3F6FA;--muted:#AEB9C9;--line:#1B2638;--accent:#2CC0FF;--accent-ink:#021019;--accent-soft:#0A2639;--brand:#00AEEF;--signal:#7FE0FF;--good:#3CD58A;--blob1:#0091D4;--blob2:#0E6E7C;--blob3:#0E6E7C;--dot:#FFFFFF;--logo-edge:#000000;--con-bg:#08101C;--con-fg:#E9EEF5;--con-muted:#9AA6B6;--con-line:#22304A;--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--r:14px;--max:1180px;--page-bg:radial-gradient(1100px 560px at 78% -8%,rgba(0,174,239,.20),transparent 62%),radial-gradient(800px 480px at -5% 105%,rgba(127,224,255,.08),transparent 60%),linear-gradient(180deg,#070D18,#050912);color-scheme:dark;}
 .p-light{--bg:#F3F6FB;--surface:#FFFFFF;--ink:#07101B;--muted:#3A4555;--line:#D2D9E4;--accent:#0A7CC4;--accent-ink:#FFFFFF;--accent-soft:#DCF1FC;--signal:#0A7CC4;--good:#0B8A4C;--dot:#07101B;--logo-edge:#07101B;--page-bg:radial-gradient(1000px 520px at 85% -10%,rgba(0,174,239,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(127,224,255,.10),transparent 60%),linear-gradient(180deg,#FFFFFF,#EEF2F8);color-scheme:light;color:var(--ink);}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 a{color:inherit}
@@ -1136,7 +1147,12 @@ html .pfx i{opacity:0.68!important}html .bgfx .blob{opacity:0.6!important}
 <div class="wrap nav-in">
 <a class="logo liquid-logo" href="#home" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav class="nav-links" aria-label="Main">
-<a href="#services">Services</a>
+<div class="nav-dd"><a href="#services" aria-haspopup="true">Services</a><div class="dd" role="menu">
+<a role="menuitem" href="/services/shopify-customer-support"><b>Customer support</b><span>AI first replies, human final answers</span></a>
+<a role="menuitem" href="/services/shopify-chargebacks"><b>Chargebacks and disputes</b><span>15% only when we win</span></a>
+<a role="menuitem" href="/services/shopify-product-listings"><b>Product listings</b><span>Drafted, checked, then live</span></a>
+<a role="menuitem" href="/services/ecommerce-ad-creatives"><b>Ad creatives</b><span>Your style, from $2 an image</span></a>
+</div></div>
 <a href="#how">How it works</a>
 <a href="/xray">Store X-Ray</a>
 <a href="#case">Case study</a>
@@ -1211,21 +1227,25 @@ html .pfx i{opacity:0.68!important}html .bgfx .blob{opacity:0.6!important}
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Customer support</h3><span class="tag">Email · Chat · Social</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <circle class="rb-ant" cx="32" cy="4" r="2.4" fill="currentColor"/><path d="M32 6.5V10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>  <rect x="19" y="10" width="26" height="18" rx="7" fill="currentColor"/>  <g class="rb-eyes"><rect x="25" y="16.5" width="4.5" height="5" rx="2.2" fill="#06101A"/><rect x="34.5" y="16.5" width="4.5" height="5" rx="2.2" fill="#06101A"/></g>  <rect x="22" y="30" width="20" height="11" rx="4" fill="currentColor" opacity=".55"/>  <g class="rb-armL"><path d="M23 33L15 44" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15" cy="44.5" r="2.6" fill="currentColor"/></g>  <g class="rb-armR"><path d="M41 33L49 44" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="49" cy="44.5" r="2.6" fill="currentColor"/></g>  <rect x="6" y="47" width="52" height="12" rx="3.5" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2"/>  <g class="rb-keys"><rect x="10" y="50.5" width="6" height="5" rx="1.4"/><rect x="18" y="50.5" width="6" height="5" rx="1.4"/><rect x="26" y="50.5" width="12" height="5" rx="1.4"/><rect x="40" y="50.5" width="6" height="5" rx="1.4"/><rect x="48" y="50.5" width="6" height="5" rx="1.4"/></g></g><g class="cy cy2">  <rect x="5" y="8" width="36" height="24" rx="9" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 31l-3 8 11-7" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <rect class="ch-in" x="22" y="28" width="37" height="24" rx="9" fill="currentColor"/>  <circle class="ch-d" cx="32" cy="40" r="2.6" fill="#06101A"/><circle class="ch-d ch-d2" cx="40.5" cy="40" r="2.6" fill="#06101A"/><circle class="ch-d ch-d3" cx="49" cy="40" r="2.6" fill="#06101A"/></g><g class="cy cy3">  <circle cx="32" cy="25" r="10" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2"/>  <path d="M19 27a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>  <rect x="15.5" y="24" width="6" height="10" rx="3" fill="currentColor"/><rect x="42.5" y="24" width="6" height="10" rx="3" fill="currentColor"/>  <path d="M45.5 34c0 5-4 7.5-9.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="41.5" r="2.4" fill="currentColor"/>  <path d="M12 59c3-9 11-13 20-13s17 4 20 13" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <path class="hs-w" d="M53 20a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="hs-w hs-w2" d="M57.5 16a16 16 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g></svg></div>
 <p>Fast, human replies to every ticket. Order tracking, returns, refunds and sizing questions handled the way you would handle them.</p>
 <ul><li>Where-is-my-order</li><li>Returns and exchanges</li><li>Refunds logged</li><li>Comment moderation</li></ul>
+<a class="svc-more" href="/services/shopify-customer-support">See how it works <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Disputes and chargebacks</h3><span class="tag">PayPal · Stripe · Klarna · Shopify</span></div><svg class="viz viz-shield viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cyG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient><linearGradient id="cyG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient><linearGradient id="cyG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient></defs><g class="cy cy1"><circle class="cy-r" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><circle class="cy-r cy-r2" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><circle class="cy-r cy-r3" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><path d="M32 8l20 7.2V29c0 13.8-8.5 22.7-20 27.6C20.5 51.7 12 42.8 12 29V15.2z" fill="url(#cyG1)"/><path class="cy-chk" d="M23 32l6.5 6.5L42 26" fill="none" stroke="#021019" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cy cy2"><g class="cy-orbit"><path d="M32 2.5a30.5 30.5 0 1 1-21.6 8.9" fill="none" stroke="#3CD58A" stroke-width="3" stroke-linecap="round"/><path d="M6 5.5l4.6 6.2 6.9-3.6" fill="none" stroke="#3CD58A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M32 10l18 6.5v12.7c0 12.3-7.6 20.3-18 24.8-10.4-4.5-18-12.5-18-24.8V16.5z" fill="url(#cyG2)"/><text class="cy-usd" x="32" y="40" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="22" fill="#021019">$</text></g><g class="cy cy3"><path d="M32 3.5l24 8.6V29.5c0 16.2-10.1 26.8-24 32.5C18.1 56.3 8 45.7 8 29.5V12.1z" fill="url(#cyG3)"/><path class="cy-shk" d="M25 30v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#021019" stroke-width="4" stroke-linecap="round"/><rect x="21" y="29" width="22" height="17" rx="4" fill="#021019"/><g class="cy-kh"><circle cx="32" cy="36" r="2.6" fill="#BDEFFF"/><rect x="31" y="37" width="2" height="5" rx="1" fill="#BDEFFF"/></g></g></svg></div>
 <p>We gather tracking, order and conversation evidence and submit strong responses on time, so less of your revenue gets clawed back.</p>
 <ul><li>Evidence packs</li><li>Deadline tracking</li><li>Item not received</li><li>Not as described</li></ul>
+<a class="svc-more" href="/services/shopify-chargebacks">See how it works <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Listings and catalog</h3><span class="tag">Shopify · WooCommerce</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <path d="M8 6v50h50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>  <rect class="pf-b pf-b1" x="14" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".35"/><rect class="pf-b pf-b2" x="26" y="33" width="8" height="22" rx="2" fill="currentColor" opacity=".5"/><rect class="pf-b pf-b3" x="38" y="24" width="8" height="31" rx="2" fill="currentColor" opacity=".7"/>  <path class="pf-line" d="M12 42l11-9 9 5 20-24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>  <path class="pf-head" d="M42 12.5h11v11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cy cy2">  <path d="M13 22h32l3 33H10z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <path d="M21 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#06101A" stroke-width="3" stroke-linecap="round"/>  <text x="29" y="47" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="15" fill="#06101A">$</text>  <g class="bg-up"><path d="M54 40V12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M47 19l7-7 7 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>  <path class="bg-sp" d="M8 10l1.6 3.4L13 15l-3.4 1.6L8 20l-1.6-3.4L3 15l3.4-1.6z" fill="currentColor"/></g><g class="cy cy3">  <g class="gd"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="24.5" y="6" width="15" height="15" rx="4"/><rect x="43" y="6" width="15" height="15" rx="4"/><rect x="6" y="24.5" width="15" height="15" rx="4"/><rect x="24.5" y="24.5" width="15" height="15" rx="4"/><rect x="43" y="24.5" width="15" height="15" rx="4"/><rect x="6" y="43" width="15" height="15" rx="4"/><rect x="24.5" y="43" width="15" height="15" rx="4"/><rect x="43" y="43" width="15" height="15" rx="4"/></g></g></svg></div>
 <p>Product pages that sell and stay accurate: titles, descriptions, variants, size charts, collections and cost of goods.</p>
 <ul><li>Bulk uploads</li><li>Size charts</li><li>COGS updates</li><li>Catalog clean-up</li></ul>
+<a class="svc-more" href="/services/shopify-product-listings">See how it works <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Creatives and content</h3><span class="tag">Ads · Reels · Social</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <rect x="6" y="10" width="52" height="44" rx="8" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.4"/>  <g class="im-pic"><circle cx="21" cy="23" r="4.5" fill="currentColor"/><path d="M10 50l14-16 9 10 7-7 14 13z" fill="currentColor"/></g>  <text class="im-usd" x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" fill="currentColor">$</text></g><g class="cy cy2">  <circle class="pl-p" cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle class="pl-p pl-p2" cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="2"/>  <circle cx="32" cy="32" r="16" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/>  <path d="M27.5 24.5v15l13-7.5z" fill="currentColor"/>  <g class="pl-eq"><rect x="6" y="50" width="4" height="8" rx="2"/><rect x="12" y="46" width="4" height="12" rx="2"/><rect x="48" y="44" width="4" height="14" rx="2"/><rect x="54" y="49" width="4" height="9" rx="2"/></g></g><g class="cy cy3">  <rect x="18" y="5" width="26" height="54" rx="6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.4"/>  <clipPath id="phClip"><rect x="21" y="11" width="20" height="42" rx="2"/></clipPath>  <g clip-path="url(#phClip)"><g class="ph-feed"><rect x="22" y="12" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="26" width="13" height="3" rx="1.5" fill="currentColor" opacity=".45"/><rect x="22" y="32" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="46" width="10" height="3" rx="1.5" fill="currentColor" opacity=".45"/><rect x="22" y="52" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="66" width="13" height="3" rx="1.5" fill="currentColor" opacity=".45"/></g></g>  <path class="ph-h" d="M52 30c-2.6-2.4-6.5-.3-5.4 2.8.7 2 5.4 5.4 5.4 5.4s4.7-3.4 5.4-5.4c1.1-3.1-2.8-5.2-5.4-2.8z" fill="#FF6B9A"/>  <path class="ph-h ph-h2" d="M9 38c-2-1.9-5.1-.2-4.3 2.2.6 1.6 4.3 4.3 4.3 4.3s3.7-2.7 4.3-4.3c.8-2.4-2.3-4.1-4.3-2.2z" fill="#FF6B9A"/></g></svg></div>
 <p>Scroll-stopping ad creatives and short videos for new launches, with variations ready to test from day one.</p>
 <ul><li>Ad creatives</li><li>Motion graphics</li><li>Product videos</li><li>Launch packs</li></ul>
+<a class="svc-more" href="/services/ecommerce-ad-creatives">See how it works <span aria-hidden="true">→</span></a>
 </article>
 </div>
 </div>
@@ -1567,7 +1587,7 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
 <div class="wrap foot">
 <a class="logo liquid-logo" href="#home" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav aria-label="Footer">
-<a href="#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/xray">Store X-Ray</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#book">Contact</a>
+<a href="#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/blog">Guides</a><a href="/xray">Store X-Ray</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#book">Contact</a>
 </nav>
 <span>© 2026 Assistaa · Based in Dhaka, serving stores worldwide · <a href="/privacy.html">Privacy</a></span>
 </div>
@@ -1583,7 +1603,7 @@ const h = (location.hash || '').replace('#','');
 if (h === 'about'){ home.hidden = true; about.hidden = false; window.scrollTo(0,0); return; }
 if (h === 'book' && !about.hidden){ about.hidden = true; home.hidden = false; }
 about.hidden = true; home.hidden = false;
-if (sectionIds.includes(h)){ const el = document.getElementById(h); if (el) requestAnimationFrame(()=>el.scrollIntoView({behavior: reduce?'auto':'smooth'}
+if (sectionIds.includes(h)){ const el = document.getElementById(h); if (el) requestAnimationFrame(()=>el.scrollIntoView({behavior: (reduce || Math.abs(el.getBoundingClientRect().top) > innerHeight*1.5)?'auto':'smooth'}
 )); }
 else if (h === 'home'){ window.scrollTo({top:0,behavior: reduce?'auto':'smooth'}
 ); }
@@ -1821,7 +1841,7 @@ nums.forEach(n=>co.observe(n));
     });
 
     let visible = true;
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting), {threshold: 0}).observe(tw);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }), {threshold: 0}).observe(tw);
     let last = performance.now();
     function loop(now){
       const dt = Math.min(64, now - last); last = now;
@@ -1837,8 +1857,9 @@ nums.forEach(n=>co.observe(n));
           if (half > 0) { if (st.row.scrollLeft >= half) { st.row.scrollLeft -= half; st.x = st.row.scrollLeft; } else if (st.row.scrollLeft <= 0 && st.dir < 0) { st.row.scrollLeft += half; st.x = st.row.scrollLeft; } }
         });
       }
-      raf = requestAnimationFrame(loop);
+      raf = (visible && !document.hidden) ? requestAnimationFrame(loop) : 0;
     }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } });
     raf = requestAnimationFrame(loop);
   })();
   /* Lower pages: cursor glow on glass cards + live step cycle */
@@ -1985,8 +2006,12 @@ const cq=proj(cp); if (cp[2]>-0.2){ ctx.globalAlpha=.85; ctx.fillStyle=cBrand; c
 );
 const hq=proj(hp); if (hp[2]>-0.3){ ctx.globalAlpha=1; ctx.fillStyle=cSig; ctx.beginPath(); ctx.arc(hq[0],hq[1],4.5,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=.35; ctx.beginPath(); ctx.arc(hq[0],hq[1],9+4*Math.sin(t/300),0,Math.PI*2); ctx.fill(); }
 ctx.globalAlpha=1;
-if (!reduce) (window.__globeRaf||requestAnimationFrame)(frame);
+if (!reduce && gVis && !document.hidden) (window.__globeRaf||requestAnimationFrame)(frame); else gRun=false;
 }
+let gVis=true,gRun=true;
+function gStart(){ if(!gRun && gVis && !document.hidden){ gRun=true; t0=performance.now(); requestAnimationFrame(frame); } }
+if('IntersectionObserver' in window) new IntersectionObserver(es=>{ gVis=es[0].isIntersecting; gStart(); }).observe(cv);
+document.addEventListener('visibilitychange',gStart);
 requestAnimationFrame(frame);
 addEventListener('pointermove',e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); }
 ,{passive:true}
@@ -2318,6 +2343,16 @@ hs.forEach(function(h){io.observe(h);});})();
 var _raf=window.requestAnimationFrame.bind(window),vis=true,parked=null;
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&parked){var f=parked;parked=null;_raf(f);}}).observe(cv);
 window.__globeRaf=function(f){if(vis)return _raf(f);parked=f;return 0;};})();
+</script>
+<script>
+/* Pause decorative animations in sections that are off screen, so scrolling and jumps stay smooth on Mac and iPhone. */
+(function(){ if(!('IntersectionObserver' in window)) return;
+ const els=[...document.querySelectorAll('main section, footer, .bgfx, .pfx')];
+ els.forEach(e=>e.classList.add('dm-off'));
+ const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('dm-off',!en.isIntersecting)),{rootMargin:'200px 0px'});
+ els.forEach(e=>io.observe(e));
+ document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('dm-off',document.hidden));
+})();
 </script>
 </body>
 </html>

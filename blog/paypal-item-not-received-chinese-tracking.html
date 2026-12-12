@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayPal "item not received" with Chinese tracking: how to win · Assistaa</title>
+<meta name="description" content="Your PayPal tracking stops in China, so the buyer wins &quot;item not received&quot;. Here is how to find the local USPS or courier tracking number, what PayPal needs as proof, and a response you can copy.">
+<link rel="canonical" href="https://assistaa.com/blog/paypal-item-not-received-chinese-tracking">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<meta property="og:title" content="PayPal item not received with Chinese tracking: how to win">
+<meta property="og:description" content="Find the local courier tracking behind a Chinese tracking number and give PayPal the proof of delivery it needs.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://assistaa.com/blog/paypal-item-not-received-chinese-tracking">
+<meta name="theme-color" content="#050912">
+<meta property="og:image" content="https://assistaa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#050912;--surface:#0C1422;--ink:#F3F6FA;--muted:#AEB9C9;--line:#1B2638;--accent:#2CC0FF;--accent-ink:#021019;--accent-soft:#0A2639;--brand:#00AEEF;--signal:#7FE0FF;--good:#3CD58A;--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--max:1180px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 78% -8%,rgba(0,174,239,.20),transparent 62%),linear-gradient(180deg,#070D18,#050912 900px) no-repeat #050912;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-body);padding:15px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px -10px var(--accent)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,#050912 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lq{display:block;flex:none;background:linear-gradient(110deg,#00AEEF 0%,#00AEEF 35%,#B9F1FF 50%,#00AEEF 65%,#0077D9 100%) 0 0/220% 100%;animation:lqsh 5s linear infinite}
+.lq-mark{width:36px;height:37px;-webkit-mask:url(/brand/assistaa-mark.svg) center/contain no-repeat;mask:url(/brand/assistaa-mark.svg) center/contain no-repeat}
+.lq-word{width:118px;height:24px;-webkit-mask:url(/brand/assistaa-wordmark.svg) center/contain no-repeat;mask:url(/brand/assistaa-wordmark.svg) center/contain no-repeat}
+@keyframes lqsh{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.lq{animation:none}}
+.nav-links{display:flex;gap:26px;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-act{display:flex;gap:10px}
+.nav-act .btn{padding:11px 16px;font-size:14px}
+@media (max-width:900px){.nav-links{display:none}}
+@media (max-width:520px){.nav-login{display:none}.lq-word{width:96px;height:20px}}
+section{padding:88px 0}
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.big{font:800 clamp(56px,9vw,96px)/1 var(--f-display);letter-spacing:-.04em;color:var(--brand);margin:18px 0 4px}
+.big-sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);margin-top:18px;max-width:600px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font:500 12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.cmp h2{font-size:clamp(24px,2.6vw,30px)}
+.cmp p.s{color:var(--muted);margin-top:10px;font-size:15px}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cmp-box{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cmp-box small{display:block;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cmp-box b{display:block;font:800 34px/1.1 var(--f-display);margin-top:6px}
+.cmp-box.us{border:2px solid var(--brand);background:var(--accent-soft)}
+.cmp-box.us b{color:var(--brand)}
+.cmp-note{font-size:13px;color:var(--muted);margin-top:14px}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step b{font:500 13px var(--f-mono);color:var(--brand)}
+.step h3{font-size:22px;margin:10px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.list li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%232CC0FF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.list b{display:block}
+.list span{color:var(--muted)}
+.card h3{font-size:22px;margin-bottom:18px}
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+@media (max-width:820px){.case{grid-template-columns:1fr}}
+.case h2{font-size:clamp(28px,3.6vw,40px);margin-top:10px}
+.case p{color:var(--muted);margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.stat strong{display:block;font:800 30px/1.1 var(--f-display);color:var(--brand)}
+.stat span{font-size:14px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font:600 18px var(--f-body);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:10px}
+.form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea{background:#08101C;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--f-body);padding:13px 14px;width:100%}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+.form-msg{font-size:14px}
+.cta-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+@media (max-width:900px){.cta-grid{grid-template-columns:1fr}}
+.cta-grid h2{font-size:clamp(30px,4vw,44px);margin-top:10px}
+.cta-grid p{color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{color:var(--ink)}
+.foot .lq-mark{width:30px;height:31px}.foot .lq-word{width:94px;height:19px}
+.svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.svc-more::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.svc:hover .svc-more span{transform:translateX(3px)}.svc-more span{transition:transform .2s}
+.nav-dd{position:relative}
+.nav-dd .dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:300px;padding:8px;border-radius:16px;background:#0C1422;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.nav-dd:hover .dd,.nav-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-dd .dd a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.nav-dd .dd a:hover{background:#13203A}
+.nav-dd .dd b{display:block;font-size:14px;font-weight:600}.nav-dd .dd span{display:block;font-size:12.5px;color:var(--muted)}
+.post{max-width:760px}
+.post h1{font-size:clamp(32px,4.4vw,50px);margin:14px 0 16px}
+.post .meta{font:500 13px var(--f-mono);color:var(--muted)}
+.post h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
+.post p,.post li{font-size:17.5px;line-height:1.75;color:#D6DEE9}
+.post p{margin:0 0 16px}
+.post ul,.post ol{padding-left:22px;margin:0 0 18px;display:grid;gap:8px}
+.post b{color:var(--ink)}
+.post code{font:500 14px var(--f-mono);background:#0C1422;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.post .quote{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:0 14px 14px 0;background:var(--surface);padding:18px 20px;margin:10px 0 20px;font-size:16px;line-height:1.7;color:#D6DEE9;white-space:pre-line}
+.post .callout{border:1px solid #1E5B7A;background:#081B29;border-radius:16px;padding:18px 20px;margin:24px 0}
+.post table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}
+.post td,.post th{border:1px solid var(--line);padding:10px 12px;text-align:left;color:#D6DEE9;vertical-align:top}
+.post th{background:#0C1422;color:var(--ink)}
+.post .cta{margin-top:40px}
+</style>
+<link rel="stylesheet" href="/demo.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "PayPal \"item not received\" with Chinese tracking: how to win", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com"}, "publisher": {"@type": "Organization", "name": "Assistaa", "logo": {"@type": "ImageObject", "url": "https://assistaa.com/brand/assistaa-mark.svg"}}, "image": "https://assistaa.com/og.png", "mainEntityOfPage": "https://assistaa.com/blog/paypal-item-not-received-chinese-tracking"}
+</script>
+</head>
+<body>
+<header class="nav">
+<div class="wrap nav-in">
+<a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
+<nav class="nav-links" aria-label="Main">
+<div class="nav-dd"><a href="/#services" aria-haspopup="true">Services</a><div class="dd" role="menu">
+<a role="menuitem" href="/services/shopify-customer-support"><b>Customer support</b><span>AI first replies, human final answers</span></a>
+<a role="menuitem" href="/services/shopify-chargebacks"><b>Chargebacks and disputes</b><span>15% only when we win</span></a>
+<a role="menuitem" href="/services/shopify-product-listings"><b>Product listings</b><span>Drafted, checked, then live</span></a>
+<a role="menuitem" href="/services/ecommerce-ad-creatives"><b>Ad creatives</b><span>Your style, from $2 an image</span></a>
+</div></div>
+<a href="/#pricing">Pricing</a>
+<a href="/blog">Guides</a>
+<a href="/#about">About</a>
+<a href="/xray">Store X-Ray</a>
+</nav>
+<div class="nav-act"><a class="btn btn-ghost nav-login" href="/app/login">Log in</a><a class="btn btn-primary" href="/#book">Book a call <span aria-hidden="true">→</span></a></div>
+</div>
+</header>
+
+<main>
+<section style="padding-top:56px">
+<div class="wrap post">
+<span class="eyebrow">Disputes guide</span>
+<h1>PayPal "item not received" with Chinese tracking: how to win</h1>
+<p class="meta">Assistaa · 12 December 2026 · 6 min read</p>
+
+<p>You shipped the order. The buyer opens an "item not received" case. You add your tracking number, and you still lose. If you ship from China with carriers like YunExpress, Yanwen, 4PX or Cainiao, this is one of the most common ways stores lose money on PayPal.</p>
+<p>The good news: most of these parcels <b>were</b> delivered. The proof is just hiding under a second tracking number. Here's how to find it and use it.</p>
+
+<h2>Why the Chinese tracking number loses</h2>
+<p>Cross-border parcels change hands. The Chinese carrier flies the parcel to the buyer's country, then hands it to a local courier for the last mile, for example USPS in the US, Royal Mail in the UK or Australia Post. That local courier gives the parcel <b>its own tracking number</b>.</p>
+<p>Your original number often stops at something like "arrived in destination country" or "handed over to local carrier". PayPal sees no delivery, so the buyer wins.</p>
+
+<h2>What PayPal needs to see</h2>
+<p>For an "item not received" case, PayPal's Seller Protection asks for proof of delivery from the shipping company. In plain terms:</p>
+<ul>
+<li>An <b>online, verifiable tracking number</b></li>
+<li>The <b>date of delivery</b> and a <b>"delivered" status</b></li>
+<li>Delivery to the <b>address on the PayPal Transaction Details page</b></li>
+<li><b>Signature confirmation</b> if the payment, including shipping and tax, is $750 or more</li>
+</ul>
+<p>A Chinese number that never says "delivered" doesn't meet the second point. The local courier's number usually does.</p>
+
+<h2>How to find the local courier tracking number</h2>
+<ol>
+<li><b>Open the full tracking history</b> on the Chinese carrier's own site, not just the summary in your store. Look for an event like "handed to USPS", "transferred to last-mile carrier" or a line showing a second number.</li>
+<li><b>Check a multi-carrier tracker.</b> Tools like 17TRACK and Parcels often show both the Chinese leg and the local leg on one page, including the last-mile number.</li>
+<li><b>Ask your supplier or fulfilment agent.</b> They can usually pull the last-mile number from the carrier's system in a few minutes.</li>
+<li><b>Recognise the format.</b> US last-mile numbers from USPS are long and often start with <code>92</code>, <code>93</code> or <code>94</code>.</li>
+<li><b>Open it on the local courier's own website</b> (usps.com, royalmail.com and so on) and check three things: the "delivered" status, the delivery date, and that the city and ZIP or postcode match the buyer's address in PayPal.</li>
+</ol>
+
+<div class="callout"><b>Example.</b> A YunExpress number stopped at "arrived in the USA" on 24 November. Its full history showed a handover to USPS with a new number. On usps.com that number showed "delivered, in mailbox" on 27 November in the buyer's ZIP code, 9 days before the buyer opened the case.</div>
+
+<h2>What to submit</h2>
+<table>
+<tr><th>Evidence</th><th>What to include</th></tr>
+<tr><td>Tracking</td><td>Add the <b>local courier</b> and its tracking number to the case, not only the Chinese number.</td></tr>
+<tr><td>Proof of delivery</td><td>A screenshot or PDF from the local courier's site showing "delivered", the date and the city/ZIP.</td></tr>
+<tr><td>Carrier handover</td><td>The Chinese tracking page showing the handover to the local courier, so the two numbers are clearly linked.</td></tr>
+<tr><td>Address match</td><td>The order's shipping address, matching the PayPal transaction address.</td></tr>
+<tr><td>Messages</td><td>Any emails with the buyer, especially if they never contacted you before opening the case.</td></tr>
+</table>
+
+<h2>A response you can copy</h2>
+<div class="quote">Dear PayPal Disputes Team,
+
+We respectfully dispute this claim. Order #[number] shipped on [date] with [Chinese carrier] tracking [number]. On [date] the parcel was handed to [local courier] for final delivery under tracking [local number].
+
+[Local courier] shows the parcel as delivered on [date] to [city, ZIP], which matches the shipping address on this transaction. The buyer did not contact us before opening this case.
+
+The tracking history and proof of delivery are attached. We ask that PayPal review the evidence and close this case in our favour.
+
+Kind regards,
+Customer Support Team</div>
+
+<h2>When you'll probably lose</h2>
+<ul>
+<li>The local tracking never shows "delivered", only "in transit" or "returned to sender".</li>
+<li>The delivery city or ZIP doesn't match the PayPal transaction address.</li>
+<li>The order was $750 or more and there's no signature confirmation.</li>
+<li>The buyer filed the claim with their card issuer instead of PayPal. PayPal's Seller Protection doesn't cover "item not received" chargebacks filed with the card issuer, though you can still respond with the same evidence.</li>
+</ul>
+
+<h2>How to stop this happening again</h2>
+<ul>
+<li><b>Add the last-mile number</b> to the order in Shopify and PayPal as soon as your carrier gives it, so the case is already covered.</li>
+<li><b>Use a carrier that syncs the local number</b>, or a tracking app that shows both legs to customers. Fewer "where is my order" emails turn into claims.</li>
+<li><b>Send a "delivered" email</b> with the local courier link. Many buyers open cases simply because their tracking page stopped updating.</li>
+<li><b>Get signature confirmation</b> on orders of $750 or more.</li>
+</ul>
+
+<div class="callout cta"><b>Want this done for you?</b> Our team finds the local courier tracking, builds the evidence and answers every PayPal, Shopify, Stripe and Klarna dispute before your deadline. You pay 15% of what we recover, and nothing if we lose.<br><br><a class="btn btn-primary" href="/services/shopify-chargebacks">See how we fight chargebacks <span aria-hidden="true">→</span></a></div>
+<p class="meta">This guide is general information, not legal advice. PayPal's rules can change, so check the current Seller Protection terms for your country.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
+<nav aria-label="Footer"><a href="/#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/blog">Guides</a><a href="/xray">Store X-Ray</a><a href="/#pricing">Pricing</a><a href="/#about">About</a></nav>
+<span>© 2026 Assistaa · Based in Dhaka, serving stores worldwide · <a href="/privacy.html">Privacy</a></span>
+</div>
+</footer>
+</body>
+</html>

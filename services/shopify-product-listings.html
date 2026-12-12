@@ -117,6 +117,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 .foot nav a{text-decoration:none}
 .foot nav a:hover{color:var(--ink)}
 .foot .lq-mark{width:30px;height:31px}.foot .lq-word{width:94px;height:19px}
+.svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.svc-more::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.svc:hover .svc-more span{transform:translateX(3px)}.svc-more span{transition:transform .2s}
+.nav-dd{position:relative}
+.nav-dd .dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:300px;padding:8px;border-radius:16px;background:#0C1422;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.nav-dd:hover .dd,.nav-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-dd .dd a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.nav-dd .dd a:hover{background:#13203A}
+.nav-dd .dd b{display:block;font-size:14px;font-weight:600}.nav-dd .dd span{display:block;font-size:12.5px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/demo.css">
 <script type="application/ld+json">
@@ -128,7 +138,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <div class="wrap nav-in">
 <a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav class="nav-links" aria-label="Main">
-<a href="/#services">Services</a>
+<div class="nav-dd"><a href="/#services" aria-haspopup="true">Services</a><div class="dd" role="menu">
+<a role="menuitem" href="/services/shopify-customer-support"><b>Customer support</b><span>AI first replies, human final answers</span></a>
+<a role="menuitem" href="/services/shopify-chargebacks"><b>Chargebacks and disputes</b><span>15% only when we win</span></a>
+<a role="menuitem" href="/services/shopify-product-listings"><b>Product listings</b><span>Drafted, checked, then live</span></a>
+<a role="menuitem" href="/services/ecommerce-ad-creatives"><b>Ad creatives</b><span>Your style, from $2 an image</span></a>
+</div></div>
 <a href="#how">How it works</a>
 <a href="#demo">See it work</a>
 <a href="#pricing">Pricing</a>
@@ -273,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <footer>
 <div class="wrap foot">
 <a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
-<nav aria-label="Footer"><a href="/#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/xray">Store X-Ray</a><a href="/#pricing">Pricing</a><a href="/#about">About</a></nav>
+<nav aria-label="Footer"><a href="/#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/blog">Guides</a><a href="/xray">Store X-Ray</a><a href="/#pricing">Pricing</a><a href="/#about">About</a></nav>
 <span>© 2026 Assistaa · Based in Dhaka, serving stores worldwide · <a href="/privacy.html">Privacy</a></span>
 </div>
 </footer>

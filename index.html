@@ -39,7 +39,7 @@ img{max-width:100%}
 .svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
 .svc-more::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
 .svc:hover .svc-more span{transform:translateX(3px)}.svc-more span{transition:transform .2s}
-.nav-dd{position:relative}
+.nav-dd{position:relative;display:flex;align-items:center;align-self:center}
 .nav-dd .dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:300px;padding:8px;border-radius:16px;background:#0C1422;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
 .nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
 .nav-dd:hover .dd,.nav-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -2256,7 +2256,7 @@ stage.addEventListener('pointermove',e=>{
  for(const c of C){const r=rot(c.v);if(r[2]<0.05)continue;const p=P(r),d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=c;}}
  if(best){hoverC=best;hoverUntil=performance.now()+1500;}
 });
-const end=()=>{if(!drag)return;drag=null;stage.classList.remove('drag');phase='spin';spinV=0;};
+const end=()=>{if(!drag)return;drag=null;stage.classList.remove('drag');seg=null;phase='resume';};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 // the featured place: the one nearest the front-right of the globe; keep it until it turns away
 function pickFeatured(){
@@ -2266,21 +2266,29 @@ function pickFeatured(){
  for(const c of all){const r=rot(c.v);if(r[2]<0.7||r[0]<-0.1)continue;const sc=r[2]+r[0]*0.6+(c===HQ?0.15:0)+(c.key?0.1:0);if(sc>bs){bs=sc;best=c;}}
  holding=best;
 }
+// ---- guided tour: Netherlands, United States, Germany, France, United Kingdom, then the rest, then HQ ----
+const ORDER=['Netherlands','United States','Germany','France','United Kingdom','Canada','Ireland','Italy','Poland','Saudi Arabia','Qatar','Australia','Singapore','Mexico','Chile','Venezuela','Morocco'];
+const TOUR=ORDER.map(n=>C.find(c=>c.name===n)).filter(Boolean).concat(C.filter(c=>!ORDER.includes(c.name))).concat([HQ]);
+function aimNear(p,from){const a=aimAt(p,from);let y=a.yaw;while(y-from>Math.PI)y-=TAU;while(y-from<-Math.PI)y+=TAU;return{yaw:y,pitch:a.pitch};}
+let ti=0,seg=null,holdUntil=0;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function goTo(i,now){ti=i%TOUR.length;const tgt=aimNear(TOUR[ti],yaw);const d=Math.abs(tgt.yaw-yaw)+Math.abs(tgt.pitch-pitch);seg={fy:yaw,fp:pitch,ty:tgt.yaw,tp:tgt.pitch,t0:now,dur:1400+d*900};}
 function motion(now,dt){
  if(phase==='drag')return;
- if(introStart===null)introStart=now;
- if(reduce){yaw=hqAim.yaw;pitch=TILT;alpha=1;holding=HQ;return;}
- if(phase==='intro'){
-  const t=Math.min(1,(now-introStart)/INTRO),e=1-Math.pow(1-t,3);
-  yaw=startYaw+(hqAim.yaw-startYaw)*e;pitch=TILT*e;alpha=Math.min(1,t*1.6);
-  holding=t>0.7?HQ:null;
-  if(t>=1){phase='spin';spinV=SPIN;}
+ if(introStart===null){introStart=now;const a0=aimNear(TOUR[0],yaw);yaw=a0.yaw-0.9;pitch=0;goTo(0,now);seg.dur=INTRO;}
+ if(reduce){const a0=aimNear(TOUR[0],yaw);yaw=a0.yaw;pitch=a0.pitch;alpha=1;holding=TOUR[0];return;}
+ alpha=Math.min(1,alpha+dt/1200);
+ if(phase==='resume'){goTo(ti+1,now);phase='spin';}
+ if(seg){
+  const t=Math.min(1,(now-seg.t0)/seg.dur),e=ease(t);
+  yaw=seg.fy+(seg.ty-seg.fy)*e;pitch=seg.fp+(seg.tp-seg.fp)*e;
+  holding=t>0.75?TOUR[ti]:null;
+  if(t>=1){seg=null;holdUntil=now+(TOUR[ti].key||TOUR[ti]===HQ?3800:2800);}
   return;
  }
- spinV+=(SPIN-spinV)*Math.min(1,dt/1200);      // ease back up to speed after a drag
- yaw+=dt*spinV;
- pitch+=(TILT-pitch)*Math.min(1,dt/1500);       // drift back to the resting tilt
- pickFeatured();
+ holding=TOUR[ti];
+ yaw+=dt*SPIN*0.15;
+ if(now>=holdUntil)goTo(ti+1,now);
 }
 let vis=true,raf=0,last=performance.now(),nextAt=0;const flights=[],rips=[];
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}}).observe(stage);

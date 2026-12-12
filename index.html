@@ -1399,7 +1399,7 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
         <div class="plan pop rv tilt">
           <span class="pop-tag">Most chosen</span>
           <h3>AI + human support</h3>
-          <div class="price">$0.40<small> / ticket</small></div>
+          <div class="price">$0.59<small> / ticket</small></div>
           <p class="plan-base">+ $300 / month platform fee</p>
           <p>AI drafts every reply from your policies and order data. A trained agent checks it and sends it.</p>
           <ul>
@@ -1407,13 +1407,13 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
             <li><span>✓</span><span>Refunds, returns and order issues</span></li>
             <li><span>✓</span><span>Live dashboard and weekly report</span></li>
           </ul>
-          <div class="tiers"><span><b>$0.40</b>first 2,000</span><span><b>$0.30</b>up to 10,000</span><span><b>$0.22</b>above 10,000</span></div>
+          <div class="tiers"><span><b>$0.59</b>first 3,000</span><span><b>$0.49</b>3,001 to 9,000</span><span><b>$0.39</b>above 9,000</span></div>
           <a class="btn btn-primary" href="#book">Book a call <span class="arrow">→</span></a>
         </div>
         <div class="plan rv tilt">
           <h3>Disputes and chargebacks</h3>
           <div class="price">15%<small> of what we win</small></div>
-          <p class="plan-base">No win, no fee · 15% of each case we win</p>
+          <p class="plan-base">No win, no fee · $10 minimum per case we win</p>
           <p>We build the evidence and respond before every deadline. If the case is lost, you pay nothing.</p>
           <ul>
             <li><span>✓</span><span>PayPal, Stripe and Klarna disputes</span></li>
@@ -1424,12 +1424,12 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
         </div>
         <div class="plan rv tilt">
           <h3>Listings and creatives</h3>
-          <div class="price">$0.65<small> / listing</small></div>
-          <p class="plan-base">Premium listings $2 · min. 500 listings a month</p>
+          <div class="price">$0.75<small> / listing</small></div>
+          <p class="plan-base">Unlimited variants · $0.65 from 3,001 · $0.55 from 9,001 · min. 500 a month</p>
           <p>Titles, descriptions, variants, collections and pricing rules, checked by a person before they go live.</p>
           <ul>
             <li><span>✓</span><span>Premium: research, images, size chart, translation</span></li>
-            <li><span>✓</span><span>Ad creatives $5 each, or 20 for $79</span></li>
+            <li><span>✓</span><span>Ad creatives $2 each, $1.65 each after 500</span></li>
             <li><span>✓</span><span>Bulk uploads and catalog clean-up</span></li>
           </ul>
           <a class="btn btn-ghost" href="#book">Talk to us</a>
@@ -1441,8 +1441,8 @@ Super customer service! Recommended</blockquote><figcaption><span class="rc-cc">
           <label class="cs"><span>Tickets a month<output id="o-t">1,500</output></span><input type="range" id="c-t" min="0" max="20000" step="100" value="1500"></label>
           <label class="cs"><span>Disputes won a month<output id="o-d">10</output></span><input type="range" id="c-d" min="0" max="100" step="1" value="10"></label>
           <label class="cs"><span>Average order value<output id="o-a">$60</output></span><input type="range" id="c-a" min="15" max="400" step="5" value="60"></label>
-          <label class="cs"><span>Listings a month<output id="o-l">0</output></span><input type="range" id="c-l" min="0" max="5000" step="50" value="0"></label>
-          <label class="cs"><span>Ad creatives a month<output id="o-c">0</output></span><input type="range" id="c-c" min="0" max="200" step="5" value="0"></label>
+          <label class="cs"><span>Listings a month<output id="o-l">0</output></span><input type="range" id="c-l" min="0" max="12000" step="100" value="0"></label>
+          <label class="cs"><span>Ad creatives a month<output id="o-c">0</output></span><input type="range" id="c-c" min="0" max="1000" step="10" value="0"></label>
         </div>
         <div class="calc-out" aria-live="polite">
           <small>Estimated monthly total</small>
@@ -1855,15 +1855,17 @@ nums.forEach(n=>co.observe(n));
     const $ = id => document.getElementById(id); if (!$('calc')) return;
     const ins = ['c-t','c-d','c-a','c-l','c-c'].map($);
     const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-    function support(t){ if (!t) return 0; const a = Math.min(t, 2000), b = Math.min(Math.max(t - 2000, 0), 8000), c = Math.max(t - 10000, 0); return 300 + a * .40 + b * .30 + c * .22; }
+    function support(t){ if (!t) return 0; const a = Math.min(t, 3000), b = Math.min(Math.max(t - 3000, 0), 6000), c = Math.max(t - 9000, 0); return 300 + a * .59 + b * .49 + c * .39; }
+    function listings(l){ if (!l) return 0; const n = Math.max(l, 500); return Math.min(n, 3000) * .75 + Math.min(Math.max(n - 3000, 0), 6000) * .65 + Math.max(n - 9000, 0) * .55; }
+    function creatives(c){ return Math.min(c, 500) * 2 + Math.max(c - 500, 0) * 1.65; }
     let shown = 0, target = 0, anim = 0;
     function tick(){ shown += (target - shown) * .18; if (Math.abs(target - shown) < .5) shown = target; $('c-total').textContent = fmt(shown); if (shown !== target) anim = requestAnimationFrame(tick); }
     function calc(){
       const [t, d, a, l, c] = ins.map(i => +i.value);
       ins.forEach(i => i.style.setProperty('--fill', ((i.value - i.min) / (i.max - i.min) * 100) + '%'));
       $('o-t').textContent = t.toLocaleString('en-US'); $('o-d').textContent = d; $('o-a').textContent = '$' + a; $('o-l').textContent = l.toLocaleString('en-US'); $('o-c').textContent = c;
-      const s = support(t), dis = d * a * .15, li = l ? Math.max(l, 500) * .65 : 0, cr = Math.floor(c / 20) * 79 + Math.min((c % 20) * 5, 79);
-      const rows = [['Support', s, t ? `${t.toLocaleString('en-US')} tickets + $300 platform` : 'Not included'], ['Disputes won', dis, d ? `${d} × ${fmt(a * .15)}` : 'Not included'], ['Listings', li, l ? `${Math.max(l, 500).toLocaleString('en-US')} × $0.65` : 'Not included'], ['Creatives', cr, c ? `${c} images` : 'Not included']];
+      const s = support(t), dis = d * Math.max(10, a * .15), li = listings(l), cr = creatives(c);
+      const rows = [['Support', s, t ? `${t.toLocaleString('en-US')} tickets + $300 platform` : 'Not included'], ['Disputes won', dis, d ? `${d} × ${fmt(Math.max(10, a * .15))}` : 'Not included'], ['Listings', li, l ? `${Math.max(l, 500).toLocaleString('en-US')} listings` : 'Not included'], ['Creatives', cr, c ? `${c} images` : 'Not included']];
       $('c-break').innerHTML = rows.map(([k, v, n]) => `<li><span>${k}<br><small style="text-transform:none;letter-spacing:0">${n}</small></span><b>${fmt(v)}</b></li>`).join('');
       target = s + dis + li + cr; cancelAnimationFrame(anim); if (reduce) { shown = target; $('c-total').textContent = fmt(target); } else tick();
     }

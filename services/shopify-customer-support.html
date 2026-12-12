@@ -160,6 +160,34 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 .sentok{color:var(--good);font-weight:600;opacity:0;transition:opacity .4s}
 .sentok.on{opacity:1}
 .demo-note{font-size:12px;color:var(--muted);margin-top:10px}
+.thread{height:560px;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:16px;scroll-behavior:smooth}
+.thread .bub{display:none;flex:none}
+.thread .bub.on{display:block;animation:fadein .45s}
+.bub.cu.angry{border-color:#5A2A2A;background:#160C0F}
+.bub.cu.angry small{color:#FFA79C}
+.bub.hu{border-color:#1F6B45;background:#08180F}
+.bub.hu small{color:#8FF0BE}
+.bub .att{display:flex;gap:6px;margin-top:6px}.bub .att i{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,#3B4A3F,#1C2620);border:1px solid #2A3A30}
+.bub.act{border-style:dashed;border-color:#3CD58A;background:transparent;font-size:13px;color:#8FF0BE}
+.pane{display:none}.pane.on{display:block;animation:fadein .4s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kv{display:grid;gap:8px;font-size:13px}
+.kv div{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.kv b{color:var(--ink);font-weight:500;text-align:right}
+.pill{display:inline-block;font:600 11px var(--f-mono);padding:3px 8px;border-radius:999px;background:#0B2A1C;color:#8FF0BE}
+.os-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;font:600 13px var(--f-body)}
+.os-head .lq-mark{width:20px;height:21px}
+.fld{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:8px;background:#08101C}
+.fld small{display:block;font:500 10.5px var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.sheet{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.sheet td,.sheet th{border:1px solid #1B2638;padding:5px 6px;text-align:left;color:var(--muted);font-weight:400}
+.sheet th{color:var(--ink);font-weight:500;background:#0C1422}
+.sheet tr.new td{color:var(--ink);background:#0B2A1C;transition:background 1.2s}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{font-size:12px;color:var(--muted)}
+.bar span{display:block;height:7px;border-radius:7px;background:#1B2638;margin-top:3px;overflow:hidden}
+.bar span i{display:block;height:100%;background:var(--brand);border-radius:7px;width:0;transition:width 1s}
+.big2{font:800 28px/1.1 var(--f-display);color:var(--brand)}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Shopify customer support outsourcing", "serviceType": "Ecommerce customer support", "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com", "logo": "https://assistaa.com/brand/assistaa-mark.svg"}, "areaServed": "Worldwide", "description": "Email, live chat and social customer support for Shopify and ecommerce brands, answered by a trained team working with AI inside your helpdesk. Priced per ticket.", "offers": {"@type": "Offer", "description": "$0.59 per ticket for the first 3,000 a month, $0.49 for 3,001 to 9,000, $0.39 above 9,000, plus $300 a month platform fee."}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.59 per ticket for your first 3,000 tickets each month, $0.49 for tickets 3,001 to 9,000, and $0.39 above 9,000, plus a $300 monthly platform fee. Each rate applies only to the tickets in its band. Month to month, no long contract."}}, {"@type": "Question", "name": "Do you use AI or people?", "acceptedAnswer": {"@type": "Answer", "text": "Both. AI sends the first reply, like sharing tracking or asking for the order number. For email we suggest within 2–4 hours, which we've found works best, or instant if you prefer. Then a support agent and our own AI, built from 70,000+ past tickets our team has read back, write the full answer together from your policies and order data, and a trained agent checks it and sends it. Nothing final goes out without a person reading it."}}, {"@type": "Question", "name": "Which helpdesks do you work in?", "acceptedAnswer": {"@type": "Answer", "text": "The one you already use: Gorgias, Zendesk, Freshdesk, Zoho, Commslayer, Gmail or Outlook. You add us as agents, so there's nothing to migrate."}}, {"@type": "Question", "name": "What do you handle?", "acceptedAnswer": {"@type": "Answer", "text": "Order status and tracking, refunds, returns and exchanges, subscription changes and cancellations, damaged or missing items, address changes and product questions, across email, live chat and social messages."}}, {"@type": "Question", "name": "How fast can we start?", "acceptedAnswer": {"@type": "Answer", "text": "Most brands are live within a week. We learn your policies, set up macros and reply templates in your helpdesk, then start answering."}}]}]}
@@ -221,42 +249,62 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 
 <section id="demo" style="padding-top:0">
 <div class="wrap">
-<div class="sec-head"><span class="eyebrow">See it work</span><h2>One hard ticket, start to finish.</h2><p>A damaged item and an unwanted renewal in the same email. Watch the first reply, the agent + AI draft and the human check.</p></div>
+<div class="sec-head"><span class="eyebrow">See it work</span><h2>An angry customer, start to finish.</h2><p>Wrong fit, wrong colour, wants a return. Watch the first reply, two agent + AI drafts, the refund in Shopify and how it lands in your dashboard.</p></div>
+<div class="stage" id="dstage" style="margin-bottom:14px"><span>1 · First reply</span><span>2 · Offer 30%</span><span>3 · Add 15% code</span><span>4 · Refund in Shopify</span><span>5 · Logged and reported</span></div>
 <div class="demo" id="sdemo">
 <div class="hd">
-<div class="hd-top"><span class="dots"><i></i><i></i><i></i></span><b>#48213 · Damaged item + renewal charge</b><span>Email</span></div>
-<div class="hd-body">
-<div class="stage"><span data-s="0">1 · First reply</span><span data-s="1">2 · Agent + AI draft</span><span data-s="2">3 · Checked and sent</span></div>
-<div class="bub"><small>CUSTOMER · EMMA R. · 09:12</small>My 3-month kit arrived with the serum bottle cracked and leaking. And I was charged again yesterday for a renewal I never wanted. I want my money back for both.</div>
-<div class="bub ai" id="d-first" style="opacity:.25"><small>AI FIRST REPLY · 11:40 (2.5 HRS)</small>Hi Emma, I'm so sorry about the damaged bottle and the surprise charge. Could you send a photo of the cracked bottle? We're looking into both now.</div>
-<div class="bub" id="d-photo" style="opacity:.25"><small>CUSTOMER · 11:52</small>Photo attached.</div>
-<div class="bub draft" id="d-draft"><small id="d-label">AGENT + AI DRAFT</small><span class="typed" id="d-text"></span></div>
-<div class="sendrow"><span id="d-who">Waiting for review</span><span style="display:flex;align-items:center;gap:12px"><span class="sentok" id="d-ok">✓ Sent 12:06</span><span class="sendbtn" id="d-send">Send</span></span></div>
+<div class="hd-top"><span class="dots"><i></i><i></i><i></i></span><b>#20417 · "XL fits like an L"</b><span>Email</span></div>
+<div class="thread" id="thr">
+<div class="bub cu angry"><small>CUSTOMER · DANIEL K. · MON 09:12</small>This is ridiculous. I always wear XL and this "XL" fits like a large. The colour is nothing like your photos either, it's way darker, and the collar is a different style. I want to return it.</div>
+<div class="bub ai"><small>AI FIRST REPLY · 11:40 (2.5 HRS)</small>Hi Daniel, I'm really sorry the shirt isn't what you expected. Could you send a photo of the size tag and the shirt laid flat next to one that fits you? We'll sort this out today.</div>
+<div class="bub cu"><small>CUSTOMER · 12:05</small>There. Fix it.<div class="att"><i></i><i></i></div></div>
+<div class="bub hu" data-type="1"><small>AGENT + AI DRAFT · CHECKED BY SARAH · 12:31</small><span class="typed"></span></div>
+<div class="bub cu angry"><small>CUSTOMER · 15:48</small>30%?? That's insulting. I paid $79.90 for something that doesn't fit. I want more than that.</div>
+<div class="bub hu" data-type="2"><small>AGENT + AI DRAFT · CHECKED BY SARAH · 16:20</small><span class="typed"></span></div>
+<div class="bub cu"><small>CUSTOMER · 18:02</small>Fine. Do the 30%.</div>
+<div class="bub act">✓ Sarah refunded $23.97 (30%) on Shopify order #20417 · 18:09</div>
+<div class="bub hu" data-type="3"><small>AGENT REPLY · SARAH · 18:10</small><span class="typed"></span></div>
 </div>
 </div>
 <div class="side">
-<div class="card"><h4>What the draft is built from</h4>
-<ul class="srcs" id="d-srcs">
-<li><span>Order #48213</span><b>Delivered 2 Dec</b></li>
-<li><span>Renewal #48977</span><b>Not shipped yet</b></li>
-<li><span>Damage policy</span><b>Replace or refund, 30 days</b></li>
-<li><span>Subscription policy</span><b>Cancel before shipping = full refund</b></li>
-<li><span>70,000+ past tickets</span><b>Similar cases matched</b></li>
-<li><span>Agent note</span><b>Offer replacement first</b></li>
-</ul></div>
-<div class="card"><h4>Checks before it's sent</h4>
-<ul class="chk" id="d-chk">
-<li>Customer and orders verified</li>
-<li>Inside the 30-day damage window</li>
-<li>Renewal stopped before it shipped</li>
-<li>Refund amounts match the orders</li>
-<li>Tone matches your brand</li>
-</ul></div>
+<div class="card pane" data-p="0"><h4>First reply rules</h4><div class="kv">
+<div>Channel<b>Email</b></div><div>Your first-reply setting<b>2–4 hours</b></div><div>Sent after<b>2 h 28 m</b></div><div>Asked for<b>Size tag + flat-lay photo</b></div><div>Tone<b>Calm, apologetic</b></div></div></div>
+<div class="card pane" data-p="1"><h4>Draft 1 is built from</h4><ul class="srcs on-all">
+<li class="on"><span>Order #20417</span><b>Linen overshirt · XL · Sage · $79.90</b></li>
+<li class="on"><span>Size chart</span><b>XL chest 112 cm · photo shows ~106 cm</b></li>
+<li class="on"><span>Product vs customer photos</span><b>Colour darker, collar differs</b></li>
+<li class="on"><span>Refund policy</span><b>Return or partial refund, 30 days</b></li>
+<li class="on"><span>70,000+ past tickets</span><b>Similar fit cases matched</b></li>
+<li class="on"><span>Agent note</span><b>Offer 30%, keep the item</b></li>
+</ul><h4 style="margin-top:14px">Checks</h4><ul class="chk"><li class="on">Customer and order verified</li><li class="on">Inside the 30-day window</li><li class="on">30% is within the agent's limit</li><li class="on">Calm tone for an upset customer</li></ul></div>
+<div class="card pane" data-p="2"><h4>Draft 2 adds</h4><ul class="srcs">
+<li class="on"><span>Retention playbook</span><b>Keep 30% + 15% next-order code</b></li>
+<li class="on"><span>Discount code created</span><b>SORRY15 · one use · Daniel only</b></li>
+<li class="on"><span>Size guide</span><b>XXL in this style = his usual XL</b></li>
+</ul><h4 style="margin-top:14px">Checks</h4><ul class="chk"><li class="on">No double discount on this order</li><li class="on">Code limited to this customer</li><li class="on">Offer approved by your rules</li></ul></div>
+<div class="card pane" data-p="3"><h4>Shopify · Refund</h4><div class="kv">
+<div>Order<b>#20417</b></div><div>Item<b>Linen overshirt · XL · Sage</b></div><div>Paid<b>$79.90</b></div><div>Refund (30%)<b>$23.97</b></div><div>To<b>Original payment method</b></div><div>Restock<b>No, customer keeps it</b></div><div>Status<b><span class="pill">Refunded</span></b></div><div>Issued by<b>Sarah · 18:09</b></div></div></div>
+<div class="card pane" data-p="4"><div class="os-head"><span class="lq lq-mark" aria-hidden="true"></span>Assistaa OS · Refund log</div>
+<div class="fld"><small>REASON</small>Fit runs small + colour differs from photos</div>
+<div class="fld"><small>AMOUNT · ORDER</small>$23.97 · #20417 · code SORRY15 given</div>
+<p style="font-size:12px;color:var(--good);margin:4px 0 10px" id="d-saved">✓ Saved by Sarah · added to the refunds sheet</p>
+<table class="sheet"><tr><th>Date</th><th>Order</th><th>Reason</th><th>Amount</th></tr>
+<tr><td>8 Dec</td><td>#20388</td><td>Late delivery</td><td>$12.00</td></tr>
+<tr><td>9 Dec</td><td>#20401</td><td>Fit runs small</td><td>$18.50</td></tr>
+<tr class="new" id="d-row"><td>11 Dec</td><td>#20417</td><td>Fit + colour</td><td>$23.97</td></tr></table>
+<h4 style="margin-top:16px">Client dashboard · Refunds this month</h4>
+<div class="big2" id="d-total">$412.60</div>
+<div class="bars">
+<div class="bar">Fit runs small · 7<span><i data-w="78"></i></span></div>
+<div class="bar">Colour differs from photos · 4<span><i data-w="45"></i></span></div>
+<div class="bar">Late delivery · 3<span><i data-w="33"></i></span></div>
+</div></div>
 </div>
 </div>
-<p class="demo-note">Example ticket for illustration. Names, order numbers and times are made up.</p>
+<p class="demo-note">Example ticket for illustration. Names, order numbers, amounts and times are made up.</p>
 </div>
 </section>
+
 <section style="padding-top:0">
 <div class="wrap grid2">
 <div class="card">
@@ -364,32 +412,33 @@ f.addEventListener('submit', e => {
 <script>
 (function(){
 const root=document.getElementById('sdemo'); if(!root) return;
-const stg=[...root.querySelectorAll('.stage span')], srcs=[...document.querySelectorAll('#d-srcs li')], chk=[...document.querySelectorAll('#d-chk li')];
-const first=document.getElementById('d-first'), photo=document.getElementById('d-photo'), draft=document.getElementById('d-draft'), txt=document.getElementById('d-text');
-const who=document.getElementById('d-who'), send=document.getElementById('d-send'), ok=document.getElementById('d-ok'), label=document.getElementById('d-label');
-const REPLY="Hi Emma,\n\nThank you for the photo, and I'm sorry your kit arrived damaged. A replacement serum is on its way today at no cost, and you don't need to send the broken bottle back.\n\nYour renewal hadn't shipped yet, so I've stopped it and refunded the full $126.74 to your original payment method. Your subscription is now cancelled, so there will be no more charges.\n\nYou'll get the tracking link by email within 24 hours.\n\nKind regards,\nSarah, Customer Support";
+const thr=document.getElementById('thr'), bubs=[...thr.querySelectorAll('.bub')], panes=[...root.querySelectorAll('.pane')], stg=[...document.querySelectorAll('#dstage span')];
+const T={1:"Hi Daniel,\n\nThank you for the photos, and I'm sorry. You're right: this batch runs about one size small and the colour is darker than our product photos.\n\nRather than have you pack it up and post it back, we can refund 30% ($23.97) and you keep the shirt. If you'd still prefer a full return, just say so and I'll send a prepaid label.\n\nSarah",
+2:"I understand, Daniel, and I'm sorry this has been frustrating.\n\nOn top of the 30% refund, here's a 15% code for your next order: SORRY15. In this style, XXL fits like the XL you normally wear, so you can get the right size for less.\n\nSarah",
+3:"Done, Daniel. $23.97 is on its way back to your original payment method, and your SORRY15 code is ready to use. Thanks for your patience.\n\nSarah"};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stage(i){stg.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)})}
-function reset(){stage(-1);[first,photo].forEach(x=>x.style.opacity=.25);srcs.concat(chk).forEach(x=>x.classList.remove('on'));txt.textContent='';draft.classList.remove('typing');send.classList.remove('on');ok.classList.remove('on');who.textContent='Waiting for review';label.textContent='AGENT + AI DRAFT'}
-function final(){stage(3);stg.forEach(x=>x.classList.add('done'));[first,photo].forEach(x=>x.style.opacity=1);srcs.concat(chk).forEach(x=>x.classList.add('on'));txt.textContent=REPLY;send.classList.add('on');ok.classList.add('on');who.textContent='Reviewed and edited by Sarah';label.textContent='AGENT + AI DRAFT · CHECKED'}
-txt.textContent=REPLY; draft.style.minHeight=draft.offsetHeight+"px"; txt.textContent="";
-addEventListener("resize",()=>{draft.style.minHeight="";const t=txt.textContent;txt.textContent=REPLY;draft.style.minHeight=draft.offsetHeight+"px";txt.textContent=t});
-if(reduce){final();return}
-let running=false;
-async function run(){ if(running) return; running=true;
- while(true){ reset(); await wait(700);
-  stage(0); first.style.opacity=1; await wait(1800); photo.style.opacity=1; await wait(1200);
-  stage(1); draft.classList.add('typing');
-  for(const x of srcs){x.classList.add('on'); await wait(380)}
-  for(let i=0;i<=REPLY.length;i+=2){txt.textContent=REPLY.slice(0,i); await wait(16)}
-  txt.textContent=REPLY; draft.classList.remove('typing'); await wait(500);
-  stage(2); who.textContent='Sarah is reviewing…';
-  for(const x of chk){x.classList.add('on'); await wait(450)}
-  label.textContent='AGENT + AI DRAFT · CHECKED'; who.textContent='Reviewed and edited by Sarah'; send.classList.add('on'); await wait(700);
-  ok.classList.add('on'); stage(3); await wait(8000);
- }}
-new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){o.disconnect();run()} },{threshold:.3}).observe(root);
+function pane(i){panes.forEach((x,j)=>x.classList.toggle('on',j===i))}
+function down(){thr.scrollTop=thr.scrollHeight}
+const row=document.getElementById('d-row'), total=document.getElementById('d-total'), bars=[...root.querySelectorAll('.bars i')], saved=document.getElementById('d-saved');
+function dash(show){row.style.display=show?'':'none';saved.style.opacity=show?1:0;total.textContent=show?'$436.57':'$412.60';bars.forEach(b=>b.style.width=show?b.dataset.w+'%':'0')}
+function reset(){bubs.forEach(b=>{b.classList.remove('on');const t=b.querySelector('.typed');if(t)t.textContent=''});thr.scrollTop=0;stage(-1);pane(-1);dash(false)}
+async function type(b){const t=b.querySelector('.typed'),txt=T[b.dataset.type];b.classList.add('typing');for(let i=0;i<=txt.length;i+=3){t.textContent=txt.slice(0,i);if(i%30===0)down();await wait(14)}t.textContent=txt;b.classList.remove('typing');down()}
+async function show(i,ms){const b=bubs[i];if(b.dataset.type){b.classList.add('on');down();await type(b)}else{b.classList.add('on');down()}await wait(ms)}
+if(reduce){bubs.forEach(b=>{b.classList.add('on');const t=b.querySelector('.typed');if(t)t.textContent=T[b.dataset.type]});stage(5);stg.forEach(x=>x.classList.add('done'));pane(4);dash(true);setTimeout(down,50);return}
+let run=false;
+async function loop(){if(run)return;run=true;while(true){reset();await wait(600);
+ await show(0,1400);
+ stage(0);pane(0);await show(1,1600);await show(2,1200);
+ stage(1);pane(1);await wait(900);await show(3,1400);
+ await show(4,1600);
+ stage(2);pane(2);await wait(900);await show(5,1400);
+ await show(6,1400);
+ stage(3);pane(3);await wait(1200);await show(7,1200);await show(8,1200);
+ stage(4);pane(4);await wait(900);row.style.display='';saved.style.opacity=1;await wait(900);total.textContent='$436.57';bars.forEach(b=>b.style.width=b.dataset.w+'%');
+ await wait(1200);stage(5);await wait(7000);}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loop()}},{threshold:.25}).observe(root);
 })();
 </script>
 </body>

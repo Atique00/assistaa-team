@@ -126,6 +126,40 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 .ex{margin-top:16px;font-size:14px;color:var(--muted)}
 .ex b{color:var(--ink)}
 @media (max-width:520px){.tiers{grid-template-columns:1fr}}
+.demo{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.hd{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12px var(--f-mono);color:var(--muted)}
+.hd-top b{color:var(--ink);font-family:var(--f-body);font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#1B2638}
+.hd-body{padding:16px;display:grid;gap:12px}
+.bub{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;border:1px solid var(--line);background:#08101C}
+.bub small{display:block;font:500 11px var(--f-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.bub.ai{border-color:#1E5B7A;background:#081B29}
+.bub.draft{border-color:var(--brand);background:#071722;min-height:170px}
+.bub.draft small{color:var(--signal)}
+.typed{white-space:pre-line}
+.typing .typed::after{content:"";display:inline-block;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--brand);animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.stage{display:flex;gap:6px;flex-wrap:wrap}
+.stage span{font:500 12px var(--f-body);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);transition:all .35s}
+.stage span.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stage span.done{border-color:var(--good);color:var(--good)}
+.side{display:grid;gap:12px}
+.side .card{padding:18px}
+.side h4{margin:0 0 10px;font:600 14px var(--f-body)}
+.srcs,.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.srcs li,.chk li{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);opacity:.35;transition:opacity .35s,color .35s}
+.srcs li b,.chk li b{color:var(--ink);font-weight:500}
+.srcs li.on,.chk li.on{opacity:1}
+.chk li.on::before{content:"✓";color:var(--good);font-weight:700;margin-right:6px}
+.chk li{justify-content:flex-start}
+.sendrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.sendbtn{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;opacity:.35;transition:all .35s}
+.sendbtn.on{opacity:1;box-shadow:0 0 0 4px rgba(44,192,255,.18)}
+.sentok{color:var(--good);font-weight:600;opacity:0;transition:opacity .4s}
+.sentok.on{opacity:1}
+.demo-note{font-size:12px;color:var(--muted);margin-top:10px}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Shopify customer support outsourcing", "serviceType": "Ecommerce customer support", "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com", "logo": "https://assistaa.com/brand/assistaa-mark.svg"}, "areaServed": "Worldwide", "description": "Email, live chat and social customer support for Shopify and ecommerce brands, answered by a trained team working with AI inside your helpdesk. Priced per ticket.", "offers": {"@type": "Offer", "description": "$0.59 per ticket for the first 3,000 a month, $0.49 for 3,001 to 9,000, $0.39 above 9,000, plus $300 a month platform fee."}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.59 per ticket for your first 3,000 tickets each month, $0.49 for tickets 3,001 to 9,000, and $0.39 above 9,000, plus a $300 monthly platform fee. Each rate applies only to the tickets in its band. Month to month, no long contract."}}, {"@type": "Question", "name": "Do you use AI or people?", "acceptedAnswer": {"@type": "Answer", "text": "Both. AI sends the first reply, like sharing tracking or asking for the order number. For email we suggest within 2–4 hours, which we've found works best, or instant if you prefer. Then a support agent and our own AI, built from 70,000+ past tickets our team has read back, write the full answer together from your policies and order data, and a trained agent checks it and sends it. Nothing final goes out without a person reading it."}}, {"@type": "Question", "name": "Which helpdesks do you work in?", "acceptedAnswer": {"@type": "Answer", "text": "The one you already use: Gorgias, Zendesk, Freshdesk, Zoho, Commslayer, Gmail or Outlook. You add us as agents, so there's nothing to migrate."}}, {"@type": "Question", "name": "What do you handle?", "acceptedAnswer": {"@type": "Answer", "text": "Order status and tracking, refunds, returns and exchanges, subscription changes and cancellations, damaged or missing items, address changes and product questions, across email, live chat and social messages."}}, {"@type": "Question", "name": "How fast can we start?", "acceptedAnswer": {"@type": "Answer", "text": "Most brands are live within a week. We learn your policies, set up macros and reply templates in your helpdesk, then start answering."}}]}]}
@@ -138,6 +172,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <nav class="nav-links" aria-label="Main">
 <a href="/#services">Services</a>
 <a href="#how">How it works</a>
+<a href="#demo">See it work</a>
 <a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
 <a href="/xray">Store X-Ray</a>
@@ -183,6 +218,45 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </div>
 </section>
 
+
+<section id="demo" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">See it work</span><h2>One hard ticket, start to finish.</h2><p>A damaged item and an unwanted renewal in the same email. Watch the first reply, the agent + AI draft and the human check.</p></div>
+<div class="demo" id="sdemo">
+<div class="hd">
+<div class="hd-top"><span class="dots"><i></i><i></i><i></i></span><b>#48213 · Damaged item + renewal charge</b><span>Email</span></div>
+<div class="hd-body">
+<div class="stage"><span data-s="0">1 · First reply</span><span data-s="1">2 · Agent + AI draft</span><span data-s="2">3 · Checked and sent</span></div>
+<div class="bub"><small>CUSTOMER · EMMA R. · 09:12</small>My 3-month kit arrived with the serum bottle cracked and leaking. And I was charged again yesterday for a renewal I never wanted. I want my money back for both.</div>
+<div class="bub ai" id="d-first" style="opacity:.25"><small>AI FIRST REPLY · 11:40 (2.5 HRS)</small>Hi Emma, I'm so sorry about the damaged bottle and the surprise charge. Could you send a photo of the cracked bottle? We're looking into both now.</div>
+<div class="bub" id="d-photo" style="opacity:.25"><small>CUSTOMER · 11:52</small>Photo attached.</div>
+<div class="bub draft" id="d-draft"><small id="d-label">AGENT + AI DRAFT</small><span class="typed" id="d-text"></span></div>
+<div class="sendrow"><span id="d-who">Waiting for review</span><span style="display:flex;align-items:center;gap:12px"><span class="sentok" id="d-ok">✓ Sent 12:06</span><span class="sendbtn" id="d-send">Send</span></span></div>
+</div>
+</div>
+<div class="side">
+<div class="card"><h4>What the draft is built from</h4>
+<ul class="srcs" id="d-srcs">
+<li><span>Order #48213</span><b>Delivered 2 Dec</b></li>
+<li><span>Renewal #48977</span><b>Not shipped yet</b></li>
+<li><span>Damage policy</span><b>Replace or refund, 30 days</b></li>
+<li><span>Subscription policy</span><b>Cancel before shipping = full refund</b></li>
+<li><span>70,000+ past tickets</span><b>Similar cases matched</b></li>
+<li><span>Agent note</span><b>Offer replacement first</b></li>
+</ul></div>
+<div class="card"><h4>Checks before it's sent</h4>
+<ul class="chk" id="d-chk">
+<li>Customer and orders verified</li>
+<li>Inside the 30-day damage window</li>
+<li>Renewal stopped before it shipped</li>
+<li>Refund amounts match the orders</li>
+<li>Tone matches your brand</li>
+</ul></div>
+</div>
+</div>
+<p class="demo-note">Example ticket for illustration. Names, order numbers and times are made up.</p>
+</div>
+</section>
 <section style="padding-top:0">
 <div class="wrap grid2">
 <div class="card">
@@ -285,6 +359,37 @@ f.addEventListener('submit', e => {
   }).catch(() => { msg.style.color = 'var(--signal)'; msg.textContent = 'That didn\'t go through. Try again in a minute.'; })
   .finally(() => { btn.disabled = false; });
 });
+})();
+</script>
+<script>
+(function(){
+const root=document.getElementById('sdemo'); if(!root) return;
+const stg=[...root.querySelectorAll('.stage span')], srcs=[...document.querySelectorAll('#d-srcs li')], chk=[...document.querySelectorAll('#d-chk li')];
+const first=document.getElementById('d-first'), photo=document.getElementById('d-photo'), draft=document.getElementById('d-draft'), txt=document.getElementById('d-text');
+const who=document.getElementById('d-who'), send=document.getElementById('d-send'), ok=document.getElementById('d-ok'), label=document.getElementById('d-label');
+const REPLY="Hi Emma,\n\nThank you for the photo, and I'm sorry your kit arrived damaged. A replacement serum is on its way today at no cost, and you don't need to send the broken bottle back.\n\nYour renewal hadn't shipped yet, so I've stopped it and refunded the full $126.74 to your original payment method. Your subscription is now cancelled, so there will be no more charges.\n\nYou'll get the tracking link by email within 24 hours.\n\nKind regards,\nSarah, Customer Support";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stage(i){stg.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)})}
+function reset(){stage(-1);[first,photo].forEach(x=>x.style.opacity=.25);srcs.concat(chk).forEach(x=>x.classList.remove('on'));txt.textContent='';draft.classList.remove('typing');send.classList.remove('on');ok.classList.remove('on');who.textContent='Waiting for review';label.textContent='AGENT + AI DRAFT'}
+function final(){stage(3);stg.forEach(x=>x.classList.add('done'));[first,photo].forEach(x=>x.style.opacity=1);srcs.concat(chk).forEach(x=>x.classList.add('on'));txt.textContent=REPLY;send.classList.add('on');ok.classList.add('on');who.textContent='Reviewed and edited by Sarah';label.textContent='AGENT + AI DRAFT · CHECKED'}
+txt.textContent=REPLY; draft.style.minHeight=draft.offsetHeight+"px"; txt.textContent="";
+addEventListener("resize",()=>{draft.style.minHeight="";const t=txt.textContent;txt.textContent=REPLY;draft.style.minHeight=draft.offsetHeight+"px";txt.textContent=t});
+if(reduce){final();return}
+let running=false;
+async function run(){ if(running) return; running=true;
+ while(true){ reset(); await wait(700);
+  stage(0); first.style.opacity=1; await wait(1800); photo.style.opacity=1; await wait(1200);
+  stage(1); draft.classList.add('typing');
+  for(const x of srcs){x.classList.add('on'); await wait(380)}
+  for(let i=0;i<=REPLY.length;i+=2){txt.textContent=REPLY.slice(0,i); await wait(16)}
+  txt.textContent=REPLY; draft.classList.remove('typing'); await wait(500);
+  stage(2); who.textContent='Sarah is reviewing…';
+  for(const x of chk){x.classList.add('on'); await wait(450)}
+  label.textContent='AGENT + AI DRAFT · CHECKED'; who.textContent='Reviewed and edited by Sarah'; send.classList.add('on'); await wait(700);
+  ok.classList.add('on'); stage(3); await wait(8000);
+ }}
+new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){o.disconnect();run()} },{threshold:.3}).observe(root);
 })();
 </script>
 </body>

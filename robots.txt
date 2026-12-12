@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /api/
+Disallow: /tools/
+Disallow: /connected
+Disallow: /1/
+Disallow: /2/
+Disallow: /3/
+Disallow: /4/
+Disallow: /5/
+Disallow: /6/
+Disallow: /7/
+Disallow: /8/
+Disallow: /9/
+Disallow: /10/
+
+Sitemap: https://assistaa.com/sitemap.xml

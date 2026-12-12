@@ -1124,6 +1124,14 @@ header.nav{backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-
   background:rgba(5,9,18,.86);border:1px solid rgba(0,174,239,.45);border-radius:10px;padding:5px 9px;box-shadow:0 8px 20px -10px rgba(0,0,0,.7);
   opacity:0;transition:opacity .3s ease}
 .gtag.show{opacity:1}
+.gtag .gflag{font-size:1.05em;margin-right:.15em}
+.gtag .ln{display:block;font:600 13px var(--f-body);color:#F3F6FA;opacity:0;transform:translateY(8px)}
+.gtag .ln.sub{font:500 11px var(--f-mono);color:#7FE0FF;letter-spacing:.03em;margin-top:2px}
+.gtag.lad .ln{animation:gladder .5s cubic-bezier(.2,.8,.2,1) forwards}
+.gtag.lad .ln.sub{animation-delay:.28s}
+@keyframes gladder{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gtag .ln{opacity:1;transform:none;animation:none}}
+
 .gtag small{display:block;font:500 10px var(--f-mono);color:#7FE0FF;letter-spacing:.05em}
 .gtag.hq{border-color:#00AEEF;box-shadow:0 0 0 1px rgba(0,174,239,.35),0 8px 24px -8px rgba(0,174,239,.55)}
 .gtag.top{border-color:rgba(127,224,255,.6)}
@@ -2208,12 +2216,14 @@ const land=[];for(let i=0;i<LAND.length;i+=2)land.push(toV(LAND[i]/2,LAND[i+1]/2
 const HQ={name:'Dhaka',lat:23.8,lon:90.4,v:toV(23.8,90.4)};
 // served countries in tour order (always heading west from Dhaka). many = more than one client there.
 // key: Netherlands and United States get the longer label time.
+const ISO={"Netherlands": "NL", "United States": "US", "Germany": "DE", "France": "FR", "United Kingdom": "GB", "Canada": "CA", "Ireland": "IE", "Italy": "IT", "Poland": "PL", "Saudi Arabia": "SA", "Qatar": "QA", "Australia": "AU", "Singapore": "SG", "Mexico": "MX", "Chile": "CL", "Venezuela": "VE", "Morocco": "MA"};
+const flagOf=n=>(ISO[n]||'').replace(/./g,ch=>String.fromCodePoint(127397+ch.charCodeAt(0)));
 const C=[
  ['Qatar',25.3,51.2,0,0],['Saudi Arabia',24,45,0,0],['Poland',52,19,0,0],['Italy',42.5,12.5,0,0],['Germany',51.2,10.4,0,0],
  ['Netherlands',52.2,5.3,0,1],['France',46.6,2.4,1,0],['United Kingdom',52.5,-1.5,1,0],['Morocco',31.8,-7.1,0,0],['Ireland',53.3,-8,0,0],
  ['Venezuela',8,-66,0,0],['Chile',-33.5,-70.6,0,0],['United States',39,-98,1,1],['Mexico',23.6,-102.5,0,0],['Canada',53,-106,1,0],
  ['Australia',-25,134,0,0],['Singapore',1.35,103.8,0,0]
-].map(c=>({name:c[0],lat:c[1],lon:c[2],many:!!c[3],key:!!c[4],v:toV(c[1],c[2]),ph:Math.random()*TAU}));
+].map(c=>({name:c[0],lat:c[1],lon:c[2],many:!!c[3],key:!!c[4],v:toV(c[1],c[2]),ph:Math.random()*TAU,flag:flagOf(c[0])}));
 // where a featured place sits on screen: upper right of the globe, clear of the dashboard card
 const SPOT=[0.6,0.7];
 let yaw=-Math.PI/2+45*R2D,pitch=0,drag=null,W=0,H=0,R=0,cx=0,cy=0;
@@ -2238,7 +2248,7 @@ function aimAt(p,from){
  return {yaw:y,pitch:Math.max(-1.1,Math.min(1.1,pt))};
 }
 function tag(cls,html){const d=document.createElement('div');d.className='gtag '+cls;d.innerHTML=html;tagsEl.appendChild(d);return d;}
-const hqTag=tag('hq','<small>HQ · 24/7</small>Assistaa HQ · Dhaka');
+const hqTag=tag('hq','<span class="ln">Assistaa · Since 2019</span><span class="ln sub">Worked with clients across 17 countries</span>');
 const tourTag=tag('top','');
 const hoverTag=tag('','');let hoverC=null,hoverUntil=0;
 const served=c=>(c.many?'Served clients from':'Served a client from');
@@ -2268,7 +2278,7 @@ function pickFeatured(){
 }
 // ---- guided tour: Netherlands, United States, Germany, France, United Kingdom, then the rest, then HQ ----
 const ORDER=['Netherlands','United States','Germany','France','United Kingdom','Canada','Ireland','Italy','Poland','Saudi Arabia','Qatar','Australia','Singapore','Mexico','Chile','Venezuela','Morocco'];
-const TOUR=ORDER.map(n=>C.find(c=>c.name===n)).filter(Boolean).concat(C.filter(c=>!ORDER.includes(c.name))).concat([HQ]);
+const TOUR=[HQ].concat(ORDER.map(n=>C.find(c=>c.name===n)).filter(Boolean),C.filter(c=>!ORDER.includes(c.name)));
 function aimNear(p,from){const a=aimAt(p,from);let y=a.yaw;while(y-from>Math.PI)y-=TAU;while(y-from<-Math.PI)y+=TAU;return{yaw:y,pitch:a.pitch};}
 let ti=0,seg=null,holdUntil=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -2323,8 +2333,8 @@ function frame(now){
   ctx.fillStyle=on?'#F3F6FA':'rgb('+BRAND+')';if(on){ctx.shadowColor='rgb('+BRAND+')';ctx.shadowBlur=16;}ctx.beginPath();ctx.arc(p[0],p[1],rad,0,TAU);ctx.fill();ctx.shadowBlur=0;}
  if(hq[2]>0){const p=P(hq),k=(now%1800)/1800,big=holding===HQ;ctx.strokeStyle='rgba('+BRAND+','+(1-k)*.8+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],(big?9:7)+k*(big?24:18),0,TAU);ctx.stroke();ctx.fillStyle='rgb('+BRAND+')';ctx.shadowColor='rgb('+BRAND+')';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(p[0],p[1],big?7:6,0,TAU);ctx.fill();ctx.shadowBlur=0;}
  // labels: HQ while featured, then one country at a time while it's featured
- if(holding===HQ)place(hqTag,HQ.v,0);else hqTag.classList.remove('show');
- if(holding&&holding!==HQ){tourTag.innerHTML='<small>'+served(holding)+'</small>'+holding.name;place(tourTag,holding.v,0);}else tourTag.classList.remove('show');
+ if(holding===HQ){if(!hqTag.classList.contains('lad')){void hqTag.offsetWidth;hqTag.classList.add('lad');}place(hqTag,HQ.v,0);}else{hqTag.classList.remove('show','lad');}
+ if(holding&&holding!==HQ){if(tourTag.dataset.n!==holding.name){tourTag.dataset.n=holding.name;tourTag.innerHTML='<span class="ln"><span class="gflag" aria-hidden="true">'+holding.flag+'</span> '+holding.name+'</span>';tourTag.classList.remove('lad');void tourTag.offsetWidth;tourTag.classList.add('lad');}place(tourTag,holding.v,0);}else{tourTag.classList.remove('show');tourTag.dataset.n='';}
  if(hoverC&&now<hoverUntil&&hoverC!==holding){hoverTag.innerHTML='<small>'+served(hoverC)+'</small>'+hoverC.name;place(hoverTag,hoverC.v,0.05);}else hoverTag.classList.remove('show');
  raf=requestAnimationFrame(frame);
 }

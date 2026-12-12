@@ -118,6 +118,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 .foot nav a:hover{color:var(--ink)}
 .foot .lq-mark{width:30px;height:31px}.foot .lq-word{width:94px;height:19px}
 </style>
+<link rel="stylesheet" href="/demo.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Service","name":"Shopify chargeback management","serviceType":"Chargeback and payment dispute management","provider":{"@type":"Organization","name":"Assistaa","url":"https://assistaa.com","logo":"https://assistaa.com/brand/assistaa-mark.svg"},"areaServed":"Worldwide","description":"Done-for-you responses to Shopify Payments chargebacks and PayPal, Stripe and Klarna disputes. 15% of what we recover, nothing if we lose.","offers":{"@type":"Offer","description":"15% of the amount recovered, $10 minimum per won case. No fee on lost cases."}},
@@ -136,6 +137,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
 <nav class="nav-links" aria-label="Main">
 <a href="/#services">Services</a>
+<a href="#demo">See it work</a>
 <a href="#how">How it works</a>
 <a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
@@ -169,6 +171,76 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </div>
 </section>
 
+<section id="demo" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">See it work</span><h2>A PayPal dispute, start to finish.</h2><p>The OS flags a case before your deadline, an agent finds the local courier tracking behind a Chinese tracking number, and submits proof the bank can see.</p></div>
+<div data-dm>
+<div class="dm-stage"><span>1 · OS alert</span><span>2 · Agent picks it up</span><span>3 · Find the real tracking</span><span>4 · Submit evidence</span><span>5 · Won and reported</span></div>
+<div class="dm">
+<div class="dm-win"><div class="dm-top"><span class="dm-dots"><i></i><i></i><i></i></span><b>Disputes · your store</b><span>PayPal</span></div>
+<div class="dm-screen">
+<div class="dm-osbar"><span class="lq lq-mark" aria-hidden="true"></span>Assistaa OS · Disputes</div>
+<div class="dm-card hot st"><small>PayPal · PP-D-48211 · Item not received</small><b>$89.90</b> · order #31877<br>PayPal deadline: <b>15 Dec</b> · your rule: answer <b>3 days</b> before<br><span class="dm-badge" style="margin-top:6px">Due in 3 days · 12 Dec</span></div>
+<div class="dm-card st"><small>Shopify Payments · 2 open</small>Both answered, waiting for the bank.</div>
+<div class="dm-toast st"><span>🔔</span><span>Arif, a new PayPal dispute is yours. Due 12 Dec.</span></div>
+<div class="dm-card ok st"><small>Arif · 09:05</small>Picked it up. Opening the case in PayPal.</div>
+</div>
+<div class="dm-screen">
+<p class="dm-cap">PayPal Resolution Center · PP-D-48211</p>
+<div class="dm-card hot st"><small>Buyer's claim</small>"I never received my order."</div>
+<div class="dm-row st"><span>Amount</span><b>$89.90</b></div>
+<div class="dm-row st"><span>Order</span><b>#31877 · placed 16 Nov</b></div>
+<div class="dm-row st"><span>Ship to</span><b>Austin, TX 78704</b></div>
+<div class="dm-row st"><span>Tracking on the order</span><b>YT2634810009331 (YunExpress)</b></div>
+<div class="dm-card blue st" style="margin-top:12px"><small>Why buyers win these</small>The Chinese tracking number doesn't show US delivery, so the buyer's bank can't see the parcel arrived.</div>
+</div>
+<div class="dm-screen">
+<p class="dm-cap">Tracking · YT2634810009331</p>
+<ul class="dm-tl">
+<li class="st"><b>18 Nov</b> · Picked up, Shenzhen</li>
+<li class="st"><b>20 Nov</b> · Departed China</li>
+<li class="st"><b>24 Nov</b> · Arrived in the USA</li>
+<li class="st us"><b>24 Nov</b> · Handed to USPS · 9400 1118 9922 3344 5566 77</li>
+<li class="st us"><b>27 Nov</b> · USPS: out for delivery, Austin TX</li>
+<li class="st dl"><b>27 Nov 14:12</b> · USPS: delivered, in mailbox, Austin TX 78704</li>
+</ul>
+<div class="dm-card ok st" style="margin-top:14px"><small>Arif · 09:31</small>Found the local USPS number. Delivered to the buyer's ZIP 9 days before the claim.</div>
+</div>
+<div class="dm-screen">
+<p class="dm-cap">Response · PP-D-48211</p>
+<div class="dm-row st"><span>Proof of delivery</span><b>USPS 9400 1118… delivered 27 Nov</b></div>
+<div class="dm-row st"><span>Carrier handover</span><b>YunExpress → USPS</b></div>
+<div class="dm-row st"><span>Address match</span><b>Order = delivery ZIP 78704</b></div>
+<div class="dm-row st"><span>Customer emails</span><b>None before the claim</b></div>
+<div class="dm-field st" data-type="The order was delivered by USPS on 27 Nov to the buyer's address in Austin, TX 78704 (USPS 9400 1118 9922 3344 5566 77). The parcel was handed from YunExpress to USPS on 24 Nov. The buyer didn't contact us before opening this claim." style="margin-top:10px"><small>Agent + AI response</small><span class="dm-typed"></span></div>
+<div class="st" style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--good)">✓ Submitted 11 Dec · 1 day before your rule</span><span class="dm-btn">Submit</span></div>
+</div>
+<div class="dm-screen">
+<div class="dm-osbar"><span class="lq lq-mark" aria-hidden="true"></span>Assistaa OS · Disputes</div>
+<div class="dm-card ok st"><small>PayPal · PP-D-48211 · closed 19 Dec</small><b>Won · $89.90 back to you</b><br>Our fee 15%: $13.49</div>
+<div class="dm-row st"><span>Won this month</span><b>9 of 10</b></div>
+<div class="dm-row st"><span>Recovered this month</span><b>$1,284.40</b></div>
+<div class="dm-row st"><span>Logged to your disputes sheet</span><b class="dm-tick">✓</b></div>
+</div>
+</div>
+<div class="card"><div class="dm-pane"><h4>Your dispute rules</h4>
+<div class="dm-row"><span>Answer before the deadline</span><b>3 days</b></div><div class="dm-row"><span>Who gets notified</span><b>Disputes team</b></div><div class="dm-row"><span>Platforms</span><b>PayPal, Shopify, Stripe, Klarna</b></div>
+<p style="font-size:13px;color:var(--muted);margin-top:10px">You choose how many days early we must answer. The OS alerts the team the moment a case lands.</p></div>
+<div class="dm-pane"><h4>Assigned</h4>
+<div class="dm-row"><span>Agent</span><b>Arif</b></div><div class="dm-row"><span>Picked up</span><b>09:05</b></div><div class="dm-row"><span>Must answer by</span><b>12 Dec</b></div><div class="dm-row"><span>Reason code</span><b>Item not received</b></div></div>
+<div class="dm-pane"><h4>Evidence checks</h4>
+<div class="dm-row"><span>Local courier found</span><b class="dm-tick">✓ USPS</b></div><div class="dm-row"><span>Delivered to the order ZIP</span><b class="dm-tick">✓</b></div><div class="dm-row"><span>Delivered before the claim</span><b class="dm-tick">✓ 9 days</b></div><div class="dm-row"><span>Buyer contacted us first</span><b>No</b></div></div>
+<div class="dm-pane"><h4>What we upload</h4>
+<div class="dm-row"><span>Tracking number</span><b>USPS, not the Chinese one</b></div><div class="dm-row"><span>Proof of delivery</span><b>USPS delivery scan</b></div><div class="dm-row"><span>Shipping record</span><b>Carrier handover</b></div><div class="dm-row"><span>Response</span><b>Facts, short, no blame</b></div></div>
+<div class="dm-pane"><h4>Your dashboard · Disputes</h4>
+<div class="dm-big">$1,284.40</div><p style="font-size:13px;color:var(--muted);margin:4px 0 10px">recovered this month · you pay 15% only on wins</p>
+<div class="dm-row"><span>Won</span><b>9</b></div><div class="dm-row"><span>Lost</span><b>1</b></div><div class="dm-row"><span>Open</span><b>2</b></div></div></div>
+</div>
+<script type="application/json">[{"s": 0, "scr": 0, "p": 0, "n": 4, "wait": 1200}, {"s": 1, "scr": 1, "p": 1, "n": 6, "wait": 1400}, {"s": 2, "scr": 2, "p": 2, "n": 7, "wait": 1500}, {"s": 3, "scr": 3, "p": 3, "n": 6, "wait": 1500}, {"s": 4, "scr": 4, "p": 4, "n": 4, "wait": 1500}]</script>
+</div>
+<p class="dm-note">Example for illustration. Case numbers, tracking numbers, names and amounts are made up.</p>
+</div>
+</section>
 <section id="how" style="padding-top:24px">
 <div class="wrap">
 <div class="sec-head"><span class="eyebrow">How it works</span><h2>Hand us your disputes. We send back wins.</h2></div>
@@ -258,7 +330,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <footer>
 <div class="wrap foot">
 <a class="logo" href="/" aria-label="Assistaa home"><span class="lq lq-mark" aria-hidden="true"></span><span class="lq lq-word" aria-hidden="true"></span></a>
-<nav aria-label="Footer"><a href="/#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/xray">Store X-Ray</a><a href="/#pricing">Pricing</a><a href="/#about">About</a></nav>
+<nav aria-label="Footer"><a href="/#services">Services</a><a href="/services/shopify-customer-support">Customer support</a><a href="/services/shopify-chargebacks">Chargebacks</a><a href="/services/shopify-product-listings">Listings</a><a href="/services/ecommerce-ad-creatives">Creatives</a><a href="/xray">Store X-Ray</a><a href="/#pricing">Pricing</a><a href="/#about">About</a></nav>
 <span>© 2026 Assistaa · Based in Dhaka, serving stores worldwide · <a href="/privacy.html">Privacy</a></span>
 </div>
 </footer>
@@ -287,5 +359,6 @@ f.addEventListener('submit', e => {
 });
 })();
 </script>
+<script src="/demo.js" defer></script>
 </body>
 </html>

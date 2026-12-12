@@ -456,5 +456,6 @@ async function loop(){if(run)return;run=true;while(true){reset();await wait(600)
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loop()}},{threshold:.25}).observe(root);
 })();
 </script>
+<script src="/mnav.js" defer></script>
 </body>
 </html>

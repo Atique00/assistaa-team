@@ -36,18 +36,17 @@ img{max-width:100%}
 .xmore a{color:var(--brand);font-weight:600}
 .xerr{color:#FFA79C}
 .dm-off,.dm-off *,.dm-off *::before,.dm-off *::after{animation-play-state:paused!important}
-.svc-more{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:22px;align-self:flex-start;padding:13px 22px;border-radius:12px;font:700 17px var(--f-body);letter-spacing:-.005em;color:#04101A;background:var(--c,var(--accent));text-decoration:none;box-shadow:0 8px 24px -10px var(--c,var(--accent)),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s,filter .25s}
+.svc-more{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:22px;align-self:flex-start;padding:13px 22px;border-radius:12px;font:700 17px var(--f-body);letter-spacing:-.005em;color:#04101A;background:var(--c,var(--accent));text-decoration:none;box-shadow:0 8px 24px -10px var(--c,var(--accent)),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s,box-shadow .25s,filter .25s}
 .svc-grid .svc:has(.svc-more){cursor:pointer}
-.svc-more i{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
-.svc-more i::before{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:svcshine 4.8s cubic-bezier(.45,0,.2,1) infinite}
-.svc-grid .svc:nth-child(2) .svc-more i::before{animation-delay:1.2s}
-.svc-grid .svc:nth-child(3) .svc-more i::before{animation-delay:2.4s}
-.svc-grid .svc:nth-child(4) .svc-more i::before{animation-delay:3.6s}
-@keyframes svcshine{0%{left:-60%}38%,100%{left:130%}}
+.svc-more b{font-weight:700;background:linear-gradient(100deg,#04101A 0%,#04101A 42%,#3E5566 47%,#FFFFFF 50%,#3E5566 53%,#04101A 58%,#04101A 100%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc-grid.ph-btn .svc-more{animation:btnbreathe 2.2s ease-in-out 1}
+.svc-grid.ph-btn .svc-more b{animation:btnsheen 2.2s cubic-bezier(.45,0,.25,1) 1}
+@keyframes btnbreathe{0%,100%{box-shadow:0 8px 24px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.35);filter:brightness(1)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent),0 10px 36px -4px var(--c),inset 0 1px 0 rgba(255,255,255,.5);filter:brightness(1.12)}}
+@keyframes btnsheen{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.svc-more b{color:#04101A;background:none}.svc-grid.ph-btn .svc-more,.svc-grid.ph-btn .svc-more b{animation:none}}
 .svc-more span{display:inline-block;transition:transform .25s}
 .svc:hover .svc-more{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 14px 30px -10px var(--c,var(--accent)),inset 0 1px 0 rgba(255,255,255,.4)}
 .svc:hover .svc-more span{transform:translateX(4px)}
-@media (prefers-reduced-motion:reduce){.svc-more i::before{animation:none;display:none}}
 .nav-dd{position:relative;display:flex;align-items:center;align-self:center}
 .nav-dd .dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:300px;padding:8px;border-radius:16px;background:#0C1422;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
 .nav-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
@@ -473,10 +472,20 @@ html{scroll-behavior:auto}
 .svc-grid .svc:nth-child(3){--c:#3CD58A}
 .svc-grid .svc:nth-child(4){--c:#8CF5C8}
 .svc-grid .svc .ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:rgba(255,255,255,.08);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);overflow:hidden;pointer-events:none;z-index:2}
-.svc-grid .svc .ring::before{content:"";position:absolute;inset:-70%;background:conic-gradient(from 0deg,transparent 0 62%,color-mix(in srgb,var(--c) 80%,transparent) 78%,#fff 84%,transparent 90%);animation:ringspin 6s linear infinite}
-.svc-grid .svc:nth-child(2) .ring::before{animation-delay:-1.5s}
-.svc-grid .svc:nth-child(3) .ring::before{animation-delay:-3s}
-.svc-grid .svc:nth-child(4) .ring::before{animation-delay:-4.5s}
+.svc-grid .svc .ring::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;background:conic-gradient(from 0deg,transparent 0 68%,color-mix(in srgb,var(--c) 85%,transparent) 84%,#fff 90%,transparent 94%)}
+.svc-grid .svc.ev-rev .ring::before{animation:evspin 1.8s cubic-bezier(.45,0,.25,1) forwards}
+.svc-grid .svc.ev-rev.ev-ccw .ring::before{animation-name:evspinb}
+@keyframes evspin{0%{opacity:0;transform:translate(-50%,-50%) rotate(0)}10%,85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes evspinb{0%{opacity:0;transform:translate(-50%,-50%) rotate(0)}10%,85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-360deg)}}
+.svc-grid .svc.ev-br .ring,.svc-grid.ph-card .svc.ev-rest .ring{animation:evbreathe 2.2s ease-in-out 1}
+@keyframes evbreathe{0%,100%{background:rgba(255,255,255,.08)}50%{background:color-mix(in srgb,var(--c) 70%,transparent)}}
+.svc-grid .svc .evtop{position:absolute;left:10%;right:10%;top:0;height:1.5px;z-index:3;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 90%,#fff),transparent);transform:scaleX(0);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.svc-grid .svc .evglow{position:absolute;left:18%;right:18%;top:0;height:70px;z-index:1;pointer-events:none;background:radial-gradient(50% 100% at 50% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent);opacity:0;transition:opacity 1.2s}
+.svc-grid .svc.ev-rest .evtop{transform:scaleX(1);opacity:.85}.svc-grid .svc.ev-rest .evglow{opacity:.85}
+.svc-grid .svc.ev-rest .ring{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.08)),rgba(255,255,255,.05) 35%,rgba(255,255,255,.04))}
+.svc-grid .svc.ev-rest:hover .evtop{transform:scaleX(1.15);opacity:1}
+.svc-grid .svc.ev-rest:hover .ring{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 60%,transparent),color-mix(in srgb,var(--c) 18%,transparent) 50%,color-mix(in srgb,var(--c) 30%,transparent))}
+@media (prefers-reduced-motion:reduce){.svc-grid .svc .ring::before,.svc-grid .svc.ev-br .ring,.svc-grid.ph-card .svc .ring{animation:none!important}}
 @keyframes ringspin{to{transform:rotate(360deg)}}
 .svc-grid .svc::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 22%,transparent),transparent 50%)}
 .svc-grid .svc .svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
@@ -1246,25 +1255,25 @@ html .pfx i{opacity:0.68!important}html .bgfx .blob{opacity:0.6!important}
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Customer support</h3><span class="tag">Email · Chat · Social</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <circle class="rb-ant" cx="32" cy="4" r="2.4" fill="currentColor"/><path d="M32 6.5V10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>  <rect x="19" y="10" width="26" height="18" rx="7" fill="currentColor"/>  <g class="rb-eyes"><rect x="25" y="16.5" width="4.5" height="5" rx="2.2" fill="#06101A"/><rect x="34.5" y="16.5" width="4.5" height="5" rx="2.2" fill="#06101A"/></g>  <rect x="22" y="30" width="20" height="11" rx="4" fill="currentColor" opacity=".55"/>  <g class="rb-armL"><path d="M23 33L15 44" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15" cy="44.5" r="2.6" fill="currentColor"/></g>  <g class="rb-armR"><path d="M41 33L49 44" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="49" cy="44.5" r="2.6" fill="currentColor"/></g>  <rect x="6" y="47" width="52" height="12" rx="3.5" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2"/>  <g class="rb-keys"><rect x="10" y="50.5" width="6" height="5" rx="1.4"/><rect x="18" y="50.5" width="6" height="5" rx="1.4"/><rect x="26" y="50.5" width="12" height="5" rx="1.4"/><rect x="40" y="50.5" width="6" height="5" rx="1.4"/><rect x="48" y="50.5" width="6" height="5" rx="1.4"/></g></g><g class="cy cy2">  <rect x="5" y="8" width="36" height="24" rx="9" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 31l-3 8 11-7" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <rect class="ch-in" x="22" y="28" width="37" height="24" rx="9" fill="currentColor"/>  <circle class="ch-d" cx="32" cy="40" r="2.6" fill="#06101A"/><circle class="ch-d ch-d2" cx="40.5" cy="40" r="2.6" fill="#06101A"/><circle class="ch-d ch-d3" cx="49" cy="40" r="2.6" fill="#06101A"/></g><g class="cy cy3">  <circle cx="32" cy="25" r="10" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2"/>  <path d="M19 27a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>  <rect x="15.5" y="24" width="6" height="10" rx="3" fill="currentColor"/><rect x="42.5" y="24" width="6" height="10" rx="3" fill="currentColor"/>  <path d="M45.5 34c0 5-4 7.5-9.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="41.5" r="2.4" fill="currentColor"/>  <path d="M12 59c3-9 11-13 20-13s17 4 20 13" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <path class="hs-w" d="M53 20a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="hs-w hs-w2" d="M57.5 16a16 16 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g></svg></div>
 <p>Fast, human replies to every ticket. Order tracking, returns, refunds and sizing questions handled the way you would handle them.</p>
 <ul><li>Where-is-my-order</li><li>Returns and exchanges</li><li>Refunds logged</li><li>Comment moderation</li></ul>
-<a class="svc-more" href="/services/shopify-customer-support"><i aria-hidden="true"></i>See how it works <span aria-hidden="true">→</span></a>
+<a class="svc-more" href="/services/shopify-customer-support"><b>See how it works</b> <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Disputes and chargebacks</h3><span class="tag">PayPal · Stripe · Klarna · Shopify</span></div><svg class="viz viz-shield viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cyG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient><linearGradient id="cyG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient><linearGradient id="cyG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset="1" stop-color="#2CC0FF"/></linearGradient></defs><g class="cy cy1"><circle class="cy-r" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><circle class="cy-r cy-r2" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><circle class="cy-r cy-r3" cx="32" cy="33" r="22" fill="none" stroke="#7FE0FF" stroke-width="1.6"/><path d="M32 8l20 7.2V29c0 13.8-8.5 22.7-20 27.6C20.5 51.7 12 42.8 12 29V15.2z" fill="url(#cyG1)"/><path class="cy-chk" d="M23 32l6.5 6.5L42 26" fill="none" stroke="#021019" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cy cy2"><g class="cy-orbit"><path d="M32 2.5a30.5 30.5 0 1 1-21.6 8.9" fill="none" stroke="#3CD58A" stroke-width="3" stroke-linecap="round"/><path d="M6 5.5l4.6 6.2 6.9-3.6" fill="none" stroke="#3CD58A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M32 10l18 6.5v12.7c0 12.3-7.6 20.3-18 24.8-10.4-4.5-18-12.5-18-24.8V16.5z" fill="url(#cyG2)"/><text class="cy-usd" x="32" y="40" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="22" fill="#021019">$</text></g><g class="cy cy3"><path d="M32 3.5l24 8.6V29.5c0 16.2-10.1 26.8-24 32.5C18.1 56.3 8 45.7 8 29.5V12.1z" fill="url(#cyG3)"/><path class="cy-shk" d="M25 30v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#021019" stroke-width="4" stroke-linecap="round"/><rect x="21" y="29" width="22" height="17" rx="4" fill="#021019"/><g class="cy-kh"><circle cx="32" cy="36" r="2.6" fill="#BDEFFF"/><rect x="31" y="37" width="2" height="5" rx="1" fill="#BDEFFF"/></g></g></svg></div>
 <p>We gather tracking, order and conversation evidence and submit strong responses on time, so less of your revenue gets clawed back.</p>
 <ul><li>Evidence packs</li><li>Deadline tracking</li><li>Item not received</li><li>Not as described</li></ul>
-<a class="svc-more" href="/services/shopify-chargebacks"><i aria-hidden="true"></i>See how it works <span aria-hidden="true">→</span></a>
+<a class="svc-more" href="/services/shopify-chargebacks"><b>See how it works</b> <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Listings and catalog</h3><span class="tag">Shopify · WooCommerce</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <path d="M8 6v50h50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>  <rect class="pf-b pf-b1" x="14" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".35"/><rect class="pf-b pf-b2" x="26" y="33" width="8" height="22" rx="2" fill="currentColor" opacity=".5"/><rect class="pf-b pf-b3" x="38" y="24" width="8" height="31" rx="2" fill="currentColor" opacity=".7"/>  <path class="pf-line" d="M12 42l11-9 9 5 20-24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>  <path class="pf-head" d="M42 12.5h11v11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cy cy2">  <path d="M13 22h32l3 33H10z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>  <path d="M21 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#06101A" stroke-width="3" stroke-linecap="round"/>  <text x="29" y="47" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="15" fill="#06101A">$</text>  <g class="bg-up"><path d="M54 40V12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M47 19l7-7 7 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>  <path class="bg-sp" d="M8 10l1.6 3.4L13 15l-3.4 1.6L8 20l-1.6-3.4L3 15l3.4-1.6z" fill="currentColor"/></g><g class="cy cy3">  <g class="gd"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="24.5" y="6" width="15" height="15" rx="4"/><rect x="43" y="6" width="15" height="15" rx="4"/><rect x="6" y="24.5" width="15" height="15" rx="4"/><rect x="24.5" y="24.5" width="15" height="15" rx="4"/><rect x="43" y="24.5" width="15" height="15" rx="4"/><rect x="6" y="43" width="15" height="15" rx="4"/><rect x="24.5" y="43" width="15" height="15" rx="4"/><rect x="43" y="43" width="15" height="15" rx="4"/></g></g></svg></div>
 <p>Product pages that sell and stay accurate: titles, descriptions, variants, size charts, collections and cost of goods.</p>
 <ul><li>Bulk uploads</li><li>Size charts</li><li>COGS updates</li><li>Catalog clean-up</li></ul>
-<a class="svc-more" href="/services/shopify-product-listings"><i aria-hidden="true"></i>See how it works <span aria-hidden="true">→</span></a>
+<a class="svc-more" href="/services/shopify-product-listings"><b>See how it works</b> <span aria-hidden="true">→</span></a>
 </article>
 <article class="svc rv tilt"><span class="glare"></span>
 <span class="ring" aria-hidden="true"></span><div class="svc-top"><div class="svc-title"><h3>Creatives and content</h3><span class="tag">Ads · Reels · Social</span></div><svg class="viz viz-cycle" viewBox="0 0 64 64" aria-hidden="true"><g class="cy cy1">  <rect x="6" y="10" width="52" height="44" rx="8" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.4"/>  <g class="im-pic"><circle cx="21" cy="23" r="4.5" fill="currentColor"/><path d="M10 50l14-16 9 10 7-7 14 13z" fill="currentColor"/></g>  <text class="im-usd" x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" fill="currentColor">$</text></g><g class="cy cy2">  <circle class="pl-p" cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle class="pl-p pl-p2" cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="2"/>  <circle cx="32" cy="32" r="16" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/>  <path d="M27.5 24.5v15l13-7.5z" fill="currentColor"/>  <g class="pl-eq"><rect x="6" y="50" width="4" height="8" rx="2"/><rect x="12" y="46" width="4" height="12" rx="2"/><rect x="48" y="44" width="4" height="14" rx="2"/><rect x="54" y="49" width="4" height="9" rx="2"/></g></g><g class="cy cy3">  <rect x="18" y="5" width="26" height="54" rx="6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.4"/>  <clipPath id="phClip"><rect x="21" y="11" width="20" height="42" rx="2"/></clipPath>  <g clip-path="url(#phClip)"><g class="ph-feed"><rect x="22" y="12" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="26" width="13" height="3" rx="1.5" fill="currentColor" opacity=".45"/><rect x="22" y="32" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="46" width="10" height="3" rx="1.5" fill="currentColor" opacity=".45"/><rect x="22" y="52" width="18" height="12" rx="2" fill="currentColor" opacity=".7"/><rect x="22" y="66" width="13" height="3" rx="1.5" fill="currentColor" opacity=".45"/></g></g>  <path class="ph-h" d="M52 30c-2.6-2.4-6.5-.3-5.4 2.8.7 2 5.4 5.4 5.4 5.4s4.7-3.4 5.4-5.4c1.1-3.1-2.8-5.2-5.4-2.8z" fill="#8CF5C8"/>  <path class="ph-h ph-h2" d="M9 38c-2-1.9-5.1-.2-4.3 2.2.6 1.6 4.3 4.3 4.3 4.3s3.7-2.7 4.3-4.3c.8-2.4-2.3-4.1-4.3-2.2z" fill="#8CF5C8"/></g></svg></div>
 <p>Scroll-stopping ad creatives and short videos for new launches, with variations ready to test from day one.</p>
 <ul><li>Ad creatives</li><li>Motion graphics</li><li>Product videos</li><li>Launch packs</li></ul>
-<a class="svc-more" href="/services/ecommerce-ad-creatives"><i aria-hidden="true"></i>See how it works <span aria-hidden="true">→</span></a>
+<a class="svc-more" href="/services/ecommerce-ad-creatives"><b>See how it works</b> <span aria-hidden="true">→</span></a>
 </article>
 </div>
 </div>
@@ -2263,13 +2272,14 @@ const hqTag=tag('hq','<span class="ln">Assistaa · Since 2019</span><span class=
 const tourTag=tag('top','');
 const hoverTag=tag('','');let hoverC=null,hoverUntil=0;
 const served=c=>(c.many?'Served clients from':'Served a client from');
-const conEl=document.querySelector('.console');
-function place(el,v,min){const r=rot(v);if(r[2]<(min==null?0.12:min)){el.classList.remove('show');return false;}const p=P(r);const sb=stage.getBoundingClientRect(),w=(el.offsetWidth||160),h=(el.offsetHeight||44),hw=w/2+10;let x=Math.max(hw-sb.left,Math.min(innerWidth-sb.left-hw,p[0])),y=p[1];
- if(conEl){const c=conEl.getBoundingClientRect(),cl=c.left-sb.left-14,cr=c.right-sb.left+14,ct=c.top-sb.top-14,cb=c.bottom-sb.top+14;
-  const hit=(cx,cy)=>cx+w/2>cl&&cx-w/2<cr&&cy-12>ct&&cy-12-h<cb;
-  if(hit(x,y)){const rx=cr+w/2,lx=cl-w/2,maxX=innerWidth-sb.left-hw,minX=hw-sb.left;
-   const nav=document.querySelector('header,nav'),nb=nav?nav.getBoundingClientRect().bottom-sb.top+8:0;if(rx<=maxX&&!hit(rx,y))x=rx;else if(ct-h-12>nb){y=ct;x=Math.max(cl+14+w/2,Math.min(maxX,x));}else{el.classList.remove('show');return false;}}}
- el.style.left=x+'px';el.style.top=y+'px';el.classList.add('show');return true;}
+const conEl=document.querySelector('.console'),navEl=document.querySelector('header,nav');let GEO=null;
+function geo(){const sb=stage.getBoundingClientRect(),o={sl:sb.left,vw:innerWidth,c:null,nb:0};if(conEl){const c=conEl.getBoundingClientRect();if(c.width)o.c={l:c.left-sb.left-14,r:c.right-sb.left+14,t:c.top-sb.top-14,b:c.bottom-sb.top+14};}if(navEl){o.nb=navEl.getBoundingClientRect().bottom-sb.top+8;}GEO=o;}
+addEventListener('resize',()=>{GEO=null;});setTimeout(()=>{GEO=null;},1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{GEO=null;});
+function lsize(el){if(el._w==null||el._k!==el.innerHTML.length){el._k=el.innerHTML.length;el._w=el.offsetWidth||160;el._h=el.offsetHeight||44;}return el;}
+function place(el,v,min){const r=rot(v);if(r[2]<(min==null?0.12:min)){el.classList.remove('show');return false;}const p=P(r);if(!GEO)geo();lsize(el);const w=el._w,h=el._h,hw=w/2+10,maxX=GEO.vw-GEO.sl-hw,minX=hw-GEO.sl;let x=Math.max(minX,Math.min(maxX,p[0])),y=p[1];
+ const c=GEO.c;if(c){const hit=(X,Y)=>X+w/2>c.l&&X-w/2<c.r&&Y-12>c.t&&Y-12-h<c.b;
+  if(hit(x,y)){const rx=c.r+w/2;if(rx<=maxX&&!hit(rx,y))x=rx;else if(c.t-h-12>GEO.nb){y=c.t;x=Math.max(c.l+14+w/2,Math.min(maxX,x));}else{el.classList.remove('show');return false;}}}
+ const L=Math.round(x)+'px',T=Math.round(y)+'px';if(el.style.left!==L)el.style.left=L;if(el.style.top!==T)el.style.top=T;el.classList.add('show');return true;}
 // ---- motion plan: calm, continuous spin (about 80 s a turn) with a fixed tilt ----
 // The place passing the front of the globe gets its label; nothing jumps or snaps.
 const SPIN=TAU/80000, TILT=0.38, INTRO=2600;
@@ -2324,8 +2334,12 @@ function makeBody(){const s=Math.ceil(R*2.8*dpr);body=document.createElement('ca
  g=b.createRadialGradient(o-R*.4,o-R*.45,R*.05,o,o,R*1.02);g.addColorStop(0,'rgba(18,40,66,.95)');g.addColorStop(.6,'rgba(9,20,36,.92)');g.addColorStop(1,'rgba(5,9,18,.9)');b.fillStyle=g;b.beginPath();b.arc(o,o,R,0,TAU);b.fill();
  b.strokeStyle='rgba('+BRAND+',.35)';b.lineWidth=1.2;b.beginPath();b.arc(o,o,R,0,TAU);b.stroke();
  b.strokeStyle='rgba('+LIGHT+',.06)';b.lineWidth=1;for(let k=-2;k<=2;k++){b.beginPath();b.ellipse(o,o+k*R*.33,Math.sqrt(Math.max(0,1-(k*.33)**2))*R,R*.06,0,0,TAU);b.stroke();}}
+let GL=null;function glowSprite(){const k=64,c=document.createElement('canvas');c.width=c.height=k;const g=c.getContext('2d'),gr=g.createRadialGradient(k/2,k/2,0,k/2,k/2,k/2);gr.addColorStop(0,'rgba('+BRAND+',.9)');gr.addColorStop(.35,'rgba('+BRAND+',.35)');gr.addColorStop(1,'rgba('+BRAND+',0)');g.fillStyle=gr;g.fillRect(0,0,k,k);return c;}
+function glow(x,y,r){if(!GL)GL=glowSprite();ctx.drawImage(GL,x-r,y-r,r*2,r*2);}
+let skip=false,avg=8;
 function frame(now){
  raf=0;if(!vis)return;
+ if(skip&&avg>10){skip=false;raf=requestAnimationFrame(frame);return;}skip=true;const t0=performance.now();
  const dt=Math.min(50,now-last);last=now;
  motion(now,dt);
  if(!body)makeBody();
@@ -2342,18 +2356,18 @@ function frame(now){
  ctx.lineCap='round';
  for(let i=flights.length-1;i>=0;i--){const f=flights[i],t=Math.min(1,(now-f.start)/f.dur),cr=rot(f.c.v),a=f.dir===1?cr:hq,b=f.dir===1?hq:cr;
   let prev=null;for(let s=Math.max(0,t-.3);s<=t+1e-6;s+=.02){const q=arcPt(a,b,s,.26);if(!seen(q)){prev=null;continue;}const p=P(q);if(prev){ctx.strokeStyle='rgba('+LIGHT+','+(0.1+0.9*((s-(t-.3))/.3))+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();}prev=p;}
-  const h=arcPt(a,b,t,.26);if(seen(h)){const p=P(h);ctx.fillStyle='#F3F6FA';ctx.shadowColor='rgb('+BRAND+')';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p[0],p[1],2.6,0,TAU);ctx.fill();ctx.shadowBlur=0;}
+  const h=arcPt(a,b,t,.26);if(seen(h)){const p=P(h);glow(p[0],p[1],12);ctx.fillStyle='#F3F6FA';ctx.beginPath();ctx.arc(p[0],p[1],2.6,0,TAU);ctx.fill();}
   if(t>=1){flights.splice(i,1);rips.push({v:(f.dir===1?HQ.v:f.c.v),start:now});}}
  for(let i=rips.length-1;i>=0;i--){const r=rips[i],k=(now-r.start)/900;if(k>=1){rips.splice(i,1);continue;}const q=rot(r.v);if(q[2]<0)continue;const p=P(q);ctx.strokeStyle='rgba('+LIGHT+','+(1-k)*.8+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p[0],p[1],3+k*16,0,TAU);ctx.stroke();}
  for(const c of C){const r=rot(c.v);if(r[2]<0)continue;const p=P(r),on=c===holding,k=((now/1700)+c.ph)%1,rad=on?6:(c.key?4.4:3.2);
   ctx.strokeStyle='rgba('+BRAND+','+(1-k)*(on?.9:.45)*r[2]+')';ctx.lineWidth=on?1.8:1;ctx.beginPath();ctx.arc(p[0],p[1],rad+k*(on?18:9),0,TAU);ctx.stroke();
-  ctx.fillStyle=on?'#F3F6FA':'rgb('+BRAND+')';if(on){ctx.shadowColor='rgb('+BRAND+')';ctx.shadowBlur=16;}ctx.beginPath();ctx.arc(p[0],p[1],rad,0,TAU);ctx.fill();ctx.shadowBlur=0;}
- if(hq[2]>0){const p=P(hq),k=(now%1800)/1800,big=holding===HQ;ctx.strokeStyle='rgba('+BRAND+','+(1-k)*.8+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],(big?9:7)+k*(big?24:18),0,TAU);ctx.stroke();ctx.fillStyle='rgb('+BRAND+')';ctx.shadowColor='rgb('+BRAND+')';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(p[0],p[1],big?7:6,0,TAU);ctx.fill();ctx.shadowBlur=0;}
+  if(on)glow(p[0],p[1],20);ctx.fillStyle=on?'#F3F6FA':'rgb('+BRAND+')';ctx.beginPath();ctx.arc(p[0],p[1],rad,0,TAU);ctx.fill();}
+ if(hq[2]>0){const p=P(hq),k=(now%1800)/1800,big=holding===HQ;ctx.strokeStyle='rgba('+BRAND+','+(1-k)*.8+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],(big?9:7)+k*(big?24:18),0,TAU);ctx.stroke();glow(p[0],p[1],22);ctx.fillStyle='rgb('+BRAND+')';ctx.beginPath();ctx.arc(p[0],p[1],big?7:6,0,TAU);ctx.fill();}
  // labels: HQ while featured, then one country at a time while it's featured
  if(holding===HQ){if(!hqTag.classList.contains('lad')){void hqTag.offsetWidth;hqTag.classList.add('lad');}place(hqTag,HQ.v,0);}else{hqTag.classList.remove('show','lad');}
  if(holding&&holding!==HQ){if(tourTag.dataset.n!==holding.name){tourTag.dataset.n=holding.name;tourTag.innerHTML='<span class="ln">'+holding.flag+''+holding.name+'</span>';tourTag.classList.remove('lad');void tourTag.offsetWidth;tourTag.classList.add('lad');}place(tourTag,holding.v,0);}else{tourTag.classList.remove('show');tourTag.dataset.n='';}
- if(hoverC&&now<hoverUntil&&hoverC!==holding){hoverTag.innerHTML='<small>'+served(hoverC)+'</small>'+hoverC.name;place(hoverTag,hoverC.v,0.05);}else hoverTag.classList.remove('show');
- raf=requestAnimationFrame(frame);
+ if(hoverC&&now<hoverUntil&&hoverC!==holding){if(hoverTag.dataset.n!==hoverC.name){hoverTag.dataset.n=hoverC.name;hoverTag.innerHTML='<small>'+served(hoverC)+'</small>'+hoverC.name;}place(hoverTag,hoverC.v,0.05);}else hoverTag.classList.remove('show');
+ avg=avg*.9+(performance.now()-t0)*.1;raf=requestAnimationFrame(frame);
 }
 raf=requestAnimationFrame(frame);
 }
@@ -2390,5 +2404,22 @@ window.__globeRaf=function(f){if(vis)return _raf(f);parked=f;return 0;};})();
 })();
 </script>
 <script>document.querySelectorAll(".svc-grid .svc").forEach(function(c){var a=c.querySelector(".svc-more");if(a)c.addEventListener("click",function(e){if(!e.target.closest("a,button"))location.href=a.href})});</script>
+<script>(function(){var g=document.querySelector('.svc-grid');if(!g)return;var cs=[].slice.call(g.querySelectorAll('.svc'));
+cs.forEach(function(c){var t=document.createElement('span');t.className='evtop';t.setAttribute('aria-hidden','true');var w=document.createElement('span');w.className='evglow';w.setAttribute('aria-hidden','true');c.appendChild(t);c.appendChild(w);});
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(){var cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;
+ cs.forEach(function(c,i){var d=cols>1?(i<2?0:600):i*450;if(cols>1&&i%2)c.classList.add('ev-ccw');
+  if(red){c.classList.add('ev-rest');return;}
+  setTimeout(function(){c.classList.add('ev-rev')},d);});
+ if(red)return;var end=(cols>1?600:3*450)+1800;
+ setTimeout(function(){cs.forEach(function(c){c.classList.remove('ev-rev');c.classList.add('ev-br')})},end);
+ setTimeout(function(){cs.forEach(function(c){c.classList.remove('ev-br');c.classList.add('ev-rest')});loop();},end+2200);}
+var ph=0,tm=null,vis=true;
+function loop(){clearTimeout(tm);if(!vis||document.hidden)return;g.classList.remove('ph-btn','ph-card');void g.offsetWidth;g.classList.add(ph%2?'ph-card':'ph-btn');ph++;tm=setTimeout(loop,2600);}
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&g.querySelector('.ev-rest'))loop();else clearTimeout(tm);}).observe(g);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&g.querySelector('.ev-rest'))loop();});
+if(!('IntersectionObserver' in window)){cs.forEach(function(c){c.classList.add('ev-rest')});return;}
+var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go();}},{threshold:.25});io.observe(g);})();</script>
+<script src="/mnav.js" defer></script>
 </body>
 </html>

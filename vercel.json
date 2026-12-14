@@ -22,6 +22,11 @@
       "permanent": false
     },
     {
+      "source": "/ayesha",
+      "destination": "/app/ayesha",
+      "permanent": false
+    },
+    {
       "source": "/app/",
       "destination": "/app",
       "permanent": false

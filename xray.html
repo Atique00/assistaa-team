@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Store X-Ray · Assistaa</title>
-<meta name="description" content="Your whole Shopify store, X-rayed in a minute: every product, policy and offer checked. Free, one scan per store. Report by email.">
-<meta property="og:title" content="Free Store X-Ray · Assistaa"><meta property="og:description" content="See what your store is quietly losing. Every product checked, report by email."><meta property="og:url" content="https://assistaa.com/xray">
+<meta name="description" content="Your whole Shopify store, X-rayed in a minute: every product, policy and offer checked. Free, one scan per store. Report by email or WhatsApp.">
+<meta property="og:title" content="Free Store X-Ray · Assistaa"><meta property="og:description" content="See what your store is quietly losing. Every product checked, report by email or WhatsApp."><meta property="og:url" content="https://assistaa.com/xray">
 <meta name="theme-color" content="#050912">
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
@@ -99,6 +99,15 @@ h1{font:800 clamp(36px,5vw,58px)/1.03 var(--f-display);letter-spacing:-.03em;mar
 .gets b{display:block;margin-top:6px}
 .gets p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .hidden{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;border:1px solid #243149;background:rgba(5,9,18,.6)}
+.seg button{height:42px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:600 14.5px var(--f-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button svg{width:17px;height:17px}
+.seg button[aria-checked=true]{background:linear-gradient(90deg,rgba(0,174,239,.22),rgba(124,92,255,.22));color:var(--ink);box-shadow:inset 0 0 0 1px rgba(44,192,255,.45)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt{font-weight:500;color:var(--dim)}
+.wabox{font-size:13.5px;color:var(--muted);padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:rgba(5,9,18,.5)}
+.wabox code{display:inline-block;margin-top:4px;font:700 15px var(--f-mono);color:var(--ink);letter-spacing:.04em}
+.btn-wa{background:#25D366;color:#06210f}
 /* report */
 .rep{padding:10px 0 70px}
 .rep-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -175,8 +184,15 @@ footer a{color:var(--muted);text-decoration:none}
     <!-- step 1: details -->
     <form class="card form" id="fStart" novalidate>
       <div class="fld"><label for="store">Store link</label><input id="store" name="store" placeholder="yourstore.com" autocomplete="url" inputmode="url" required></div>
-      <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@yourstore.com" autocomplete="email" required></div>
-      <div class="fld"><label for="wa">WhatsApp number</label><input id="wa" name="wa" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required><span class="hint">Include your country code. We send your code by email; the report goes to your email and WhatsApp.</span></div>
+      <div class="fld"><label id="lSeg">Send my report to</label>
+        <div class="seg" role="radiogroup" aria-labelledby="lSeg">
+          <button type="button" role="radio" aria-checked="true" data-via="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</button>
+          <button type="button" role="radio" aria-checked="false" data-via="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>WhatsApp</button>
+        </div>
+      </div>
+      <div class="fld" id="fEmail"><label for="email">Email <span class="opt" id="oEmail"></span></label><input id="email" name="email" type="email" placeholder="you@yourstore.com" autocomplete="email"></div>
+      <div class="fld" id="fWa"><label for="wa">WhatsApp number <span class="opt" id="oWa"></span></label><input id="wa" name="wa" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"><span class="hint">Include your country code.</span></div>
+      <button type="button" class="linkbtn" id="addOther" style="align-self:flex-start">+ Also send it to WhatsApp (optional)</button>
       <div class="msg err" id="m1" role="alert"></div>
       <button class="btn btn-primary" id="b1" type="submit" style="height:52px;font-size:16px">Send my code →</button>
       <p class="hint" style="text-align:center;margin:0">1 free full scan per store and per person · we only read what your store shows the public</p>
@@ -195,10 +211,21 @@ footer a{color:var(--muted);text-decoration:none}
       <p class="hint" style="margin:0">Can't find it? Check spam or promotions.</p>
     </form>
 
+    <!-- step 2b: verify on WhatsApp -->
+    <div class="card form hidden" id="fWaV" aria-live="polite">
+      <b style="font-size:20px">One tap to verify</b>
+      <p class="hint" style="font-size:14px;margin:0">Tap the button, then press <b>send</b> in WhatsApp. Your X-Ray starts here by itself.</p>
+      <a class="btn btn-wa" id="waGo" href="#" target="_blank" rel="noopener" style="height:52px;font-size:16px">Open WhatsApp and send →</a>
+      <div class="wabox">On a computer without WhatsApp? Send this message to <b id="waNum"></b> from <b id="waFrom"></b>:<br><code id="waTxt"></code></div>
+      <div class="row hint"><span class="spin" aria-hidden="true"></span><span id="waState">Waiting for your message…</span></div>
+      <div class="msg" id="m3" role="alert"></div>
+      <div class="row hint"><button type="button" class="linkbtn" id="edit2">Change details</button></div>
+    </div>
+
     <!-- step 3/4: scanning + done (left side) -->
     <div class="card form hidden" id="side" aria-live="polite">
       <b style="font-size:20px" id="sideT">Thank you. Your X-Ray is running.</b>
-      <p class="hint" style="font-size:14px;margin:0" id="sideP">Keep this page open. We're reading your whole store now; your report also goes to your email when it's done.</p>
+      <p class="hint" style="font-size:14px;margin:0" id="sideP">Keep this page open. We're reading your whole store now; your report is also sent to you when it's done.</p>
       <div id="sideDone" class="hidden" style="display:flex;flex-direction:column;gap:10px">
         <a class="btn btn-primary" id="openRep" href="#" style="height:52px;font-size:16px">Open my full report →</a>
         <a class="btn btn-ghost" href="/#book">Book a 15-min call to go through it</a>
@@ -271,18 +298,33 @@ function bar(p){ $('cBar').style.transform = `scaleX(${Math.max(0, Math.min(1, p
 function think(t){ $('cThink').innerHTML = esc(t) + '<b></b>'; }
 
 /* ---------- Step 1: start ---------- */
-let reqId = null, resendAt = 0, rsTimer = null;
+let reqId = null, resendAt = 0, rsTimer = null, via = 'email', other = false, waPoll = null;
+const CH = {email:'email', whatsapp:'WhatsApp'};
+function setVia(v){
+  via = v;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', b.dataset.via === v));
+  const o = v === 'email' ? 'whatsapp' : 'email';
+  $('fEmail').classList.toggle('hidden', !(v === 'email' || other)); $('fWa').classList.toggle('hidden', !(v === 'whatsapp' || other));
+  $('oEmail').textContent = v === 'email' ? '' : '(optional)'; $('oWa').textContent = v === 'whatsapp' ? '' : '(optional)';
+  $('addOther').textContent = `+ Also send it to ${CH[o] === 'email' ? 'email' : 'WhatsApp'} (optional)`; $('addOther').classList.toggle('hidden', other);
+  $('b1').textContent = v === 'email' ? 'Send my code →' : 'Continue on WhatsApp →';
+  msg($('m1'), '');
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { setVia(b.dataset.via); (via === 'email' ? $('email') : $('wa')).focus(); }));
+$('addOther').addEventListener('click', () => { other = true; setVia(via); (via === 'email' ? $('wa') : $('email')).focus(); });
+setVia('email');
 $('store').addEventListener('input', e => { const v = e.target.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,''); if (!live) $('cDom').textContent = v || 'yourstore.com'; });
 $('fStart').addEventListener('submit', async e => {
   e.preventDefault();
   const store = $('store').value.trim(), email = $('email').value.trim(), wa = $('wa').value.trim();
-  [['store', !/\./.test(store)], ['email', !/^\S+@\S+\.\S+$/.test(email)], ['wa', wa.replace(/\D/g,'').length < 8]].forEach(([id, bad]) => $(id).setAttribute('aria-invalid', bad));
+  const badEmail = (via === 'email' || email) && !/^\S+@\S+\.\S+$/.test(email), badWa = (via === 'whatsapp' || wa) && wa.replace(/\D/g,'').length < 8;
+  [['store', !/\./.test(store)], ['email', badEmail], ['wa', badWa]].forEach(([id, bad]) => $(id).setAttribute('aria-invalid', !!bad));
   if (!/\./.test(store)) return msg($('m1'), 'Enter your store address, like yourstore.com'), $('store').focus();
-  if (!/^\S+@\S+\.\S+$/.test(email)) return msg($('m1'), 'Enter the email where we should send your code.'), $('email').focus();
-  if (wa.replace(/\D/g,'').length < 8) return msg($('m1'), 'Add your WhatsApp number with country code.'), $('wa').focus();
+  if (badEmail) return msg($('m1'), via === 'email' ? 'Enter the email where we should send your code.' : 'That email doesn\'t look right. Fix it or leave it empty.'), $('email').focus();
+  if (badWa) return msg($('m1'), 'Add your WhatsApp number with country code.'), $('wa').focus();
   msg($('m1'), ''); const b = $('b1'); b.disabled = true; b.textContent = 'Checking your store…';
   try {
-    const r = await api({action:'start', store, email, whatsapp: wa, device, source: new URLSearchParams(location.search).get('src') || document.referrer.slice(0, 60)});
+    const r = await api({action:'start', via, store, email: (via === 'email' || other) ? email : '', whatsapp: (via === 'whatsapp' || other) ? wa : '', device, source: new URLSearchParams(location.search).get('src') || document.referrer.slice(0, 60)});
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.id) {
       const book = ['store_used','person_used','blocked','send_failed'].includes(j.error);
@@ -290,12 +332,30 @@ $('fStart').addEventListener('submit', async e => {
       if (book) $('m1').insertAdjacentHTML('beforeend', ' <a href="/#book">Book a call →</a>');
       return;
     }
-    reqId = j.id; $('sentTo').textContent = `We sent it to ${j.sentTo}.`;
+    reqId = j.id;
+    if (j.via === 'whatsapp') { $('fStart').classList.add('hidden'); return waVerify(j, wa); }
+    $('sentTo').textContent = `We sent it to ${j.sentTo}.`;
     $('fStart').classList.add('hidden'); $('fCode').classList.remove('hidden');
     startResendTimer(); const first = $('codes').querySelector('input'); first.focus();
   } catch { msg($('m1'), 'We could not reach the scanner. Check your connection and try again.'); }
-  finally { b.disabled = false; b.textContent = 'Send my code →'; }
+  finally { b.disabled = false; b.textContent = via === 'email' ? 'Send my code →' : 'Continue on WhatsApp →'; }
 });
+/* ---------- Step 2b: verify on WhatsApp ---------- */
+function waVerify(j, wa){
+  $('waGo').href = j.waLink; $('waNum').textContent = j.waNumber; $('waFrom').textContent = wa; $('waTxt').textContent = j.waText;
+  $('fWaV').classList.remove('hidden'); msg($('m3'), ''); $('waState').textContent = 'Waiting for your message…';
+  const until = Date.now() + 20 * 60000; clearInterval(waPoll);
+  waPoll = setInterval(async () => {
+    if (Date.now() > until) { clearInterval(waPoll); return msg($('m3'), 'We didn\'t get your message. Tap “Change details” and try again.'); }
+    try {
+      const r = await api({action:'checkwa', id: reqId}); const k = await r.json().catch(() => ({}));
+      if (k.scanToken) { clearInterval(waPoll); $('fWaV').classList.add('hidden'); runScan(k.scanToken); }
+      else if (!r.ok) { clearInterval(waPoll); msg($('m3'), k.message || 'Please start again.'); }
+    } catch {}
+  }, 3000);
+}
+$('waGo').addEventListener('click', () => { $('waState').textContent = 'Sent it? Checking for your message…'; });
+$('edit2').addEventListener('click', () => { clearInterval(waPoll); $('fWaV').classList.add('hidden'); $('fStart').classList.remove('hidden'); });
 function startResendTimer(){
   resendAt = Date.now() + 45000; $('resend').disabled = true; clearInterval(rsTimer);
   rsTimer = setInterval(() => { const s = Math.ceil((resendAt - Date.now()) / 1000); if (s <= 0) { clearInterval(rsTimer); $('rs').textContent = ''; $('resend').disabled = false; } else $('rs').textContent = `in 0:${String(s).padStart(2,'0')}`; }, 500);
@@ -331,7 +391,7 @@ $('fCode').addEventListener('submit', async e => {
 /* ---------- Step 3: live scan (streamed) ---------- */
 async function runScan(token){
   live = true; sampleTimers.forEach(clearTimeout);
-  $('fCode').classList.add('hidden'); $('side').classList.remove('hidden');
+  $('fCode').classList.add('hidden'); $('fWaV').classList.add('hidden'); $('side').classList.remove('hidden');
   $('h1').textContent = 'Your X-Ray is running.'; $('sub').textContent = 'We\'re reading every product, policy and offer in your store right now.';
   $('tag').classList.add('hidden'); $('cState').textContent = 'scanning live';
   const ul = $('cSteps'); ul.innerHTML = ''; $('cArc').style.strokeDashoffset = 100; $('cScore').textContent = '–'; $('cBig').textContent = '…'; $('cLbl').textContent = 'Store score';
@@ -370,16 +430,17 @@ async function runScan(token){
       buf += dec.decode(value, {stream: true});
       let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) { try { handle(JSON.parse(line)); } catch {} } }
     }
-  } catch { handle({type:'error', message:'The connection dropped. Your report will still arrive by email.'}); }
+  } catch { handle({type:'error', message:'The connection dropped. Your report will still be sent to you.'}); }
 }
 function finish(ev){
   const r = ev.result || {}; bar(1);
-  think('Report ready. Sent to your email.'); $('cState').textContent = 'scan complete';
+  const sentTo = via === 'whatsapp' ? (other && $('email').value.trim() ? 'WhatsApp and email' : 'WhatsApp') : 'email';
+  think(`Report ready. Sent to your ${sentTo}.`); $('cState').textContent = 'scan complete';
   $('cArc').style.strokeDashoffset = 100 - (r.score || 0);
   let s = 0; const t = setInterval(() => { s = Math.min(r.score, s + 3); $('cScore').textContent = s; if (s >= r.score) clearInterval(t); }, reduce ? 0 : 30);
   const hi = (r.issues || []).filter(i => i.sev === 'hi').length, all = (r.issues || []).length;
   $('cLbl').textContent = 'Fixes found'; $('cBig').textContent = `${all} fixes · ${hi} urgent`; $('cCount').textContent = `${fmt(r.productsChecked)} products checked`;
-  $('h1').textContent = 'Your X-Ray is ready.'; $('sub').textContent = `${r.storeName || r.domain} · ${r.label}. We sent the full report to your email too.`;
+  $('h1').textContent = 'Your X-Ray is ready.'; $('sub').textContent = `${r.storeName || r.domain} · ${r.label}. We sent the full report to your ${sentTo} too.`;
   $('sideT').textContent = `Score ${r.score}/100 · ${all} fixes found`; $('sideP').textContent = 'Open the full report to see every finding, the catalog breakdown and what to fix first.';
   $('openRep').href = '/xray?r=' + ev.report; $('sideDone').classList.remove('hidden');
 }

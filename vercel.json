@@ -17,6 +17,11 @@
       "permanent": false
     },
     {
+      "source": "/peptonix",
+      "destination": "/app/pep/support",
+      "permanent": false
+    },
+    {
       "source": "/app/",
       "destination": "/app",
       "permanent": false

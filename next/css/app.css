@@ -67,7 +67,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   content: ''; position: absolute; inset: -30px; border-radius: 50%;
   border: 1px solid rgba(0, 174, 239, 0.5); animation: ring 1.6s 0.5s var(--ease) both;
 }
-.splash-word { width: 220px; clip-path: inset(0 100% 0 0); animation: wipe 0.9s 0.7s var(--ease) forwards; }
+.splash-word { width: 264px; clip-path: inset(0 100% 0 0); animation: wipe 0.9s 0.7s var(--ease) forwards; }
 .splash-tag { font: 500 10px/1 'Space Grotesk', sans-serif; letter-spacing: 0.5em; color: var(--muted); opacity: 0; animation: tag 1s 1.2s var(--ease) forwards; text-transform: uppercase; }
 @keyframes markIn { 0% { transform: rotate(-200deg) scale(0.2); opacity: 0; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
 @keyframes ring { 0% { transform: scale(0.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }

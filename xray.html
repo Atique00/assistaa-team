@@ -467,8 +467,8 @@ function bars(obj, total){
   return e.map(([k, v], i) => `<div><div class="l"><span>${esc(k)}</span><b>${fmt(v)} · ${Math.round(v / (total || 1) * 100)}%</b></div><div class="t"><i style="width:${Math.max(2, v / (total || 1) * 100)}%;animation-delay:${i * .08}s"></i></div></div>`).join('');
 }
 const LANGS = {de:'German', nl:'Dutch', fr:'French', es:'Spanish', it:'Italian', pt:'Portuguese', pl:'Polish', sv:'Swedish', da:'Danish'};
-// Founding 50 prices (Assistaa OS Offer Sheet, 8 Dec 2026)
-const PRICE = {optimised:0.79, basic:0.39, ticket:0.49, disputes:'15%'};
+// Official prices = the website pricing section (Atiq, 15 Dec 2026)
+const PRICE = {listing:0.75, ticket:0.59, platform:300, disputes:'15%'};
 function reportHTML(R){
   const B = R.breakdown || {}, M = R.metrics || {}, L = M.listings || {}, T = M.tags || {}, C = M.collections || {}, Ti = M.titles || {}, O = M.offers || {};
   const n = R.productsChecked || 0, hi = R.issues.filter(i => i.sev === 'hi'), rest = R.issues.filter(i => i.sev !== 'hi');
@@ -496,9 +496,9 @@ function reportHTML(R){
     <div class="after"><h3>After Assistaa</h3><ul>${P.fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       ${P.tagsAdd?.length ? `<div class="tags">${(P.tagsBefore || []).map(t => `<i>${esc(t)}</i>`).join('')}${P.tagsAdd.map(t => `<i class="add">+ ${esc(t)}</i>`).join('')}</div>` : ''}</div>
   </div></div>` : '';
-  const planCost = p => p.key === 'listings' && p.products ? `<strong>${fmt(p.products)} products</strong><span>about $${fmt(Math.round(p.products * PRICE.optimised))} at $${PRICE.optimised}/product, Founding 50 price</span>`
+  const planCost = p => p.key === 'listings' && p.products ? `<strong>${fmt(p.products)} products</strong><span>about $${fmt(Math.round(p.products * PRICE.listing))} at $${PRICE.listing}/listing, checked by a person</span>`
     : p.key === 'pricing' && p.products ? `<strong>${fmt(p.products)} prices</strong><span>reset to real previous prices, included with listings</span>`
-    : p.key === 'support' ? `<strong>$${PRICE.ticket}/ticket</strong><span>live chat and email answered by our team, Founding 50 price</span>`
+    : p.key === 'support' ? `<strong>$${PRICE.ticket}/ticket</strong><span>+ $${PRICE.platform}/month platform fee, less per ticket above 3,000 a month</span>`
     : `<strong>${p.items} fix${p.items > 1 ? 'es' : ''}</strong><span>done in one setup session</span>`;
   const plan = (R.plan || []).length ? `<div class="sec"><h2>Your fix plan</h2><div class="plan">${R.plan.map(p => `<div><b>${esc(p.title)}</b>${planCost(p)}</div>`).join('')}</div></div>` : '';
   return `

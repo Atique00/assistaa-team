@@ -8,6 +8,10 @@
     {
       "source": "/app/:path*",
       "destination": "https://assistaa-app.vercel.app/app/:path*"
+    },
+    {
+      "source": "/moments/:slug(view\\d{1,3})",
+      "destination": "https://assistaa-app.vercel.app/app/m/:slug"
     }
   ],
   "redirects": [

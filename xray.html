@@ -146,6 +146,13 @@ details.bl .issues{padding-bottom:12px}
 .issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .issues li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:14.5px}
 .issues .area{font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:2px}
+.rk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rk li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.rk li.hi{border-color:rgba(255,107,90,.4);background:rgba(255,107,90,.04)}
+@media (max-width:760px){.rk li{grid-template-columns:1fr;gap:8px}}
+.rk .cons{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.rk .cons b{font:700 15px/1.3 var(--f-display)}.rk .cons small{color:var(--dim);font-size:12.5px}
+.rk h3{margin:0;font:600 15.5px/1.4 var(--f-body)}.rk p{margin:6px 0 0;color:var(--muted);font-size:14px}.rk .fx{margin-top:8px;font-size:14px}.rk .fx b{color:var(--brand);font-weight:600}
+.rk-note{color:var(--dim);font-size:12.5px;margin:12px 0 0}
 .passed{display:flex;flex-wrap:wrap;gap:8px}
 .passed span{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(60,213,138,.08);border:1px solid rgba(60,213,138,.25);color:#9EF2C6}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -416,7 +423,7 @@ async function runScan(token){
   bar(.03); think('Starting your X-Ray…');
   if (innerWidth < 960) $('con').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const rows = {}; let k = 0, total = 0;
-  const STEPS = ['home','policies','catalog','titles','listings','offers','trust'];
+  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk'];
   const handle = ev => {
     if (ev.type === 'hello') $('cDom').textContent = ev.domain;
     if (ev.type === 'step' && ev.state === 'run') {
@@ -490,6 +497,18 @@ function reportHTML(R){
   const headline = i => { const t = String(i.text).split('. ')[0]; return t.length > 70 ? t.slice(0, 68).replace(/\s\S*$/, '') + '…' : t; };
   const buckets = `<div class="sec"><h2>What this means for your store</h2><div class="buckets">${groups.map(g => `<button class="bk${g.items.some(i => i.sev === 'hi') ? ' hot' : ''}" type="button" data-bk="${g.key}" aria-controls="bl-${g.key}"><small>${g.title}</small><strong>${g.items.length}</strong><span>${g.items.length ? g.items.slice(0, 2).map(i => esc(headline(i))).join('<br>') : 'Nothing found here. Nice.'}</span>${g.items.length ? '<em>See all →</em>' : ''}</button>`).join('')}</div>
     ${groups.filter(g => g.items.length).map(g => `<details class="bl" id="bl-${g.key}"${g.key === firstOpen ? ' open' : ''}><summary>${g.title} · ${g.items.length}</summary><ul class="issues">${g.items.map(li).join('')}</ul></details>`).join('')}</div>`;
+  // Shutdown & Legal Risk (layout B, Atiq 18 Dec 2026): ranked by what could happen to the store.
+  const RCONS = {brand:'Could close the store', dupe:'Could close the store', brand_title:'Could close the store', brand_name:'Could close the store', brand_text:'Could close the store', brand_compat:'Could close the store', soft_copy:'Could get ads banned',
+    restricted:'Could freeze payouts', claims:'Could get ads banned', urgency:'Could get ads banned', countdown:'Could get ads banned', withdrawal:'Could bring fines', eaa:'Could bring fines',
+    spf:'Could hurt your email', dmarc:'Could hurt your email', dmarc_none:'Could hurt your email', freemail:'Could hurt your email'};
+  const RK = R.risk && Array.isArray(R.risk.groups) ? R.risk : null;
+  const rAll = RK ? RK.groups.flatMap(g => g.findings.map(f => ({...f, g: g.title}))).sort((a, c) => sevOrder[a.sev] - sevOrder[c.sev]) : [];
+  const rPassed = RK ? RK.groups.flatMap(g => g.passed) : [];
+  const rex = f => (f.ex || []).length ? `<div class="exs">${f.ex.map(e => `<a class="ex" href="${esc(e.url || '#')}" target="_blank" rel="noopener">${e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : '<i class="ph"></i>'}<span>${esc(e.title)}<small>${esc(e.hit || '')}</small></span></a>`).join('')}</div>` : '';
+  const riskSec = RK ? `<div class="sec" id="risk"><h2>${rAll.length ? `${rAll.length} thing${rAll.length > 1 ? 's' : ''} that could hurt this store` : 'Shutdown & legal risk: nothing found'}</h2>
+    ${rAll.length ? `<ul class="rk">${rAll.map(f => `<li class="${f.sev}"><div class="cons"><span class="sev ${f.sev}">${SEV[f.sev]}</span><b>${esc(RCONS[f.key] || 'Could hurt the store')}</b><small>${esc(f.g)}</small></div><div><h3>${esc(f.title)}</h3><p>${esc(f.why)}</p>${rex(f)}<div class="fx"><b>Fix:</b> ${esc(f.fix)}</div></div></li>`).join('')}</ul>` : ''}
+    ${rPassed.length ? `<div class="passed" style="margin-top:12px">${rPassed.map(p => `<span>✓ ${esc(p)}</span>`).join('')}</div>` : ''}
+    <p class="rk-note">${esc(RK.note || 'Possible risks found from public pages. This is not legal advice.')}</p></div>` : '';
   const P = R.preview;
   const preview = P ? `<div class="sec"><h2>One of your products, fixed</h2><div class="card ba">
     ${P.image ? `<img src="${esc(P.image.replace(/width=\d+/, 'width=400'))}" alt="">` : '<i></i>'}
@@ -508,6 +527,7 @@ function reportHTML(R){
     <div class="chips">${n ? `<span class="chip">${fmt(n)} products read</span>` : ''}${R.lang && R.lang !== 'en' ? `<span class="chip">Store in ${esc(LANGS[R.lang] || R.lang.toUpperCase())}</span>` : ''}${R.eu ? '<span class="chip eu">EU rules checked</span>' : ''}</div></div>
   <div class="foot" style="border:0;margin:0;padding:0"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="arc" id="rArc" cx="32" cy="32" r="27" pathLength="100"/></svg><b>${R.score}</b></div><div class="nums"><small>Store score</small><strong>${R.score} / 100</strong><span>${R.issues.length} fixes · ${hi.length} urgent</span></div></div></div>
   ${buckets}
+  ${riskSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

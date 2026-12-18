@@ -315,18 +315,18 @@ footer a{color:var(--muted);text-decoration:none}
     <form id="fPeek" novalidate style="margin:6px 0 4px;max-width:560px">
       <div class="xh-url"><span class="pre">https://</span><input id="peekStore" name="peekStore" placeholder="yourstore.com" autocomplete="url" inputmode="url" aria-label="Your store link" required><button id="b0" type="submit">X-ray my store</button></div>
       <div class="msg err" id="m0" role="alert" style="margin-top:10px"></div>
-      <div class="xh-trust"><span>13 checks</span><span>first findings in seconds</span><span>0 access needed</span></div>
+      <div class="xh-trust"><span>13 areas · 100 checks</span><span>first findings in seconds</span><span>0 access needed</span></div>
     </form>
 
     <!-- step 0b: first look results -->
     <div class="xh-res hidden" id="xhRes" aria-live="polite" style="margin-top:14px">
       <div id="xhFind"></div>
-      <div class="xh-lock"><p><b style="color:var(--ink)">Unlock the full X-Ray</b>: every product read, all 13 checks, and what to fix first.</p><ul id="xhLocked"></ul></div>
+      <div class="xh-lock"><p><b style="color:var(--ink)">Unlock the full X-Ray</b>: every product read, all 13 areas, and what to fix first.</p><ul id="xhLocked"></ul></div>
     </div>
 
     <!-- step 1: details -->
     <form class="card form hidden" id="fStart" novalidate>
-      <div><b style="font-size:18px">Where should we send your full X-Ray?</b><p class="hint" style="margin:4px 0 0">It reads every product and runs all 13 checks in about a minute. We verify it's you, so the report only goes to the store's real owner.</p></div>
+      <div><b style="font-size:18px">Where should we send your full X-Ray?</b><p class="hint" style="margin:4px 0 0">It reads every product and checks all 13 areas in about a minute. We verify it's you, so the report only goes to the store's real owner.</p></div>
       <div class="fld"><label for="store">Store link</label><input id="store" name="store" placeholder="yourstore.com" autocomplete="url" inputmode="url" required></div>
       <div class="fld"><label id="lSeg">Send my report to</label>
         <div class="seg" role="radiogroup" aria-labelledby="lSeg">

@@ -160,6 +160,10 @@ details.bl .issues{padding-bottom:12px}
 .pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:700px){.pod{grid-template-columns:1fr}}.pod>div{border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.02);position:relative}.pod img,.pod .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0f1827}.pod .n{position:absolute;top:18px;left:18px;font:800 22px var(--f-display);background:rgba(5,9,18,.85);border-radius:10px;padding:2px 10px;color:var(--signal)}.pod h3{margin:8px 0 0;font:600 14px/1.35 var(--f-body)}
 .tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}.tbl th{text-align:left;color:var(--dim);font:600 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--line)}.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl .pc{display:flex;gap:10px;align-items:center}@media (max-width:600px){.tbl th:nth-child(2),.tbl td:nth-child(2){display:none}}
 .callout{margin-top:16px;border:1px solid rgba(255,107,90,.35);background:rgba(255,107,90,.05);border-radius:16px;padding:16px}.callout h3{margin:0;font:700 17px var(--f-display)}
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:640px){.kpis3{grid-template-columns:1fr}}.kpis3 .kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}.kpis3 .kpi small{color:var(--dim);font-size:12.5px;display:block}.kpis3 .kpi strong{font:800 30px/1.1 var(--f-display)}.kpis3 .kpi span{color:var(--muted);font-size:12.5px;display:block}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}.gs .g{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.02)}.gs .g p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.gs .g p b{color:var(--ink)}
+.sbar{display:flex;align-items:center;gap:10px;background:#fff;color:#202124;border-radius:999px;padding:9px 14px;font:500 14px var(--f-body);box-shadow:0 1px 6px rgba(0,0,0,.3);overflow:hidden}.sbar svg{flex:none}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hidl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hidl li{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,193,74,.45);color:#FFD98A}
 .hok{padding:16px 18px;border-radius:14px;border:1px solid rgba(60,213,138,.35);background:rgba(60,213,138,.06);color:#9EF2C6;font-weight:600}
 .apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.apps span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.apps small{color:var(--dim);margin-left:6px}.apps .dup{border-color:rgba(255,193,74,.5);background:rgba(255,193,74,.07)}
 .rk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -439,7 +443,7 @@ async function runScan(token){
   bar(.03); think('Starting your X-Ray…');
   if (innerWidth < 960) $('con').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const rows = {}; let k = 0, total = 0;
-  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation','sellers'];
+  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation','sellers','searches'];
   const handle = ev => {
     if (ev.type === 'hello') $('cDom').textContent = ev.domain;
     if (ev.type === 'step' && ev.state === 'run') {
@@ -565,6 +569,18 @@ function reportHTML(R){
       <table class="tbl"><thead><tr><th>Product</th><th>Price</th><th>Listed</th></tr></thead><tbody>${bsNs.examples.map(e => `<tr><td><div class="pc">${bsImg(e.img, 'thumb')}<a href="${bsUrl(e.handle)}" target="_blank" rel="noopener" style="color:inherit">${esc(e.title)}</a></div></td><td>${bsMoney(e.price)}</td><td>${e.created ? `${new Date(e.created).toLocaleDateString('en-US', {day:'numeric', month:'short', year:'numeric'})} · ${bsDays(e.created)} days` : '—'}</td></tr>`).join('')}</tbody></table>
       <div class="fx" style="margin-top:10px;font-size:14px"><span class="svc">Listings</span> Refresh photos, titles and prices on old products that never sold, or hide them so buyers see what sells.</div></div>` : ''}
     <p class="rk-note">Likely, not exact: Shopify sorts a store by sales, and products with no sales sit at the end in a fixed order. Connect your store to see real sales numbers.</p></div>`;
+  // Missed searches (layout C, Atiq 18 Dec 2026): three numbers, then the biggest missed searches as Google search boxes.
+  const MSd = R.searches && R.searches.found && (R.searches.seeds || []).length ? R.searches : null;
+  const msCat = s => s.seed.replace(/^(damen|herren|frauen|women'?s|womens|men'?s|mens|ladies|dames|heren|femme|homme|mujer|hombre|donna|uomo)\s+/i, '').replace(/^\w/, c => MSd && MSd.lang === 'de' ? c.toUpperCase() : c);
+  const msMissed = MSd ? MSd.seeds.flatMap(s => s.rows.filter(r => r.status === 'missed').map(r => ({...r, s}))).sort((a, b) => b.s.products - a.s.products || a.q.length - b.q.length).slice(0, 6) : [];
+  const msHidden = MSd ? MSd.seeds.flatMap(s => s.rows.filter(r => r.status === 'hidden').map(r => ({...r, s}))).sort((a, b) => b.inText - a.inText).slice(0, 8) : [];
+  const msG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5f6368" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>';
+  const searchesSec = !MSd ? '' : `<div class="sec" id="searches"><h2>What shoppers search on Google, and whether your products say it</h2>
+    <p class="rk-note" style="margin-top:0">Searches Google suggests around ${MSd.seeds.length} of your own categories, checked against the products in each.</p>
+    <div class="kpis3"><div class="kpi"><small>Searches you miss</small><strong style="color:var(--bad)">${MSd.missed}</strong><span>none of your products mention them</span></div><div class="kpi"><small>Hidden in descriptions</small><strong style="color:#FFC14A">${MSd.hidden}</strong><span>said below the title only</span></div><div class="kpi"><small>Covered</small><strong style="color:var(--good)">${MSd.covered}</strong><span>already in your titles</span></div></div>
+    ${msMissed.length ? `<div class="gs">${msMissed.map(r => `<div class="g"><div class="sbar">${msG}<span>${esc(r.q)}</span></div><p><b>0 of your ${fmt(r.s.products)} ${esc(msCat(r.s))}</b> mention it.</p><div class="fx" style="font-size:13.5px;margin-top:6px"><span class="svc">Listings</span> Add it to titles and tags where products fit; otherwise it's a product gap to fill.</div></div>`).join('')}</div>` : ''}
+    ${msHidden.length ? `<p style="margin:16px 0 0;font-size:14px"><b>Only in descriptions</b> <span style="color:var(--muted)">(move these into titles and tags):</span></p><ul class="hidl">${msHidden.map(r => `<li title="${r.inText} of ${r.s.products} products mention it below the title">${esc(r.q)}</li>`).join('')}</ul>` : ''}
+    <p class="rk-note">Google suggestions, not exact search volumes. Connect Google Search Console to see how often each one brings people to you.</p></div>`;
   const P = R.preview;
   const preview = P ? `<div class="sec"><h2>One of your products, fixed</h2><div class="card ba">
     ${P.image ? `<img src="${esc(P.image.replace(/width=\d+/, 'width=400'))}" alt="">` : '<i></i>'}
@@ -587,6 +603,7 @@ function reportHTML(R){
   ${healthSec}
   ${repSec}
   ${sellersSec}
+  ${searchesSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

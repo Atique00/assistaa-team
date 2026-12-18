@@ -146,6 +146,13 @@ details.bl .issues{padding-bottom:12px}
 .issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .issues li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:14.5px}
 .issues .area{font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:2px}
+.vit{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}@media (max-width:760px){.vit{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vit div{border-radius:12px;padding:10px 6px;text-align:center;border:1px solid var(--line);font-size:12px;color:var(--muted)}.vit i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:var(--good,#3CD58A)}
+.vit .warn i{background:#FFC14A}.vit .bad i{background:#FF6B5A;box-shadow:0 0 10px #FF6B5A}
+.hc{display:flex;flex-direction:column;gap:10px}.hc>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02)}.hc>div.hi{border-color:rgba(255,107,90,.4);background:rgba(255,107,90,.04)}
+.hc h3{margin:6px 0 0;font:600 15.5px/1.4 var(--f-body)}.hc p{margin:6px 0 0;color:var(--muted);font-size:14px}.hc .fx{margin-top:8px;font-size:14px}.hc .fx b{color:var(--brand);font-weight:600}
+.hok{padding:16px 18px;border-radius:14px;border:1px solid rgba(60,213,138,.35);background:rgba(60,213,138,.06);color:#9EF2C6;font-weight:600}
+.apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.apps span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.apps small{color:var(--dim);margin-left:6px}.apps .dup{border-color:rgba(255,193,74,.5);background:rgba(255,193,74,.07)}
 .rk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .rk li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
 .rk li.hi{border-color:rgba(255,107,90,.4);background:rgba(255,107,90,.04)}
@@ -423,7 +430,7 @@ async function runScan(token){
   bar(.03); think('Starting your X-Ray…');
   if (innerWidth < 960) $('con').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const rows = {}; let k = 0, total = 0;
-  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk'];
+  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health'];
   const handle = ev => {
     if (ev.type === 'hello') $('cDom').textContent = ev.domain;
     if (ev.type === 'step' && ev.state === 'run') {
@@ -509,6 +516,16 @@ function reportHTML(R){
     ${rAll.length ? `<ul class="rk">${rAll.map(f => `<li class="${f.sev}"><div class="cons"><span class="sev ${f.sev}">${SEV[f.sev]}</span><b>${esc(RCONS[f.key] || 'Could hurt the store')}</b><small>${esc(f.g)}</small></div><div><h3>${esc(f.title)}</h3><p>${esc(f.why)}</p>${rex(f)}<div class="fx"><b>Fix:</b> ${esc(f.fix)}</div></div></li>`).join('')}</ul>` : ''}
     ${rPassed.length ? `<div class="passed" style="margin-top:12px">${rPassed.map(p => `<span>✓ ${esc(p)}</span>`).join('')}</div>` : ''}
     <p class="rk-note">${esc(RK.note || 'Possible risks found from public pages. This is not legal advice.')}</p></div>` : '';
+  // Store health (layout B, Atiq 18 Dec 2026): seven health lights, then one card per problem, worst first.
+  const HK = R.health && Array.isArray(R.health.checks) ? R.health : null;
+  const hProbs = HK ? HK.checks.filter(c => c.status !== 'ok').sort((a, c) => sevOrder[a.sev || 'lo'] - sevOrder[c.sev || 'lo']) : [];
+  const VIT = [['Prices','zero_price'],['Sale prices','bad_compare'],['Links','broken_links'],['Homepage','soldout_promoted'],['Apps','duplicate_apps'],['Tracking','tracking_dupe'],['Text','template_text']];
+  const hStat = k => { const cs = HK.checks.filter(c => c.key === k || (k === 'tracking_dupe' && c.key === 'tracking_old') || (k === 'duplicate_apps' && c.key === 'app_bloat')); return cs.some(c => c.status === 'bad') ? 'bad' : cs.some(c => c.status === 'warn') ? 'warn' : 'ok'; };
+  const dupApps = HK ? new Set(HK.checks.filter(c => c.key === 'duplicate_apps' && c.status !== 'ok').flatMap(c => (HK.apps || []).filter(a => c.title.includes(a.name)).map(a => a.name))) : new Set();
+  const healthSec = HK ? `<div class="sec" id="health"><h2>${hProbs.length ? `${hProbs.length} health problem${hProbs.length > 1 ? 's' : ''} found` : 'Store health: no problems found'}</h2>
+    <div class="vit">${VIT.map(([l, k]) => `<div class="${hStat(k)}"><i></i>${l}</div>`).join('')}</div>
+    ${hProbs.length ? `<div class="hc">${hProbs.map(c => `<div class="${c.sev}"><span class="sev ${c.sev}">${SEV[c.sev]}</span><h3>${esc(c.title)}</h3><p>${esc(c.why)}</p>${rex(c)}<div class="fx"><b>Fix:</b> ${esc(c.fix)}</div></div>`).join('')}</div>` : `<div class="hok">✓ No $0 prices, no broken links, no duplicate apps, tracking installed once. Nothing to fix here.</div>`}
+    ${(HK.apps || []).length ? `<div style="margin-top:16px"><b style="font-size:14px">Apps we found on your store (${HK.apps.length})</b><div class="apps">${HK.apps.map(a => `<span class="${dupApps.has(a.name) ? 'dup' : ''}">${esc(a.name)}<small>${esc(a.cat)}</small></span>`).join('')}</div></div>` : ''}</div>` : '';
   const P = R.preview;
   const preview = P ? `<div class="sec"><h2>One of your products, fixed</h2><div class="card ba">
     ${P.image ? `<img src="${esc(P.image.replace(/width=\d+/, 'width=400'))}" alt="">` : '<i></i>'}
@@ -528,6 +545,7 @@ function reportHTML(R){
   <div class="foot" style="border:0;margin:0;padding:0"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="arc" id="rArc" cx="32" cy="32" r="27" pathLength="100"/></svg><b>${R.score}</b></div><div class="nums"><small>Store score</small><strong>${R.score} / 100</strong><span>${R.issues.length} fixes · ${hi.length} urgent</span></div></div></div>
   ${buckets}
   ${riskSec}
+  ${healthSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

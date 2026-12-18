@@ -265,6 +265,33 @@ footer a{color:var(--muted);text-decoration:none}
 .xh-fc .k{display:inline-block;font:700 10.5px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:6px;background:rgba(255,122,107,.14);color:#FFB3A8;margin-top:4px}
 @media (max-width:600px){.xh-stage{height:380px}.xh-pd{gap:10px}.xh-pin{left:4%!important}.xh-pin span{font-size:12px;padding:5px 8px}.xh-url .pre{display:none}.xh-url button{padding:12px;font-size:14px}.xh-fc{width:265px}}
 @media (prefers-reduced-motion:reduce){.xh-lane{animation:none}.xh-pin b{animation:none}}
+
+/* What you get: cards (default) or list (18 Dec 2026) */
+.wg{padding:24px 0 64px}
+.wg h2{font:800 clamp(28px,3.4vw,42px)/1.1 var(--f-display);margin:8px 0 6px;letter-spacing:-.01em}.wg h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wg-lede{color:var(--muted);margin:0;max-width:560px}
+.wg-combo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:860px){.wg-combo{grid-template-columns:1fr;gap:8px}}
+.wg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wg-chips span{font:600 12.5px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.wg-dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.wg-dots button{width:26px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.wg-dots button.on{background:var(--brand)}
+.wg-vt{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:#0A1220;margin-top:16px}
+.wg-vt button{border:0;background:none;color:var(--muted);font:600 13px var(--f-body);padding:7px 14px;border-radius:7px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.wg-vt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.wg-vt button.on{background:rgba(0,174,239,.14);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,174,239,.4)}
+.wg-stack{position:relative;height:420px;cursor:pointer;user-select:none;overflow-x:clip;overflow-y:visible}@media(max-width:860px){.wg-stack{height:370px}.wg-card{left:calc(50% - 28px)!important;width:80%!important;margin-left:-40%!important}}
+.wg-card{position:absolute;left:50%;top:50%;width:min(420px,86%);min-height:290px;transform-origin:center;margin:-145px 0 0 calc(min(420px,86%)/-2);border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0F1A2C,#0A1220);padding:20px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.wg-card h3{margin:12px 0 6px;font:800 22px/1.2 var(--f-display)}.wg-card p{margin:0;color:var(--muted);font-size:14px}
+.wg-gr{display:flex;align-items:center;justify-content:space-between;font:700 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.wg-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(0,174,239,.1);border:1px solid rgba(0,174,239,.28);color:var(--brand);flex:none}
+.wg-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wg-ex{display:inline-flex;align-items:center;gap:8px;font:600 12.5px var(--f-mono);color:#FFB3A8;background:rgba(255,122,107,.1);border:1px solid rgba(255,122,107,.28);border-radius:8px;padding:5px 9px;margin-top:12px}
+.wg-ex::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 3px rgba(255,122,107,.2)}
+.wg-new{font:700 10px var(--f-mono);color:#06101F;background:var(--brand);border-radius:6px;padding:2px 6px;letter-spacing:.08em}
+.wg-lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:22px;border-top:1px solid var(--line)}@media(max-width:760px){.wg-lst{grid-template-columns:1fr}}
+.wg-lr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:start}
+.wg-lr .wg-ic{grid-row:1/span 3;width:36px;height:36px}.wg-lr h3{margin:0;font:700 16px var(--f-display);display:flex;gap:8px;align-items:center}.wg-lr p{margin:0;color:var(--muted);font-size:13.5px}.wg-lr .wg-ex{margin-top:6px;justify-self:start}
+.wg-cta{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:24px;flex-wrap:wrap}.wg-cta a{background:linear-gradient(90deg,var(--brand),#7c5cff);color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:12px}.wg-cta span{color:var(--dim);font-size:13px}
+@media(prefers-reduced-motion:reduce){.wg-card{transition:none}}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Store X-Ray", "url": "https://assistaa.com/xray", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com/"}, "description": "Free scan of a Shopify store: products, policies, offers and Google readiness, with a fix plan."}</script>
@@ -377,19 +404,44 @@ footer a{color:var(--muted);text-decoration:none}
 <section class="xh-wall" aria-label="Real findings from X-Rays">
   <div class="eyebrow">Real findings from real stores</div>
   <h2>What would we find in yours?</h2>
-  <p>From X-Rays we ran this week. Store names hidden.</p>
+  <p>Real findings from real X-Rays. Store names hidden.</p>
   <div class="xh-lanes"><div class="xh-lane" id="xhLane1"></div><div class="xh-lane rev" id="xhLane2"></div></div>
 </section>
 
-<div class="eyebrow" style="color:var(--dim)">What you get</div>
-<div class="gets">
-  <div>📦<b>Full catalog breakdown</b><p>Every product counted: men, women, unisex, seasons and categories.</p></div>
-  <div>🏷<b>Titles, tags, collections</b><p>Which products fall short, and the pattern top stores use.</p></div>
-  <div>📏<b>Size charts & details</b><p>Exact count of products missing size charts, material and care.</p></div>
-  <div>🛡<b>Policies & ad readiness</b><p>Refund wording, trust signals, Google and Meta issues.</p></div>
-  <div>🎁<b>Offers & bundles</b><p>How your offers compare with what lifts order value.</p></div>
-  <div>✅<b>Fixes in order</b><p>What to fix first, so you know where the money is.</p></div>
-</div>
+<section class="wg" aria-labelledby="wgH">
+  <div class="wg-combo" id="wgCards">
+    <div><div class="eyebrow">What you get</div><h2 id="wgH">13 areas. About <em>100 checks</em>.</h2>
+      <p class="wg-lede">Everything a shopper, Google, PayPal or a brand lawyer would notice about your store, with examples from your own products and what to fix first.</p>
+      <div class="wg-chips"><span>13 areas</span><span>about 100 checks</span><span>real examples</span><span>fixes in order</span></div>
+      <div class="wg-dots" id="wgDots"></div><div class="wg-vt" role="group" aria-label="Show as"><button type="button" data-v="cards" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v13"/></svg>Cards</button><button type="button" data-v="list" aria-pressed="false" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button></div></div>
+    <div class="wg-stack" id="wgStack" aria-live="polite"></div>
+  </div>
+  <div id="wgList" class="hidden"><div class="eyebrow">What you get</div><h2>13 areas. About <em>100 checks</em>.</h2><div class="wg-vt" role="group" aria-label="Show as"><button type="button" data-v="cards" aria-pressed="false" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v13"/></svg>Cards</button><button type="button" data-v="list" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button></div><div class="wg-lst" id="wgLst"></div></div>
+  <div class="wg-cta"><a href="#top" id="wgGo">X-ray my store free</a><span>No access needed · first findings in seconds</span></div>
+</section>
+<script>
+(function(){
+const D=[{"i": "shield", "t": "Takedown risk", "d": "Brand names, \"dupe\" wording and copied products that can get listings or the whole store removed.", "ex": "5 products named after big fashion brands", "g": "Risk", "n": 1}, {"i": "box", "t": "Never sold & best sellers", "d": "Your likely top 10 sellers, and every product that has never sold, oldest first.", "ex": "1,046 of 1,476 products never sold", "g": "Money", "n": 1}, {"i": "search", "t": "Missed Google searches", "d": "What shoppers type into Google for your categories, and which words none of your products use.", "ex": "0 of 45 boots say \"Wechselfußbett\"", "g": "Growth", "n": 1}, {"i": "star", "t": "Reputation", "d": "Your Trustpilot score, bad reviews this month and what customers complain about most, in their words.", "ex": "31 bad reviews in 30 days", "g": "Risk", "n": 1}, {"i": "globe", "t": "Every country you ship to", "d": "Local currency, language and the way people there like to pay, plus your next market.", "ex": "No Afterpay in any of 4 countries", "g": "Growth", "n": 1}, {"i": "pulse", "t": "Store health", "d": "$0 prices, broken links, sold-out products on the homepage, apps doing the same job, tracking installed twice.", "ex": "Two apps doing the same job", "g": "Money", "n": 1}, {"i": "tag", "t": "Titles, tags, collections", "d": "Mixed title formats, missing gender and category tags, empty or missing collections.", "ex": "Titles in mixed formats", "g": "Basics", "n": 0}, {"i": "ruler", "t": "Size charts & details", "d": "Products missing size charts, material, care, images or SKUs, counted exactly.", "ex": "Clothing with no material listed", "g": "Basics", "n": 0}, {"i": "doc", "t": "Policies", "d": "Refund and shipping wording that triggers PayPal disputes, Impressum, cookie consent.", "ex": "Refund policy with no timeframe", "g": "Risk", "n": 0}, {"i": "target", "t": "Google & ads readiness", "d": "Hidden from Google, no sitemap, no Pixel or Google tag, slow mobile pages.", "ex": "No share image on WhatsApp links", "g": "Growth", "n": 0}, {"i": "gift", "t": "Offers & bundles", "d": "Bundles, quantity breaks and \"bought together\", against what lifts order value.", "ex": "No bundles or quantity breaks", "g": "Money", "n": 0}, {"i": "chat", "t": "Trust & support", "d": "Live chat, reply time, reviews, FAQ, your own domain.", "ex": "No reply time on the contact page", "g": "Basics", "n": 0}, {"i": "check", "t": "Fixes in order", "d": "What to fix first, with real product examples and what it costs to fix.", "ex": "Your 90-day plan, week by week", "g": "Money", "n": 0}];
+const IC={"shield": "<path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"M12 8v5M12 16h.01\"/>", "box": "<path d=\"M3 7l9-4 9 4-9 4-9-4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/><path d=\"M12 11v10\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>", "star": "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18\"/>", "pulse": "<path d=\"M3 12h4l2-6 4 12 2-6h6\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "ruler": "<path d=\"m4 15 11-11 5 5L9 20z\"/><path d=\"m8 11 2 2M11 8l2 2M14 5l2 2\"/>", "doc": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h7\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "gift": "<path d=\"M4 10h16v11H4zM3 6h18v4H3zM12 6v15\"/><path d=\"M12 6c-2-3-6-3-6 0M12 6c2-3 6-3 6 0\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "check": "<path d=\"M4 12l5 5L20 6\"/>"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=k=>'<span class="wg-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg></span>';
+const nb=a=>a.n?'<span class="wg-new">NEW</span>':'';
+const ex=a=>'<span class="wg-ex">'+esc(a.ex)+'</span>';
+document.getElementById('wgLst').innerHTML=D.map(a=>'<div class="wg-lr">'+icon(a.i)+'<h3>'+esc(a.t)+nb(a)+'</h3><p>'+esc(a.d)+'</p>'+ex(a)+'</div>').join('');
+const st=document.getElementById('wgStack'),dots=document.getElementById('wgDots');let top=0,auto=null;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){st.innerHTML=D.map((a,i)=>{const r=(i-top+D.length)%D.length;const vis=r<5;return '<div class="wg-card" style="z-index:'+(20-r)+';opacity:'+(vis?1-r*.16:0)+';transform:translate('+(r*18)+'px,'+(r*-14)+'px) rotate('+(r*2.2)+'deg) scale('+(1-r*.04)+')"'+(r?' aria-hidden="true"':'')+'><div class="wg-gr"><span>'+a.g+'</span>'+nb(a)+'</div>'+icon(a.i)+'<h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p>'+ex(a)+'</div>'}).join('');
+dots.innerHTML=D.map((a,i)=>'<button type="button" class="'+(i===top?'on':'')+'" data-i="'+i+'" aria-label="'+esc(a.t)+'"></button>').join('');}
+const stop=()=>{if(auto){clearInterval(auto);auto=null}};
+st.addEventListener('click',()=>{stop();top=(top+1)%D.length;draw()});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();top=+b.dataset.i;draw()});
+let sx=0;st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;stop()},{passive:true});st.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>30){top=(top+(dx<0?1:D.length-1))%D.length;draw()}});
+draw();if(!reduce)auto=setInterval(()=>{top=(top+1)%D.length;draw()},3500);
+document.querySelectorAll('.wg-vt button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.v==='list';document.getElementById('wgCards').classList.toggle('hidden',l);document.getElementById('wgList').classList.toggle('hidden',!l);if(l)stop();
+document.querySelectorAll('.wg-vt button').forEach(x=>{const on=(x.dataset.v==='list')===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});}));
+document.getElementById('wgGo').addEventListener('click',e=>{const i=document.getElementById('peekStore');if(i&&!i.closest('.hidden')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),450)}});
+})();
+</script>
 </main>
 
 <!-- ===== Full report (?r=token) ===== -->

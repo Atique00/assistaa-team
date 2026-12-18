@@ -292,6 +292,14 @@ footer a{color:var(--muted);text-decoration:none}
 .wg-lr .wg-ic{grid-row:1/span 3;width:36px;height:36px}.wg-lr h3{margin:0;font:700 16px var(--f-display);display:flex;gap:8px;align-items:center}.wg-lr p{margin:0;color:var(--muted);font-size:13.5px}.wg-lr .wg-ex{margin-top:6px;justify-self:start}
 .wg-cta{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:24px;flex-wrap:wrap}.wg-cta a{background:linear-gradient(90deg,var(--brand),#7c5cff);color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:12px}.wg-cta span{color:var(--dim);font-size:13px}
 @media(prefers-reduced-motion:reduce){.wg-card{transition:none}}
+
+/* New report sections (Meta, saturation, photo copies), 18 Dec 2026 */
+.nx-cl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.nx-cl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}.nx-cl p{margin:2px 0 0;color:var(--muted);font-size:13.5px}.nx-cl b{font-weight:600}
+.nx-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f-mono);background:rgba(255,255,255,.06);color:var(--muted)}.nx-dot.ok{background:rgba(60,213,138,.15);color:var(--good)}.nx-dot.warn{background:rgba(255,193,74,.15);color:var(--signal)}.nx-dot.bad{background:rgba(255,122,107,.15);color:var(--bad)}
+.nx-ads{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.nx-ads ul{list-style:none;padding:0;margin:8px 0}.nx-ads li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.nx-ads li span{color:var(--muted);font-family:var(--f-mono);font-size:12.5px}.nx-lib{color:var(--accent);font-size:14px}
+.nx-tw{overflow-x:auto}.nx-t{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}.nx-t th,.nx-t td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.nx-t th{color:var(--dim);font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase}.nx-t td.n,.nx-t th.n{text-align:right;font-family:var(--f-mono)}.nx-t small{display:block;color:var(--dim);font-size:11px}.nx-t .bad{color:var(--bad)}.nx-t .good{color:var(--good)}
+.nx-ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}.nx-ph img{width:120px;height:120px;object-fit:cover;border-radius:12px;background:#0A1220}@media(max-width:520px){.nx-ph{grid-template-columns:80px minmax(0,1fr)}.nx-ph img{width:80px;height:80px}}
+.nx-chip{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;margin:6px 6px 0 0;color:var(--ink);text-decoration:none}.nx-chip.sup{border-color:rgba(255,122,107,.5);color:#FFB3A8}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Store X-Ray", "url": "https://assistaa.com/xray", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com/"}, "description": "Free scan of a Shopify store: products, policies, offers and Google readiness, with a fix plan."}</script>
@@ -795,11 +803,40 @@ function reportHTML(R){
   const repSec = !RP ? '' : !RP.found ? `<div class="sec" id="reputation"><h2>No Trustpilot reviews found</h2><p class="rk-note" style="margin-top:0">New buyers who look this store up find no public reviews. Asking happy customers for a review after delivery builds trust fast.</p></div>`
     : `<div class="sec" id="reputation"><h2>${RP.themes.length ? 'What customers complain about in public' : 'What customers say in public'}</h2>
     <div class="kpis"><div class="kpi"><small>Trustpilot score</small><strong>${RP.trust}</strong><span>from ${fmt(RP.total)} reviews</span></div>
-    <div class="kpi ${RP.oneStarShare >= 20 ? 'bad' : ''}"><small>1★ share</small><strong>${RP.oneStarShare}%</strong><span>of all reviews</span></div>
+    <div class="kpi ${RP.oneStarShare >= 20 ? 'bad' : ''}"><small>1★ share</small><strong>${RP.oneStarShare != null ? RP.oneStarShare + '%' : '—'}</strong><span>of all reviews</span></div>
     <div class="kpi ${rpLow >= 10 ? 'bad' : ''}"><small>Bad reviews, last 30 days</small><strong>${rpLow}${rpCap ? '+' : ''}</strong><span>1–2★ reviews</span></div>
     ${RP.replyRate != null ? `<div class="kpi ${RP.replyRate >= 80 ? 'good' : RP.replyRate < 30 ? 'bad' : ''}"><small>Replies to bad reviews</small><strong>${RP.replyRate}%</strong><span>${RP.replyRate >= 80 ? 'great, keep it up' : RP.replyRate < 30 ? 'most go unanswered' : 'some go unanswered'}</span></div>` : `<div class="kpi"><small>Replies to bad reviews</small><strong>—</strong><span>no bad reviews read</span></div>`}</div>
     ${RP.themes.length ? `<ol class="rank">${RP.themes.map(t => `<li><div class="n">${t.share}%<small>of bad reviews</small></div><div><b>${esc(t.label)}</b>${t.quotes?.[0] ? `<p class="q">“${esc(t.quotes[0].text)}”</p>` : ''}<div class="fix"><span class="svc">${esc(t.service)}</span> ${esc(t.fix)}</div></div></li>`).join('')}</ol>` : `<div class="hok" style="margin-top:14px">✓ No repeated complaint in the newest bad reviews.</div>`}
     <p class="rk-note">Public Trustpilot reviews only (newest ${fmt(RP.lowRead || 0)} bad reviews read). <a href="${esc(RP.url)}" target="_blank" rel="noopener">See them on Trustpilot</a>. Connect your help desk to see every complaint, not just the public ones.</p></div>`;
+  // Meta setup + ads (layout A, picked for now; swap to B on Atiq's pick). Shown only when the scan has R.meta (v11+).
+  const MT = R.meta || null;
+  const mtIcon = st => st === 'ok' ? '<span class="nx-dot ok">✓</span>' : st === 'bad' ? '<span class="nx-dot bad">!</span>' : st === 'warn' ? '<span class="nx-dot warn">!</span>' : '<span class="nx-dot">?</span>';
+  const mtTrack = !MT ? '' : MT.pixel.found ? 'Meta Pixel' : (MT.pixel.apps || [])[0] || (MT.pixel.hiddenTagManager ? 'Tag Manager' : 'None');
+  const AD = MT && MT.ads && MT.ads.found ? MT.ads : null;
+  const metaSec = !MT ? '' : `<div class="sec" id="meta"><h2>Your Meta (Facebook & Instagram) setup</h2>
+    <div class="kpis"><div class="kpi ${MT.pixel.found || (MT.pixel.apps || []).length ? 'good' : MT.pixel.hiddenTagManager ? '' : 'bad'}"><small>Tracking</small><strong>${esc(mtTrack)}</strong><span>${(MT.pixel.apps || []).length && !MT.pixel.found ? 'server-side, good' : MT.pixel.found ? (MT.pixel.via || []).join(' + ') || 'in the page' : MT.pixel.hiddenTagManager ? "can't see inside" : 'ads can’t learn who buys'}</span></div>
+    <div class="kpi ${MT.domainVerified ? 'good' : 'bad'}"><small>Domain verified</small><strong>${MT.domainVerified ? 'Yes' : 'No'}</strong><span>${MT.domainVerified ? 'counted properly' : '5-minute fix'}</span></div>
+    ${MT.ads ? `<div class="kpi"><small>Active ads</small><strong>${AD ? fmt(AD.active) : 0}</strong><span>${AD ? esc((AD.platforms || []).slice(0, 2).join(' + ') || 'on Meta') : 'none found in the Ad Library'}</span></div>
+    <div class="kpi"><small>Longest-running ad</small><strong>${AD && AD.longest ? AD.longest.days + ' d' : '—'}</strong><span>${AD && AD.longest && AD.longest.days >= 30 ? 'a proven winner' : 'no long runner yet'}</span></div>` : ''}</div>
+    <ul class="nx-cl">${MT.checks.map(c => `<li>${mtIcon(c.status)}<div><b>${esc(c.label)}</b>${c.why && c.status !== 'ok' ? `<p>${esc(c.why)}</p>` : ''}</div></li>`).join('')}</ul>
+    ${AD && AD.products && AD.products.length ? `<div class="nx-ads"><b>Products you advertise most</b><ul>${AD.products.map(p => `<li><a href="https://${esc(R.domain)}/products/${esc(p.handle)}" target="_blank" rel="noopener">${esc(p.handle.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()))}</a><span>${p.ads} active ad${p.ads > 1 ? 's' : ''}</span></li>`).join('')}</ul><a class="nx-lib" href="${esc(AD.libraryUrl)}" target="_blank" rel="noopener">See them in the Meta Ad Library →</a></div>` : ''}
+    <p class="rk-note">From your public pages${MT.ads ? ' and the Meta Ad Library' : ''}. Tracking that loads through Google Tag Manager can't be seen from outside.</p></div>`;
+  // Saturation & margin (layout B: one table for the top 3 sellers)
+  const SAT = R.saturation && R.saturation.found ? R.saturation : null;
+  const satMoney = v => { if (v == null) return '—'; try { return new Intl.NumberFormat('en-US', {style:'currency', currency:(R.sellers && R.sellers.currency) || 'EUR', maximumFractionDigits:2}).format(v); } catch { return v.toFixed(2); } };
+  const satBest = SAT ? SAT.items.filter(x => x.offers).sort((a, b) => a.shops - b.shops)[0] : null;
+  const saturationSec = !SAT ? '' : `<div class="sec" id="saturation"><h2>How crowded are your best sellers?</h2>
+    <div class="nx-tw"><table class="nx-t"><tr><th>Best seller</th><th class="n">Shops on Google</th><th class="n">Cheaper than you</th><th class="n">Typical price</th><th class="n">You</th></tr>
+    ${SAT.items.map(x => `<tr><td>${esc(x.query)}</td><td class="n">${fmt(x.shops)}${x.marketplaces ? `<small>${x.marketplaces} marketplaces</small>` : ''}</td><td class="n ${x.cheaper > x.shops / 2 ? 'bad' : x.cheaper <= 1 ? 'good' : ''}">${fmt(x.cheaper)}</td><td class="n">${satMoney(x.median)}</td><td class="n">${satMoney(x.ourPrice)}</td></tr>`).join('')}</table></div>
+    ${satBest ? `<div class="mkexp" style="margin-top:12px"><b>Least crowded:</b> ${esc(satBest.query)}, only ${fmt(satBest.shops)} shops on Google Shopping. That's the easiest one to win with ads.</div>` : ''}
+    <p class="rk-note">Google Shopping in ${esc(SAT.country)}, searched by product name, so these are similar products, not always the exact same one.</p></div>`;
+  // Photo copies (layout A: photo + who else uses it)
+  const CP = R.copies && R.copies.found ? R.copies : null;
+  const copiesSec = !CP ? '' : `<div class="sec" id="copies"><h2>Who else uses your product photos</h2>
+    ${CP.items.map(x => `<div class="nx-ph"><img src="${esc(x.image)}" alt="" loading="lazy"><div><b>${esc(x.title)}: ${x.matches ? `same photo on ${fmt(x.matches)} other site${x.matches > 1 ? 's' : ''}` : 'photo only on your store'}</b>
+      <div>${x.supplier ? `<a class="nx-chip sup" href="${esc(x.supplier.link)}" target="_blank" rel="noopener">${esc(x.supplier.source)} (the supplier is public)</a>` : ''}${x.shops.slice(0, 4).map(sh => `<a class="nx-chip" href="${esc(sh.link)}" target="_blank" rel="noopener">${esc(sh.source)}</a>`).join('')}${x.shops.length > 4 ? `<span class="nx-chip">+${x.shops.length - 4} more</span>` : ''}</div>
+      ${x.matches ? `<div class="mkexp" style="margin-top:10px">${x.supplier ? 'Shoppers who search the photo find it cheaper on ' + esc(x.supplier.source) + '. ' : ''}Your own photos (worn, on a model, in your style) protect the margin and make your ads harder to copy.</div>` : ''}</div></div>`).join('')}
+    <p class="rk-note">Google Lens on your top sellers' main photo.</p></div>`;
   // Best sellers & dead products (layout C, Atiq 18 Dec 2026): top 3 podium, 4–10 list, clean-up box of the oldest unsold products.
   const BSd = R.sellers && R.sellers.found && (R.sellers.top || []).length ? R.sellers : null;
   const bsMoney = v => { if (v == null || isNaN(v)) return ''; try { return BSd.currency ? new Intl.NumberFormat('en-US', {style:'currency', currency:BSd.currency}).format(v) : v.toFixed(2); } catch { return v.toFixed(2); } };
@@ -876,6 +913,9 @@ function reportHTML(R){
   ${sellersSec}
   ${searchesSec}
   ${marketsSec}
+  ${metaSec}
+  ${saturationSec}
+  ${copiesSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

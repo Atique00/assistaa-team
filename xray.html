@@ -214,6 +214,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
 @media print{body{background:#fff;color:#111}body::before,header.top,footer,.cta,.no-print{display:none!important}.card,.tile,.issues li{border-color:#ddd;background:#fff}.tile strong,h1,h2{color:#111}.sub,.tile span,.issues li{color:#333}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== X-Ray hero (scanner beam) + first look + findings wall · 18 Dec 2026 ===== */
+#h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xh-url{display:flex;align-items:center;background:#0E1828;border:1px solid #23344F;border-radius:16px;padding:6px;box-shadow:0 10px 40px rgba(0,174,239,.08)}
+.xh-url:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(0,174,239,.15)}
+.xh-url .pre{color:var(--dim);font:500 14px ui-monospace,Menlo,monospace;padding-left:10px}
+.xh-url input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:500 16px inherit;font-size:16px;padding:12px 6px}
+.xh-url button{border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--brand),#7c5cff);cursor:pointer;white-space:nowrap}
+.xh-url button[disabled]{opacity:.7;cursor:wait}
+.xh-trust{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}.xh-trust span{font:600 12.5px ui-monospace,Menlo,monospace;color:var(--dim)}.xh-trust span::before{content:"✓ ";color:var(--good)}
+.xh-stage{position:relative;height:440px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0A1220}
+.xh-shop{position:absolute;inset:0;padding:14px;background:#F4F1EC;color:#222}
+.xh-bar{display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:8px 10px;font:500 11.5px ui-monospace,Menlo,monospace;color:#777}.xh-bar i{width:9px;height:9px;border-radius:50%;background:#DDD}.xh-bar span{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xh-pd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;height:calc(100% - 50px)}
+.xh-ph{border-radius:12px;background:linear-gradient(160deg,#D9C3A5,#B48A5E 60%,#8C6440);position:relative}.xh-ph::after{content:"";position:absolute;left:22%;top:26%;width:56%;height:46%;border-radius:18px 18px 10px 10px;background:#6B4A2E;box-shadow:inset 0 0 0 6px #7E5A3A}
+.xh-info{display:flex;flex-direction:column;gap:10px;padding-top:6px}.xh-l1{height:16px;width:90%;background:#2A2A2A;border-radius:4px}.xh-l2{height:12px;width:60%;background:#BBB;border-radius:4px}
+.xh-price{font-weight:800;font-size:22px}.xh-stars{color:#E0A100;font-size:15px}.xh-stars small{color:#888;font-size:12px}
+.xh-cart{background:#1F1F1F;color:#fff;text-align:center;padding:12px;border-radius:10px;font-weight:700;font-size:14px;margin-top:6px}
+.xh-pays{display:flex;gap:6px;flex-wrap:wrap}.xh-pays b{font:600 10.5px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #DDD;border-radius:5px;padding:3px 6px;color:#555}
+.xh-x{position:absolute;inset:0;clip-path:inset(0 0 calc(100% - var(--p,0%)) 0);background:#071425}
+.xh-x .xh-shop{background:transparent;filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.7);opacity:.55}
+.xh-x::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,174,239,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,174,239,.12) 1px,transparent 1px);background-size:22px 22px}
+.xh-beam{position:absolute;left:0;right:0;top:var(--p,0%);height:3px;background:var(--brand);box-shadow:0 0 18px 6px rgba(0,174,239,.55),0 0 60px 20px rgba(0,174,239,.2);z-index:3}
+.xh-pin{position:absolute;top:var(--y);left:var(--x);max-width:78%;display:flex;align-items:center;gap:8px;opacity:0;transform:scale(.8);transition:.35s cubic-bezier(.2,1.4,.4,1);z-index:2}.xh-pin.on{opacity:1;transform:none}
+.xh-pin b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 0 0 6px rgba(255,107,90,.25);animation:xhpulse 1.6s infinite}
+.xh-pin.md b{background:#FFC14A;color:#2A1A00;box-shadow:0 0 0 6px rgba(255,193,74,.22)}
+.xh-pin span{background:rgba(8,16,30,.94);border:1px solid rgba(255,107,90,.5);border-radius:10px;padding:6px 10px;font-weight:600;font-size:13px;line-height:1.3}.xh-pin small{display:block;color:#FFB3A8;font:500 11.5px ui-monospace,Menlo,monospace}
+@keyframes xhpulse{50%{box-shadow:0 0 0 11px rgba(255,107,90,0)}}
+.xh-tagx{position:absolute;top:12px;right:12px;z-index:4;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:rgba(8,16,30,.85);border:1px solid var(--line);color:var(--dim);padding:4px 8px;border-radius:7px}
+.xh-tagx.live{color:var(--brand);border-color:rgba(0,174,239,.5)}.xh-tagx.live::before{content:"● ";animation:xhblink 1s infinite}
+@keyframes xhblink{50%{opacity:.3}}
+.xh-status{position:absolute;left:12px;bottom:12px;right:12px;z-index:4;background:rgba(8,16,30,.9);border:1px solid rgba(0,174,239,.35);border-radius:12px;padding:10px 12px;font:600 13px ui-monospace,Menlo,monospace;color:#BFE9FF;display:none}
+.xh-status.on{display:block}
+/* first look results */
+.xh-res{display:flex;flex-direction:column;gap:10px}
+.xh-res h2{margin:0;font-size:20px}.xh-res .hint{margin:0}
+.xh-f{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.xh-f i{grid-row:span 2;align-self:start;margin-top:2px;width:10px;height:10px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 4px rgba(255,122,107,.18)}.xh-f.md i{background:#FFC14A;box-shadow:0 0 0 4px rgba(255,193,74,.18)}.xh-f.lo i{background:var(--dim)}
+.xh-f small{font:700 11px ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}.xh-f b{font-size:15px;line-height:1.35}
+.xh-lock{border:1px dashed #2A3A55;border-radius:14px;padding:12px 14px}.xh-lock p{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.xh-lock ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}@media (max-width:560px){.xh-lock ul{grid-template-columns:1fr}}
+.xh-lock li{font-size:13.5px;color:var(--dim);display:flex;gap:8px;align-items:center}.xh-lock li::before{content:"🔒";font-size:12px}
+.xh-lock li em{font-style:normal;filter:blur(3.5px);user-select:none;color:var(--muted)}
+/* findings wall */
+.xh-wall{margin:30px 0 8px}.xh-wall h2{font-size:clamp(24px,3vw,34px);margin:6px 0 6px}.xh-wall>p{color:var(--muted);margin:0 0 16px}
+.xh-lanes{display:flex;flex-direction:column;gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);overflow:hidden}
+.xh-lane{display:flex;gap:12px;width:max-content;animation:xhlane 52s linear infinite}.xh-lane.rev{animation-duration:64s;animation-direction:reverse}.xh-lanes:hover .xh-lane{animation-play-state:paused}
+@keyframes xhlane{to{transform:translateX(-50%)}}
+.xh-fc{width:310px;border:1px solid var(--line);background:rgba(12,20,34,.9);border-radius:16px;padding:14px 16px;flex:none}.xh-fc .w{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--dim)}.xh-fc .t{font-weight:700;font-size:16px;line-height:1.3;margin:6px 0}.xh-fc .t b{color:var(--bad)}.xh-fc .s{font-size:12.5px;color:var(--muted)}
+.xh-fc .k{display:inline-block;font:700 10.5px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:6px;background:rgba(255,122,107,.14);color:#FFB3A8;margin-top:4px}
+@media (max-width:600px){.xh-stage{height:380px}.xh-pd{gap:10px}.xh-pin{left:4%!important}.xh-pin span{font-size:12px;padding:5px 8px}.xh-url .pre{display:none}.xh-url button{padding:12px;font-size:14px}.xh-fc{width:265px}}
+@media (prefers-reduced-motion:reduce){.xh-lane{animation:none}.xh-pin b{animation:none}}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Store X-Ray", "url": "https://assistaa.com/xray", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com/"}, "description": "Free scan of a Shopify store: products, policies, offers and Google readiness, with a fix plan."}</script>
@@ -230,11 +281,25 @@ footer a{color:var(--muted);text-decoration:none}
 <div class="grid">
   <section>
     <div class="eyebrow">Free Store X-Ray</div>
-    <h1 id="h1">Your whole store, X-rayed in a minute.</h1>
-    <p class="sub" id="sub">Every product, policy and offer checked, the way shoppers, PayPal and Google see your store. No app to install, no access needed.</p>
+    <h1 id="h1">See what your store <em>hides</em>.</h1>
+    <p class="sub" id="sub">Products that never sold, Google searches you miss, payment gaps, takedown risks. Paste your store link: first findings in seconds. No app, no access.</p>
+
+    <!-- step 0: first look (no code needed) -->
+    <form id="fPeek" novalidate style="margin:6px 0 4px;max-width:560px">
+      <div class="xh-url"><span class="pre">https://</span><input id="peekStore" name="peekStore" placeholder="yourstore.com" autocomplete="url" inputmode="url" aria-label="Your store link" required><button id="b0" type="submit">X-ray my store</button></div>
+      <div class="msg err" id="m0" role="alert" style="margin-top:10px"></div>
+      <div class="xh-trust"><span>13 checks</span><span>first findings in seconds</span><span>0 access needed</span></div>
+    </form>
+
+    <!-- step 0b: first look results -->
+    <div class="xh-res hidden" id="xhRes" aria-live="polite" style="margin-top:14px">
+      <div id="xhFind"></div>
+      <div class="xh-lock"><p><b style="color:var(--ink)">Unlock the full X-Ray</b>: every product read, all 13 checks, and what to fix first.</p><ul id="xhLocked"></ul></div>
+    </div>
 
     <!-- step 1: details -->
-    <form class="card form" id="fStart" novalidate>
+    <form class="card form hidden" id="fStart" novalidate>
+      <div><b style="font-size:18px">Where should we send your full X-Ray?</b><p class="hint" style="margin:4px 0 0">It reads every product and runs all 13 checks in about a minute. We verify it's you, so the report only goes to the store's real owner.</p></div>
       <div class="fld"><label for="store">Store link</label><input id="store" name="store" placeholder="yourstore.com" autocomplete="url" inputmode="url" required></div>
       <div class="fld"><label id="lSeg">Send my report to</label>
         <div class="seg" role="radiogroup" aria-labelledby="lSeg">
@@ -247,7 +312,7 @@ footer a{color:var(--muted);text-decoration:none}
       <button type="button" class="linkbtn" id="addOther" style="align-self:flex-start">+ Also send it to WhatsApp (optional)</button>
       <div class="msg err" id="m1" role="alert"></div>
       <button class="btn btn-primary" id="b1" type="submit" style="height:52px;font-size:16px">Send my code →</button>
-      <p class="hint" style="text-align:center;margin:0">1 free full scan per store and per person · we only read what your store shows the public</p>
+      <p class="hint" style="text-align:center;margin:0">1 free full scan per store and per person · we only read what your store shows the public · <button type="button" class="linkbtn" id="xhOther">X-ray another store</button></p>
     </form>
 
     <!-- step 2: code -->
@@ -287,7 +352,14 @@ footer a{color:var(--muted);text-decoration:none}
   </section>
 
   <section>
-    <div class="card con" id="con">
+    <div class="xh-stage" id="xhStage" aria-hidden="true">
+      <div class="xh-shop"><div class="xh-bar"><i></i><i></i><i></i><span>yourstore.com/products/crossbody-bag</span></div><div class="xh-pd"><div class="xh-ph"></div><div class="xh-info"><div class="xh-l1"></div><div class="xh-l2"></div><div class="xh-price">€59.95</div><div class="xh-stars">★★★★☆ <small>164 reviews</small></div><div class="xh-cart">Add to cart</div><div class="xh-pays"><b>Visa</b><b>Mastercard</b><b>Shop Pay</b></div></div></div></div>
+      <div class="xh-x" id="xhX"><div class="xh-shop"><div class="xh-bar"><i></i><i></i><i></i><span id="xhDom">yourstore.com/products/crossbody-bag</span></div><div class="xh-pd"><div class="xh-ph"></div><div class="xh-info"><div class="xh-l1"></div><div class="xh-l2"></div><div class="xh-price">€59.95</div><div class="xh-stars">★★★★☆</div><div class="xh-cart">Add to cart</div><div class="xh-pays"><b>Visa</b><b>Mastercard</b><b>Shop Pay</b></div></div></div></div><div id="xhPins"></div></div>
+      <div class="xh-beam" id="xhBeam"></div>
+      <span class="xh-tagx" id="xhTag">EXAMPLE</span>
+      <div class="xh-status" id="xhStatus"></div>
+    </div>
+    <div class="card con hidden" id="con">
       <span class="tag" id="tag">Sample</span>
       <div class="con-h"><span id="cDom">yourstore.com</span><span class="live"><i></i><em id="cState" style="font-style:normal">sample report</em></span></div>
       <div class="bar"><i id="cBar"></i></div>
@@ -301,6 +373,13 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="pd"><b>NEXT · PRODUCT DOCTOR</b><span>Connect your store and we fix what the X-Ray finds: tags, collections, size charts and titles, starting with the products you run ads on.</span></div>
   </section>
 </div>
+
+<section class="xh-wall" aria-label="Real findings from X-Rays">
+  <div class="eyebrow">Real findings from real stores</div>
+  <h2>What would we find in yours?</h2>
+  <p>From X-Rays we ran this week. Store names hidden.</p>
+  <div class="xh-lanes"><div class="xh-lane" id="xhLane1"></div><div class="xh-lane rev" id="xhLane2"></div></div>
+</section>
 
 <div class="eyebrow" style="color:var(--dim)">What you get</div>
 <div class="gets">
@@ -392,6 +471,118 @@ $('fStart').addEventListener('submit', async e => {
   } catch { msg($('m1'), 'We could not reach the scanner. Check your connection and try again.'); }
   finally { b.disabled = false; b.textContent = via === 'email' ? 'Send my code →' : 'Continue on WhatsApp →'; }
 });
+/* ---------- Hero: scanner beam + first look (18 Dec 2026) ---------- */
+const XH = (() => {
+  const st = $('xhStage'), xr = $('xhX'), pinsBox = $('xhPins');
+  let p = 0, speed = 1, raf = 0, last = 0, hold = 0, mode = 'demo';
+  const DEMO = [
+    ['hi', 'Listed 93 days, never sold', '1,046 more like it', '0.24', '8%'],
+    ['md', 'No Klarna at checkout', 'Germany expects it', '0.44', '52%'],
+    ['hi', '31 bad reviews this month', 'Trustpilot 3.8', '0.64', '6%'],
+    ['md', '0 of 45 boots say "Wechselfußbett"', 'Google suggests it', '0.84', '40%'],
+  ];
+  const pinHTML = (sev, t, s, at, x, i) => `<div class="xh-pin ${sev === 'hi' ? '' : 'md'}" style="--y:${(+at * 100 - 6).toFixed(0)}%;--x:${x}" data-at="${at}"><b>!</b><span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></div>`;
+  const setPins = list => { pinsBox.innerHTML = list.map((d, i) => pinHTML(...d, i)).join(''); };
+  setPins(DEMO);
+  const set = v => {
+    p = v; const pc = (v * 100).toFixed(2) + '%';
+    xr.style.setProperty('--p', pc); $('xhBeam').style.setProperty('--p', pc);
+    pinsBox.querySelectorAll('.xh-pin').forEach(e => e.classList.toggle('on', v >= +e.dataset.at));
+  };
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (hold > 0) { hold -= dt; if (hold <= 0) p = 0; }
+    else {
+      p = Math.min(1, p + dt / (4200 / speed));
+      if (p >= 1) { if (mode === 'done') { set(1); raf = 0; last = 0; return; } hold = mode === 'scan' ? 200 : 2600; }
+    }
+    set(p); raf = requestAnimationFrame(tick);
+  };
+  if (reduce) set(1); else raf = requestAnimationFrame(tick);
+  const status = t => { const s = $('xhStatus'); s.textContent = t; s.classList.toggle('on', !!t); };
+  return {
+    scan(domain) {
+      mode = 'scan'; speed = 1.8; pinsBox.innerHTML = '';
+      $('xhDom').textContent = `${domain}/products/…`; $('xhTag').textContent = 'X-RAYING'; $('xhTag').classList.add('live');
+      const lines = [`Opening ${domain}…`, 'Reading your first 250 products…', 'Checking your best-selling order…', 'Reading what customers say on Trustpilot…', 'Checking payment methods per country…', 'Almost there…'];
+      let i = 0; status(lines[0]); clearInterval(this._t); this._t = setInterval(() => { i = Math.min(lines.length - 1, i + 1); status(lines[i]); }, 1500);
+      if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); }
+    },
+    done(findings, domain) {
+      clearInterval(this._t); status('');
+      const slots = [['0.22', '6%'], ['0.46', '30%'], ['0.70', '10%']];
+      setPins(findings.slice(0, 3).map((f, i) => [f.sev, f.title.length > 70 ? f.title.slice(0, 68) + '…' : f.title, f.area, slots[i][0], slots[i][1]]));
+      $('xhTag').textContent = 'FIRST LOOK · ' + domain.toUpperCase(); $('xhTag').classList.remove('live');
+      mode = 'done'; speed = 1.4; p = 0; hold = 0; if (reduce) set(1); else if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+    },
+    fail() { clearInterval(this._t); status(''); mode = 'demo'; speed = 1; setPins(DEMO); $('xhTag').textContent = 'EXAMPLE'; $('xhTag').classList.remove('live'); $('xhDom').textContent = 'yourstore.com/products/crossbody-bag'; },
+    hide() { st.classList.add('hidden'); cancelAnimationFrame(raf); raf = 0; },
+  };
+})();
+
+const peekState = { domain: '' };
+$('fPeek').addEventListener('submit', async e => {
+  e.preventDefault();
+  const store = $('peekStore').value.trim();
+  if (!/\./.test(store)) { msg($('m0'), 'Enter your store address, like yourstore.com'); $('peekStore').setAttribute('aria-invalid', 'true'); return $('peekStore').focus(); }
+  $('peekStore').setAttribute('aria-invalid', 'false'); msg($('m0'), '');
+  const domain = store.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
+  const b = $('b0'); b.disabled = true; b.textContent = 'X-raying…';
+  XH.scan(domain);
+  if (innerWidth < 960) $('xhStage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  const t0 = Date.now();
+  try {
+    const r = await api({action: 'peek', store, device});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) {
+      XH.fail(); msg($('m0'), j.message || 'We couldn\'t read that store. Check the address and try again.');
+      if (j.error === 'blocked') $('m0').insertAdjacentHTML('beforeend', ' <a href="/#book">Book a call →</a>');
+      return;
+    }
+    const wait = Math.max(0, 2600 - (Date.now() - t0)); // let the beam do at least one pass
+    await new Promise(res => setTimeout(res, wait));
+    peekState.domain = j.domain;
+    XH.done(j.findings || [], j.domain);
+    const n = (j.findings || []).length, more = j.more || 0, secs = Math.max(1, Math.round((Date.now() - t0) / 1000));
+    $('h1').innerHTML = `We X-rayed <em>${esc(j.domain)}</em>.`;
+    $('sub').textContent = `First look done in ${secs} seconds, from ${fmt(j.products)} products. This is only the surface.`;
+    $('xhFind').innerHTML = n ? (j.findings.map(f => `<div class="xh-f ${f.sev}"><i></i><small>${esc(f.area)}</small><b>${esc(f.title)}</b></div>`).join('') + (more ? `<p class="hint">+ ${more} more found already, all in your full report.</p>` : ''))
+      : `<div class="xh-f lo"><i></i><small>Surface</small><b>No red flags on the surface. The deeper checks below are where most stores lose money.</b></div>`;
+    $('xhLocked').innerHTML = (j.locked || []).map(t => `<li><span>${esc(t)}</span></li>`).join('');
+    $('store').value = j.domain; $('store').closest('.fld').classList.add('hidden');
+    $('cDom').textContent = j.domain;
+    $('fPeek').classList.add('hidden'); $('xhRes').classList.remove('hidden'); $('fStart').classList.remove('hidden');
+    (via === 'email' ? $('email') : $('wa')).focus({preventScroll: true});
+    if (innerWidth < 960) $('xhRes').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  } catch {
+    XH.fail(); msg($('m0'), 'We could not reach the scanner. Check your connection and try again.');
+  } finally { b.disabled = false; b.textContent = 'X-ray my store'; }
+});
+$('xhOther').addEventListener('click', () => {
+  $('xhRes').classList.add('hidden'); $('fStart').classList.add('hidden'); $('fPeek').classList.remove('hidden');
+  $('store').closest('.fld').classList.remove('hidden'); XH.fail(); $('peekStore').select();
+  $('h1').innerHTML = 'See what your store <em>hides</em>.';
+});
+
+/* findings wall: real findings from test scans, store names hidden */
+(() => {
+  const F = [
+    ['German fashion store', 'Never sold', '<b>1,046</b> of 1,476 products have likely never sold', '242 of them listed 60+ days ago'],
+    ['Australian fashion store', 'Payments', 'No <b>Afterpay</b> shown in any of 4 countries', 'Australia\'s favourite way to pay'],
+    ['German fashion store', 'Missed searches', '0 of 45 ankle boots mention <b>"Wechselfußbett"</b>', 'Google suggests it to everyone'],
+    ['Fashion store', 'Takedown risk', '<b>5</b> products named after big fashion brands', 'a brand complaint can remove them'],
+    ['German fashion store', 'Reputation', '<b>31</b> one- and two-star reviews in 30 days', 'returns are the top complaint'],
+    ['Australian fashion store', 'Missed searches', '0 of 52 shoes mention <b>"arch support"</b>', 'or "wide feet", "plantar fasciitis"'],
+    ['German fashion store', 'Best sellers', '<b>4</b> of the top 10 sellers aren\'t on the homepage', 'they already sell; show them'],
+    ['Australian fashion store', 'Never sold', '<b>340</b> products with no sales yet', 'oldest listed in August'],
+    ['Large fashion brand', 'Reputation', '<b>0%</b> of bad reviews get a reply', 'tens of thousands of reviews, no answers'],
+    ['German fashion store', 'Next market', '<b>Switzerland</b> speaks your language', 'not in your shipping list yet'],
+  ];
+  const card = f => `<div class="xh-fc" aria-hidden="true"><div class="w">${f[0]}</div><span class="k">${f[1]}</span><div class="t">${f[2]}</div><div class="s">${f[3]}</div></div>`;
+  const a = F.filter((_, i) => i % 2 === 0).map(card).join(''), b = F.filter((_, i) => i % 2 === 1).map(card).join('');
+  $('xhLane1').innerHTML = a + a; $('xhLane2').innerHTML = b + b;
+})();
+
 /* ---------- Step 2b: verify on WhatsApp ---------- */
 function waVerify(j, wa){
   $('waGo').href = j.waLink; $('waNum').textContent = j.waNumber; $('waFrom').textContent = wa; $('waTxt').textContent = j.waText;
@@ -442,7 +633,7 @@ $('fCode').addEventListener('submit', async e => {
 
 /* ---------- Step 3: live scan (streamed) ---------- */
 async function runScan(token){
-  live = true; sampleTimers.forEach(clearTimeout);
+  live = true; sampleTimers.forEach(clearTimeout); XH.hide(); $('con').classList.remove('hidden'); $('xhRes').classList.add('hidden');
   $('fCode').classList.add('hidden'); $('fWaV').classList.add('hidden'); $('side').classList.remove('hidden');
   $('h1').textContent = 'Your X-Ray is running.'; $('sub').textContent = 'We\'re reading every product, policy and offer in your store right now.';
   $('tag').classList.add('hidden'); $('cState').textContent = 'scanning live';

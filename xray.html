@@ -873,9 +873,12 @@ function reportHTML(R){
   const mkLN = {en:'English', de:'German', fr:'French', nl:'Dutch', it:'Italian', es:'Spanish', sv:'Swedish', da:'Danish', pl:'Polish', pt:'Portuguese', cs:'Czech', ar:'Arabic', fi:'Finnish', no:'Norwegian', nb:'Norwegian'};
   const mkGaps = m => [!m.currency.ok && `prices in ${m.currency.shown}, not ${m.currency.local}`, !m.lang.ok && `in ${mkLN[m.lang.shown] || m.lang.shown}, not ${m.lang.want.map(l => mkLN[l] || l).join(' or ')}`, !m.pay.ok && `no ${m.pay.missing.slice(0, 2).join(' or ')} shown`, m.imprint === false && 'no Impressum page'].filter(Boolean);
   let mkTop = null, mkCommon = null;
+  const MK_BNPL = /klarna|afterpay|clearpay|zip|affirm|sezzle|scalapay|alma/i, MK_GONE = /sofort|giropay/i;
   if (MKd) {
     const c1 = {}, c2 = {};
-    MKd.markets.forEach(m => { if (!m.pay.ok && m.pay.missing[0]) c1[m.pay.missing[0]] = (c1[m.pay.missing[0]] || 0) + 1; m.pay.missing.forEach(p => c2[p] = (c2[p] || 0) + 1); });
+    // Everyday methods first; buy-now-pay-later (Klarna, Afterpay…) is never an automatic "turn it on" (Atiq, 18 Dec 2026).
+    // Discontinued methods (Sofort, Giropay) are dropped even from older reports.
+    MKd.markets.forEach(m => { const ms = m.pay.missing.filter(p => !MK_GONE.test(p)); const first = ms.find(p => !MK_BNPL.test(p)) || ms[0]; if (!m.pay.ok && first) c1[first] = (c1[first] || 0) + 1; ms.forEach(p => c2[p] = (c2[p] || 0) + 1); });
     mkTop = Object.entries(c1).sort((a, b) => b[1] - a[1])[0] || null;
     const c2s = Object.entries(c2).sort((a, b) => b[1] - a[1]);
     mkCommon = (mkTop ? c2s.find(e => e[0] !== mkTop[0] && e[1] >= 2) : c2s[0]) || null;
@@ -885,8 +888,8 @@ function reportHTML(R){
     <p class="rk-note" style="margin-top:0">What a shopper in each country you ship to sees: their currency, their language and the way they like to pay.</p>
     <p class="mkhl">Fully ready in <span>${mkReady} of ${MKd.markets.length}</span> ${MKd.markets.length === 1 ? 'country' : 'countries'} you ship to</p>
     <div class="mkbars">${MKd.markets.map(m => { const p = m.ok / m.checks, g = mkGaps(m); return `<div class="mkbar"><span><span class="cc">${esc(m.c)}</span>${esc(m.name)}</span><i><b style="width:${(p * 100).toFixed(0)}%;background:${p === 1 ? 'var(--good)' : p >= .6 ? '#FFC14A' : 'var(--bad)'}"></b></i><span>${m.ok}/${m.checks}</span>${g.length ? `<small>${esc(g.join(' · '))}</small>` : ''}</div>`; }).join('')}</div>
-    ${mkTop ? `<div class="mkgap"><h3>Biggest gap: no ${esc(mkTop[0])} shown</h3><p>Missing in ${mkTop[1]} of ${MKd.markets.length} countries. Shoppers there look for it at checkout and leave when it isn't there.</p><div class="fx" style="margin-top:8px;font-size:14px"><span class="svc">Store setup</span> Turn on ${esc(mkTop[0])}${mkCommon ? ` and ${esc(mkCommon[0])} (not shown in ${mkCommon[1]} countries)` : ''} in your payment settings.</div></div>`
-      : mkCommon && mkCommon[1] >= 1 ? `<div class="mkgap"><h3>Worth adding: ${esc(mkCommon[0])}</h3><p>Popular in ${mkCommon[1]} of your ${MKd.markets.length} countries, not shown on your store yet.</p></div>` : ''}
+    ${mkTop ? `<div class="mkgap"><h3>Biggest gap: no ${esc(mkTop[0])} shown</h3><p>Missing in ${mkTop[1]} of ${MKd.markets.length} countries. Shoppers there look for it at checkout.</p><div class="fx" style="margin-top:8px;font-size:14px"><span class="svc">Store setup</span> ${MK_BNPL.test(mkTop[0]) ? `${esc(mkTop[0])} is pay-later: approval isn't automatic and it can raise disputes. Add it once delivery times and refunds run smoothly.` : `Turn on ${esc(mkTop[0])} in your payment settings.`}${mkCommon && !MK_BNPL.test(mkCommon[0]) ? ` ${esc(mkCommon[0])} is also missing in ${mkCommon[1]} countries.` : ''}</div></div>`
+      : mkCommon && mkCommon[1] >= 1 ? `<div class="mkgap"><h3>${MK_BNPL.test(mkCommon[0]) ? 'Later, maybe' : 'Worth adding'}: ${esc(mkCommon[0])}</h3><p>Popular in ${mkCommon[1]} of your ${MKd.markets.length} countries, not shown on your store yet.${MK_BNPL.test(mkCommon[0]) ? ' It\'s pay-later: approval isn\'t automatic and it can raise disputes, so add it only once delivery times and refunds run smoothly.' : ''}</p></div>` : ''}
     ${(MKd.expand || []).length ? `<div class="mkexp"><b>Next market:</b> ${MKd.expand.map(e => esc(e.name)).join(', ')}. ${esc(String(MKd.expand[0].why).split(':')[0])}, so your store and listings already work there. <span class="svc">Store setup</span></div>` : ''}
     <p class="rk-note">Payment methods are the ones your store shows; checkout may offer more. Language and currency are what Shopify serves to a visitor from that country.</p></div>`;
   const P = R.preview;

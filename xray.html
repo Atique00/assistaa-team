@@ -151,6 +151,9 @@ details.bl .issues{padding-bottom:12px}
 .vit .warn i{background:#FFC14A}.vit .bad i{background:#FF6B5A;box-shadow:0 0 10px #FF6B5A}
 .hc{display:flex;flex-direction:column;gap:10px}.hc>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02)}.hc>div.hi{border-color:rgba(255,107,90,.4);background:rgba(255,107,90,.04)}
 .hc h3{margin:6px 0 0;font:600 15.5px/1.4 var(--f-body)}.hc p{margin:6px 0 0;color:var(--muted);font-size:14px}.hc .fx{margin-top:8px;font-size:14px}.hc .fx b{color:var(--brand);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}.kpi small{color:var(--dim);font-size:12.5px;display:block}.kpi strong{font:800 28px/1.1 var(--f-display)}.kpi span{color:var(--muted);font-size:12.5px;display:block}.kpi.bad strong{color:var(--bad)}.kpi.good strong{color:var(--good)}
+.rank{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}.rank li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}.rank .n{font:800 22px var(--f-display);color:var(--signal)}.rank .n small{display:block;font:500 10.5px var(--f-body);color:var(--dim)}.rank b{font-size:14.5px}
+.rank .q{font-style:italic;color:var(--muted);font-size:13.5px;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}.rank .fix{font-size:13.5px}.svc{display:inline-block;font:700 10.5px var(--f-mono);padding:3px 7px;border-radius:6px;background:rgba(0,174,239,.14);color:#8FDCFF;margin-right:4px}
 .hok{padding:16px 18px;border-radius:14px;border:1px solid rgba(60,213,138,.35);background:rgba(60,213,138,.06);color:#9EF2C6;font-weight:600}
 .apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.apps span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.apps small{color:var(--dim);margin-left:6px}.apps .dup{border-color:rgba(255,193,74,.5);background:rgba(255,193,74,.07)}
 .rk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -430,7 +433,7 @@ async function runScan(token){
   bar(.03); think('Starting your X-Ray…');
   if (innerWidth < 960) $('con').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const rows = {}; let k = 0, total = 0;
-  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health'];
+  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation'];
   const handle = ev => {
     if (ev.type === 'hello') $('cDom').textContent = ev.domain;
     if (ev.type === 'step' && ev.state === 'run') {
@@ -526,6 +529,17 @@ function reportHTML(R){
     <div class="vit">${VIT.map(([l, k]) => `<div class="${hStat(k)}"><i></i>${l}</div>`).join('')}</div>
     ${hProbs.length ? `<div class="hc">${hProbs.map(c => `<div class="${c.sev}"><span class="sev ${c.sev}">${SEV[c.sev]}</span><h3>${esc(c.title)}</h3><p>${esc(c.why)}</p>${rex(c)}<div class="fx"><b>Fix:</b> ${esc(c.fix)}</div></div>`).join('')}</div>` : `<div class="hok">✓ No $0 prices, no broken links, no duplicate apps, tracking installed once. Nothing to fix here.</div>`}
     ${(HK.apps || []).length ? `<div style="margin-top:16px"><b style="font-size:14px">Apps we found on your store (${HK.apps.length})</b><div class="apps">${HK.apps.map(a => `<span class="${dupApps.has(a.name) ? 'dup' : ''}">${esc(a.name)}<small>${esc(a.cat)}</small></span>`).join('')}</div></div>` : ''}</div>` : '';
+  // Reputation (layout C, Atiq 18 Dec 2026): four key numbers, then complaints ranked with a real review line.
+  const RP = R.reputation && !R.reputation.blocked ? R.reputation : null;
+  const rpLow = RP && RP.found ? RP.recent?.low ?? 0 : 0, rpCap = RP && RP.found && rpLow >= (RP.lowRead || 0) && RP.lowRead >= 60;
+  const repSec = !RP ? '' : !RP.found ? `<div class="sec" id="reputation"><h2>No Trustpilot reviews found</h2><p class="rk-note" style="margin-top:0">New buyers who look this store up find no public reviews. Asking happy customers for a review after delivery builds trust fast.</p></div>`
+    : `<div class="sec" id="reputation"><h2>${RP.themes.length ? 'What customers complain about in public' : 'What customers say in public'}</h2>
+    <div class="kpis"><div class="kpi"><small>Trustpilot score</small><strong>${RP.trust}</strong><span>from ${fmt(RP.total)} reviews</span></div>
+    <div class="kpi ${RP.oneStarShare >= 20 ? 'bad' : ''}"><small>1★ share</small><strong>${RP.oneStarShare}%</strong><span>of all reviews</span></div>
+    <div class="kpi ${rpLow >= 10 ? 'bad' : ''}"><small>Bad reviews, last 30 days</small><strong>${rpLow}${rpCap ? '+' : ''}</strong><span>1–2★ reviews</span></div>
+    ${RP.replyRate != null ? `<div class="kpi ${RP.replyRate >= 80 ? 'good' : RP.replyRate < 30 ? 'bad' : ''}"><small>Replies to bad reviews</small><strong>${RP.replyRate}%</strong><span>${RP.replyRate >= 80 ? 'great, keep it up' : RP.replyRate < 30 ? 'most go unanswered' : 'some go unanswered'}</span></div>` : `<div class="kpi"><small>Replies to bad reviews</small><strong>—</strong><span>no bad reviews read</span></div>`}</div>
+    ${RP.themes.length ? `<ol class="rank">${RP.themes.map(t => `<li><div class="n">${t.share}%<small>of bad reviews</small></div><div><b>${esc(t.label)}</b>${t.quotes?.[0] ? `<p class="q">“${esc(t.quotes[0].text)}”</p>` : ''}<div class="fix"><span class="svc">${esc(t.service)}</span> ${esc(t.fix)}</div></div></li>`).join('')}</ol>` : `<div class="hok" style="margin-top:14px">✓ No repeated complaint in the newest bad reviews.</div>`}
+    <p class="rk-note">Public Trustpilot reviews only (newest ${fmt(RP.lowRead || 0)} bad reviews read). <a href="${esc(RP.url)}" target="_blank" rel="noopener">See them on Trustpilot</a>. Connect your help desk to see every complaint, not just the public ones.</p></div>`;
   const P = R.preview;
   const preview = P ? `<div class="sec"><h2>One of your products, fixed</h2><div class="card ba">
     ${P.image ? `<img src="${esc(P.image.replace(/width=\d+/, 'width=400'))}" alt="">` : '<i></i>'}
@@ -546,6 +560,7 @@ function reportHTML(R){
   ${buckets}
   ${riskSec}
   ${healthSec}
+  ${repSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

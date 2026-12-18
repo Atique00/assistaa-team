@@ -164,6 +164,13 @@ details.bl .issues{padding-bottom:12px}
 .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}.gs .g{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.02)}.gs .g p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.gs .g p b{color:var(--ink)}
 .sbar{display:flex;align-items:center;gap:10px;background:#fff;color:#202124;border-radius:999px;padding:9px 14px;font:500 14px var(--f-body);box-shadow:0 1px 6px rgba(0,0,0,.3);overflow:hidden}.sbar svg{flex:none}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hidl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hidl li{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,193,74,.45);color:#FFD98A}
+.cc{display:inline-flex;align-items:center;justify-content:center;width:34px;height:24px;border-radius:6px;background:#132036;border:1px solid var(--line);font:700 11.5px var(--f-mono);color:var(--ink);flex:none}
+.mkhl{font:800 28px/1.15 var(--f-display);margin:0}.mkhl span{color:#FFC14A}
+.mkbars{display:flex;flex-direction:column;gap:9px;margin-top:14px}.mkbar{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}.mkbar>span:first-child{display:flex;align-items:center;gap:8px;font-weight:600}.mkbar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.mkbar i b{display:block;height:100%;border-radius:5px}.mkbar>span:last-child{font:700 12.5px var(--f-mono);color:var(--muted);text-align:right}
+.mkbar small{grid-column:2/4;color:var(--dim);font-size:12.5px;margin-top:-4px}
+@media (max-width:600px){.mkbar{grid-template-columns:120px minmax(0,1fr) 40px}}
+.mkgap{margin-top:16px;border:1px solid rgba(255,193,74,.4);background:rgba(255,193,74,.06);border-radius:16px;padding:16px}.mkgap h3{margin:0;font:700 17px var(--f-display)}.mkgap p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.mkexp{margin-top:12px;border:1px dashed rgba(0,174,239,.45);border-radius:14px;padding:12px 14px;background:rgba(0,174,239,.05);font-size:14px}.mkexp b{color:var(--brand)}
 .hok{padding:16px 18px;border-radius:14px;border:1px solid rgba(60,213,138,.35);background:rgba(60,213,138,.06);color:#9EF2C6;font-weight:600}
 .apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.apps span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.apps small{color:var(--dim);margin-left:6px}.apps .dup{border-color:rgba(255,193,74,.5);background:rgba(255,193,74,.07)}
 .rk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -443,7 +450,7 @@ async function runScan(token){
   bar(.03); think('Starting your X-Ray…');
   if (innerWidth < 960) $('con').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const rows = {}; let k = 0, total = 0;
-  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation','sellers','searches'];
+  const STEPS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation','sellers','searches','markets'];
   const handle = ev => {
     if (ev.type === 'hello') $('cDom').textContent = ev.domain;
     if (ev.type === 'step' && ev.state === 'run') {
@@ -581,6 +588,27 @@ function reportHTML(R){
     ${msMissed.length ? `<div class="gs">${msMissed.map(r => `<div class="g"><div class="sbar">${msG}<span>${esc(r.q)}</span></div><p><b>0 of your ${fmt(r.s.products)} ${esc(msCat(r.s))}</b> mention it.</p><div class="fx" style="font-size:13.5px;margin-top:6px"><span class="svc">Listings</span> Add it to titles and tags where products fit; otherwise it's a product gap to fill.</div></div>`).join('')}</div>` : ''}
     ${msHidden.length ? `<p style="margin:16px 0 0;font-size:14px"><b>Only in descriptions</b> <span style="color:var(--muted)">(move these into titles and tags):</span></p><ul class="hidl">${msHidden.map(r => `<li title="${r.inText} of ${r.s.products} products mention it below the title">${esc(r.q)}</li>`).join('')}</ul>` : ''}
     <p class="rk-note">Google suggestions, not exact search volumes. Connect Google Search Console to see how often each one brings people to you.</p></div>`;
+  // Market readiness (layout C, Atiq 18 Dec 2026): headline, one bar per country, the one change that fixes the most countries.
+  const MKd = R.markets && R.markets.found && (R.markets.markets || []).length ? R.markets : null;
+  const mkLN = {en:'English', de:'German', fr:'French', nl:'Dutch', it:'Italian', es:'Spanish', sv:'Swedish', da:'Danish', pl:'Polish', pt:'Portuguese', cs:'Czech', ar:'Arabic', fi:'Finnish', no:'Norwegian', nb:'Norwegian'};
+  const mkGaps = m => [!m.currency.ok && `prices in ${m.currency.shown}, not ${m.currency.local}`, !m.lang.ok && `in ${mkLN[m.lang.shown] || m.lang.shown}, not ${m.lang.want.map(l => mkLN[l] || l).join(' or ')}`, !m.pay.ok && `no ${m.pay.missing.slice(0, 2).join(' or ')} shown`, m.imprint === false && 'no Impressum page'].filter(Boolean);
+  let mkTop = null, mkCommon = null;
+  if (MKd) {
+    const c1 = {}, c2 = {};
+    MKd.markets.forEach(m => { if (!m.pay.ok && m.pay.missing[0]) c1[m.pay.missing[0]] = (c1[m.pay.missing[0]] || 0) + 1; m.pay.missing.forEach(p => c2[p] = (c2[p] || 0) + 1); });
+    mkTop = Object.entries(c1).sort((a, b) => b[1] - a[1])[0] || null;
+    const c2s = Object.entries(c2).sort((a, b) => b[1] - a[1]);
+    mkCommon = (mkTop ? c2s.find(e => e[0] !== mkTop[0] && e[1] >= 2) : c2s[0]) || null;
+  }
+  const mkReady = MKd ? MKd.markets.filter(m => m.ok === m.checks).length : 0;
+  const marketsSec = !MKd ? '' : `<div class="sec" id="markets"><h2>Ready to sell in each country?</h2>
+    <p class="rk-note" style="margin-top:0">What a shopper in each country you ship to sees: their currency, their language and the way they like to pay.</p>
+    <p class="mkhl">Fully ready in <span>${mkReady} of ${MKd.markets.length}</span> ${MKd.markets.length === 1 ? 'country' : 'countries'} you ship to</p>
+    <div class="mkbars">${MKd.markets.map(m => { const p = m.ok / m.checks, g = mkGaps(m); return `<div class="mkbar"><span><span class="cc">${esc(m.c)}</span>${esc(m.name)}</span><i><b style="width:${(p * 100).toFixed(0)}%;background:${p === 1 ? 'var(--good)' : p >= .6 ? '#FFC14A' : 'var(--bad)'}"></b></i><span>${m.ok}/${m.checks}</span>${g.length ? `<small>${esc(g.join(' · '))}</small>` : ''}</div>`; }).join('')}</div>
+    ${mkTop ? `<div class="mkgap"><h3>Biggest gap: no ${esc(mkTop[0])} shown</h3><p>Missing in ${mkTop[1]} of ${MKd.markets.length} countries. Shoppers there look for it at checkout and leave when it isn't there.</p><div class="fx" style="margin-top:8px;font-size:14px"><span class="svc">Store setup</span> Turn on ${esc(mkTop[0])}${mkCommon ? ` and ${esc(mkCommon[0])} (not shown in ${mkCommon[1]} countries)` : ''} in your payment settings.</div></div>`
+      : mkCommon && mkCommon[1] >= 1 ? `<div class="mkgap"><h3>Worth adding: ${esc(mkCommon[0])}</h3><p>Popular in ${mkCommon[1]} of your ${MKd.markets.length} countries, not shown on your store yet.</p></div>` : ''}
+    ${(MKd.expand || []).length ? `<div class="mkexp"><b>Next market:</b> ${MKd.expand.map(e => esc(e.name)).join(', ')}. ${esc(String(MKd.expand[0].why).split(':')[0])}, so your store and listings already work there. <span class="svc">Store setup</span></div>` : ''}
+    <p class="rk-note">Payment methods are the ones your store shows; checkout may offer more. Language and currency are what Shopify serves to a visitor from that country.</p></div>`;
   const P = R.preview;
   const preview = P ? `<div class="sec"><h2>One of your products, fixed</h2><div class="card ba">
     ${P.image ? `<img src="${esc(P.image.replace(/width=\d+/, 'width=400'))}" alt="">` : '<i></i>'}
@@ -604,6 +632,7 @@ function reportHTML(R){
   ${repSec}
   ${sellersSec}
   ${searchesSec}
+  ${marketsSec}
   <div class="sec"><h2>Your numbers</h2><div class="tiles" style="margin-top:0">
     <div class="tile"><small>Products checked</small><strong>${fmt(n)}</strong><span>${n ? 'whole catalog' : 'catalog not public'}</span></div>
     <div class="tile" style="animation-delay:.05s"><small>Size charts</small><strong>${sc}</strong><span>${L.sizeProducts ? (L.sizingApp ? 'size chart on product pages' : `${fmt(L.sizeMissing)} sized products missing one`) : 'no sized products'}</span></div>

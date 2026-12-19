@@ -312,6 +312,26 @@ footer a{color:var(--muted);text-decoration:none}
 .nx-who{font:700 10.5px var(--f-mono);border-radius:6px;padding:2px 6px;white-space:nowrap;align-self:start}.nx-who.you{color:var(--good);background:rgba(60,213,138,.12)}.nx-who.us{color:var(--accent);background:rgba(0,174,239,.12)}.nx-cost{font:700 13px var(--f-mono);white-space:nowrap;align-self:start}
 .nx-sum{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .nx-tot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;border:1px solid rgba(0,174,239,.35);border-radius:16px;padding:16px 18px;background:linear-gradient(90deg,rgba(0,174,239,.08),rgba(124,92,255,.06))}.nx-tot b{font:800 28px var(--f-display);display:block}.nx-tot small{display:block;color:var(--muted);font-size:13px}.nx-btn{background:linear-gradient(90deg,var(--accent),#7c5cff);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px}
+
+/* Unlock bottom sheet (Atiq picked C, 19 Dec 2026) */
+.xh-unlock{margin-top:12px;width:100%;height:50px;font-size:16px}
+.xs-back{position:fixed;inset:0;z-index:90;background:rgba(3,6,12,.66);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.xs-back.on{opacity:1}
+.xs{position:relative;width:min(560px,100%);max-height:94vh;overflow:auto;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;background:#0C1422;padding:14px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.xs-back.on .xs{transform:none}
+.xs .grab{width:44px;height:5px;border-radius:3px;background:#2A3953;align-self:center}
+.xs-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.xs-prog{display:flex;flex-direction:column;gap:7px;padding-right:40px}
+.xs-prog .row1{display:flex;justify-content:space-between;gap:10px;font:600 12.5px ui-monospace,Menlo,monospace;color:var(--muted)}
+.xs-prog i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.xs-prog i b{display:block;height:100%;width:3%;background:linear-gradient(90deg,var(--brand),#7c5cff);transition:width .6s ease}
+.xs-prog.done i b{background:var(--good)}
+.xs-sum{border:1px solid rgba(60,213,138,.35);background:rgba(60,213,138,.06);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}.xs-sum b{color:var(--ink)}.xs-sum .a{color:var(--bad);font-weight:700}.xs-sum .s{color:var(--muted)}
+.xs h3{margin:0;font:800 22px/1.2 var(--f-display)}
+.xs form{display:flex;flex-direction:column;gap:14px}
+.xs-ph{display:grid;grid-template-columns:124px minmax(0,1fr);gap:8px}
+.xs-ph select{height:48px;border-radius:12px;border:1px solid #243149;background:rgba(5,9,18,.6);color:var(--ink);font:500 15px var(--f-body);padding:0 8px}
+.xs .card{border:0;background:none;padding:0;box-shadow:none}
+.xs .small{font-size:13px;color:var(--dim);text-align:center;margin:0}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Store X-Ray", "url": "https://assistaa.com/xray", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "Assistaa", "url": "https://assistaa.com/"}, "description": "Free scan of a Shopify store: products, policies, offers and Google readiness, with a fix plan."}</script>
@@ -341,7 +361,7 @@ footer a{color:var(--muted);text-decoration:none}
     <!-- step 0b: first look results -->
     <div class="xh-res hidden" id="xhRes" aria-live="polite" style="margin-top:14px">
       <div id="xhFind"></div>
-      <div class="xh-lock"><p><b style="color:var(--ink)">Unlock the full X-Ray</b>: every product read, all 13 areas, and what to fix first.</p><ul id="xhLocked"></ul></div>
+      <div class="xh-lock"><p><b style="color:var(--ink)" id="xhLock">The full X-Ray is running now</b>: every product read, all 13 areas, and what to fix first.</p><ul id="xhLocked"></ul><button type="button" class="btn btn-primary xh-unlock" id="xhUnlock">Unlock full report →</button></div>
     </div>
 
     <!-- step 1: details -->
@@ -383,6 +403,7 @@ footer a{color:var(--muted);text-decoration:none}
       <div class="wabox">On a computer without WhatsApp? Send this message to <b id="waNum"></b> from <b id="waFrom"></b>:<br><code id="waTxt"></code></div>
       <div class="row hint"><span class="spin" aria-hidden="true"></span><span id="waState">Waiting for your message…</span></div>
       <div class="msg" id="m3" role="alert"></div>
+      <div class="row hint hidden" id="waHelp"><span>Not arrived yet?</span><a class="linkbtn" id="waAgain" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><span id="waMailOr" class="hidden">·</span><button type="button" class="linkbtn hidden" id="waMail">Email me a code instead</button></div>
       <div class="row hint"><button type="button" class="linkbtn" id="edit2">Change details</button></div>
     </div>
 
@@ -462,6 +483,25 @@ document.querySelectorAll('.wg-vt button').forEach(x=>{const on=(x.dataset.v==='
 document.getElementById('wgGo').addEventListener('click',e=>{const i=document.getElementById('peekStore');if(i&&!i.closest('.hidden')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),450)}});
 })();
 </script>
+
+<!-- Unlock sheet -->
+<div class="xs-back hidden" id="xs" role="dialog" aria-modal="true" aria-labelledby="xsT">
+  <div class="xs" id="xsBox">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="xs-x" id="xsX" aria-label="Close">×</button>
+    <div class="xs-prog" id="xsProg" aria-live="polite"><div class="row1"><span id="xsPT">Your X-Ray is starting…</span><span id="xsEta"></span></div><i><b id="xsBar"></b></i></div>
+    <div class="xs-sum hidden" id="xsSum"></div>
+    <form id="fUnlock" novalidate>
+      <h3 id="xsT">Where should we send your full report?</h3>
+      <div class="fld"><label for="uEmail">Email</label><input id="uEmail" name="email" type="email" inputmode="email" placeholder="you@yourstore.com" autocomplete="email"></div>
+      <div class="fld"><label for="uWa">WhatsApp</label><div class="xs-ph"><select id="uCc" aria-label="Country code" autocomplete="tel-country-code"></select><input id="uWa" name="tel" type="tel" inputmode="tel" placeholder="Phone number" autocomplete="tel"></div></div>
+      <div class="msg err" id="m4" role="alert"></div>
+      <button class="btn btn-primary" id="b4" type="submit" style="height:52px;font-size:16px">Send my report →</button>
+      <p class="small">We send a code first, so only the store owner gets the report. Free, no app, no access.</p>
+    </form>
+    <div id="xsSteps"></div>
+  </div>
+</div>
 </main>
 
 <!-- ===== Full report (?r=token) ===== -->
@@ -618,13 +658,14 @@ $('fPeek').addEventListener('submit', async e => {
     const n = (j.findings || []).length, more = j.more || 0, secs = Math.max(1, Math.round((Date.now() - t0) / 1000));
     $('h1').innerHTML = `We X-rayed <em>${esc(j.domain)}</em>.`;
     $('sub').textContent = `First look done in ${secs} seconds, from ${fmt(j.products)} products. This is only the surface.`;
+    j.findings = (j.findings || []).slice(0, 3);
     $('xhFind').innerHTML = n ? (j.findings.map(f => `<div class="xh-f ${f.sev}"><i></i><small>${esc(f.area)}</small><b>${esc(f.title)}</b></div>`).join('') + (more ? `<p class="hint">+ ${more} more found already, all in your full report.</p>` : ''))
       : `<div class="xh-f lo"><i></i><small>Surface</small><b>No red flags on the surface. The deeper checks below are where most stores lose money.</b></div>`;
     $('xhLocked').innerHTML = (j.locked || []).map(t => `<li><span>${esc(t)}</span></li>`).join('');
     $('store').value = j.domain; $('store').closest('.fld').classList.add('hidden');
     $('cDom').textContent = j.domain;
-    $('fPeek').classList.add('hidden'); $('xhRes').classList.remove('hidden'); $('fStart').classList.remove('hidden');
-    (via === 'email' ? $('email') : $('wa')).focus({preventScroll: true});
+    $('fPeek').classList.add('hidden'); $('xhRes').classList.remove('hidden');
+    PRE.start(j.domain);
     if (innerWidth < 960) $('xhRes').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   } catch {
     XH.fail(); msg($('m0'), 'We could not reach the scanner. Check your connection and try again.');
@@ -659,28 +700,178 @@ $('xhOther').addEventListener('click', () => {
 function waVerify(j, wa){
   $('waGo').href = j.waLink; $('waNum').textContent = j.waNumber; $('waFrom').textContent = wa; $('waTxt').textContent = j.waText;
   $('fWaV').classList.remove('hidden'); msg($('m3'), ''); $('waState').textContent = 'Waiting for your message…';
+  $('waAgain').href = j.waLink; $('waHelp').classList.add('hidden'); clearTimeout(waHelpT);
+  const hasMail = !!$('uEmail').value.trim(); $('waMail').classList.toggle('hidden', !hasMail); $('waMailOr').classList.toggle('hidden', !hasMail);
+  waHelpT = setTimeout(() => $('waHelp').classList.remove('hidden'), 30000);
   const until = Date.now() + 20 * 60000; clearInterval(waPoll);
   waPoll = setInterval(async () => {
     if (Date.now() > until) { clearInterval(waPoll); return msg($('m3'), 'We didn\'t get your message. Tap “Change details” and try again.'); }
     try {
       const r = await api({action:'checkwa', id: reqId}); const k = await r.json().catch(() => ({}));
-      if (k.scanToken) { clearInterval(waPoll); $('fWaV').classList.add('hidden'); runScan(k.scanToken); }
+      if (k.scanToken) { clearInterval(waPoll); clearTimeout(waHelpT); $('fWaV').classList.add('hidden'); afterVerify(k.scanToken); }
       else if (!r.ok) { clearInterval(waPoll); msg($('m3'), k.message || 'Please start again.'); }
     } catch {}
   }, 3000);
 }
 $('waGo').addEventListener('click', () => { $('waState').textContent = 'Sent it? Checking for your message…'; });
-$('edit2').addEventListener('click', () => { clearInterval(waPoll); $('fWaV').classList.add('hidden'); $('fStart').classList.remove('hidden'); });
+$('edit2').addEventListener('click', () => { clearInterval(waPoll); clearTimeout(waHelpT); $('fWaV').classList.add('hidden'); $('fUnlock').classList.remove('hidden'); });
 function startResendTimer(){
-  resendAt = Date.now() + 45000; $('resend').disabled = true; clearInterval(rsTimer);
+  resendAt = Date.now() + 30000; $('resend').disabled = true; clearInterval(rsTimer);
   rsTimer = setInterval(() => { const s = Math.ceil((resendAt - Date.now()) / 1000); if (s <= 0) { clearInterval(rsTimer); $('rs').textContent = ''; $('resend').disabled = false; } else $('rs').textContent = `in 0:${String(s).padStart(2,'0')}`; }, 500);
 }
-$('edit').addEventListener('click', () => { $('fCode').classList.add('hidden'); $('fStart').classList.remove('hidden'); msg($('m2'), ''); });
+$('edit').addEventListener('click', () => { $('fCode').classList.add('hidden'); $('fUnlock').classList.remove('hidden'); msg($('m2'), ''); });
 $('resend').addEventListener('click', async () => {
   $('resend').disabled = true;
   const r = await api({action:'resend', id: reqId}); const j = await r.json().catch(() => ({}));
   if (r.ok) { msg($('m2'), `New code sent to ${j.sentTo}.`, 'ok'); startResendTimer(); } else { msg($('m2'), j.message || 'Could not send a new code.'); $('resend').disabled = false; }
 });
+
+/* ---------- Unlock flow (19 Dec 2026): background scan + bottom sheet ---------- */
+let waHelpT = null;
+const CC = [["US","🇺🇸",1],["GB","🇬🇧",44],["NL","🇳🇱",31],["DE","🇩🇪",49],["FR","🇫🇷",33],["BE","🇧🇪",32],["AT","🇦🇹",43],["CH","🇨🇭",41],["IE","🇮🇪",353],["ES","🇪🇸",34],["IT","🇮🇹",39],["PT","🇵🇹",351],["SE","🇸🇪",46],["DK","🇩🇰",45],["NO","🇳🇴",47],["FI","🇫🇮",358],["PL","🇵🇱",48],["CZ","🇨🇿",420],["GR","🇬🇷",30],["RO","🇷🇴",40],["HU","🇭🇺",36],["LU","🇱🇺",352],["AU","🇦🇺",61],["NZ","🇳🇿",64],["CA","🇨🇦",1],["MX","🇲🇽",52],["BR","🇧🇷",55],["AE","🇦🇪",971],["SA","🇸🇦",966],["QA","🇶🇦",974],["KW","🇰🇼",965],["IL","🇮🇱",972],["TR","🇹🇷",90],["BD","🇧🇩",880],["IN","🇮🇳",91],["PK","🇵🇰",92],["LK","🇱🇰",94],["SG","🇸🇬",65],["MY","🇲🇾",60],["PH","🇵🇭",63],["ID","🇮🇩",62],["TH","🇹🇭",66],["VN","🇻🇳",84],["HK","🇭🇰",852],["JP","🇯🇵",81],["KR","🇰🇷",82],["CN","🇨🇳",86],["ZA","🇿🇦",27],["NG","🇳🇬",234],["EG","🇪🇬",20],["MA","🇲🇦",212],["KE","🇰🇪",254]];
+const TZC = {"Europe/Amsterdam":"NL","Europe/Berlin":"DE","Europe/Busingen":"DE","Europe/Paris":"FR","Europe/Brussels":"BE","Europe/Vienna":"AT","Europe/Zurich":"CH","Europe/London":"GB","Europe/Dublin":"IE","Europe/Madrid":"ES","Atlantic/Canary":"ES","Europe/Rome":"IT","Europe/Lisbon":"PT","Europe/Stockholm":"SE","Europe/Copenhagen":"DK","Europe/Oslo":"NO","Europe/Helsinki":"FI","Europe/Warsaw":"PL","Europe/Prague":"CZ","Europe/Athens":"GR","Europe/Bucharest":"RO","Europe/Budapest":"HU","Europe/Luxembourg":"LU","Europe/Istanbul":"TR","Asia/Dhaka":"BD","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Asia/Karachi":"PK","Asia/Colombo":"LK","Asia/Dubai":"AE","Asia/Riyadh":"SA","Asia/Qatar":"QA","Asia/Kuwait":"KW","Asia/Jerusalem":"IL","Asia/Singapore":"SG","Asia/Kuala_Lumpur":"MY","Asia/Manila":"PH","Asia/Jakarta":"ID","Asia/Bangkok":"TH","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Asia/Hong_Kong":"HK","Asia/Tokyo":"JP","Asia/Seoul":"KR","Asia/Shanghai":"CN","Africa/Johannesburg":"ZA","Africa/Lagos":"NG","Africa/Cairo":"EG","Africa/Casablanca":"MA","Africa/Nairobi":"KE","Pacific/Auckland":"NZ","America/Mexico_City":"MX","America/Sao_Paulo":"BR"};
+const guessCountry = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+  if (TZC[tz]) return TZC[tz];
+  if (tz.startsWith('Australia/')) return 'AU';
+  if (tz.startsWith('America/')) return /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz) ? 'CA' : 'US';
+  const l = (navigator.language || '').split('-')[1]; // e.g. "de-AT"
+  return l && CC.some(c => c[0] === l.toUpperCase()) ? l.toUpperCase() : 'US';
+};
+$('uCc').innerHTML = CC.map(([c, f, d]) => `<option value="${c}">${f} +${d}</option>`).join('');
+$('uCc').value = guessCountry();
+// Browser autofill usually gives the full number (+49 151…): move the country part into the box.
+const splitPhone = () => {
+  const v = $('uWa').value.trim(); if (!/^(\+|00)/.test(v)) return;
+  const d = v.replace(/^00/, '').replace(/\D/g, '');
+  const hit = CC.map(c => [c[0], String(c[2])]).filter(([, k]) => d.startsWith(k)).sort((a, b) => b[1].length - a[1].length)[0];
+  if (!hit) return;
+  if (!(String(CC.find(c => c[0] === $('uCc').value)?.[2]) === hit[1])) $('uCc').value = hit[0];
+  $('uWa').value = d.slice(hit[1].length);
+};
+$('uWa').addEventListener('change', splitPhone); $('uWa').addEventListener('blur', splitPhone);
+const fullPhone = () => {
+  const v = $('uWa').value.trim(); if (!v) return '';
+  if (/^(\+|00)/.test(v)) return '+' + v.replace(/^00/, '').replace(/\D/g, '');
+  const dial = CC.find(c => c[0] === $('uCc').value)?.[2] || 1;
+  return '+' + dial + v.replace(/\D/g, '').replace(/^0+/, '');
+};
+
+// Background scan: free checks only; the page gets progress and counts, never findings.
+const PRE = (() => {
+  const KEYS = ['home','policies','catalog','titles','listings','offers','trust','risk','health','reputation','sellers','searches','markets'];
+  const st = { id: null, done: false, failed: false, pct: 0, t0: 0, res: null };
+  let resolveDone; st.promise = new Promise(r => resolveDone = r);
+  const doneSet = new Set(); let running = '';
+  const paint = () => {
+    if (st.done && st.res) {
+      const r = st.res; $('xsProg').classList.add('done'); $('xsBar').style.width = '100%';
+      $('xsPT').textContent = 'Scan done'; $('xsEta').textContent = '';
+      $('xsSum').classList.remove('hidden');
+      $('xsSum').innerHTML = r.total
+        ? `<b>Scan done: ${fmt(r.total)} thing${r.total === 1 ? '' : 's'} found.</b> <span class="a">${fmt(r.attention)} need${r.attention === 1 ? 's' : ''} your attention</span>${r.small ? `, <span class="s">${fmt(r.small)} ${r.small === 1 ? 'is a small thing' : 'are small things'} you can ignore</span>` : ''}.`
+        : '<b>Scan done.</b> <span class="s">Your store passed the main checks. The report shows the details.</span>';
+      return;
+    }
+    if (st.failed) { $('xsPT').textContent = 'We\'ll finish the scan when you unlock it'; $('xsEta').textContent = ''; return; }
+    const frac = Math.min(.97, (doneSet.size + (running ? .5 : 0)) / KEYS.length);
+    st.pct = Math.max(3, Math.round(frac * 100));
+    $('xsBar').style.width = st.pct + '%'; $('xsPT').textContent = `Your X-Ray is ${st.pct}% ready`;
+    const el = (Date.now() - st.t0) / 1000;
+    const left = frac > .08 ? el * (1 - frac) / frac : 180;
+    $('xsEta').textContent = left < 50 ? 'less than a minute left' : `about ${Math.round(left / 60) || 1} min left`;
+  };
+  const tick = setInterval(() => { if (st.t0 && !st.done && !st.failed) paint(); }, 2000);
+  const finish = ev => {
+    st.done = true; st.id = ev.pre; st.res = ev; paint(); resolveDone(true);
+    if (ev.takedown > 0) $('xhFind').insertAdjacentHTML('beforeend', `<div class="xh-f hi"><i></i><small>Takedown risk</small><b>${fmt(ev.takedown)} product${ev.takedown === 1 ? '' : 's'} could get a takedown notice. Which ones is in your report.</b></div>`);
+    const lk = $('xhLock'); if (lk) lk.textContent = 'The full X-Ray is ready';
+  };
+  return {
+    state: st,
+    async start(domain) {
+      st.t0 = Date.now(); paint();
+      try {
+        const r = await api({action: 'prescan', store: domain, device});
+        if (!r.ok || !r.body) { st.failed = true; paint(); return resolveDone(false); }
+        const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+        for (;;) {
+          const {done, value} = await rd.read(); if (done) break;
+          buf += dec.decode(value, {stream: true});
+          let i; while ((i = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
+            let ev; try { ev = JSON.parse(line); } catch { continue; }
+            if (ev.type === 'hello') st.id = ev.pre;
+            if (ev.type === 'step') { if (ev.state === 'run') running = ev.key; else { doneSet.add(ev.key); running = ''; } paint(); }
+            if (ev.type === 'done') finish(ev);
+            if (ev.type === 'error') { st.failed = true; paint(); }
+          }
+        }
+      } catch { st.failed = true; paint(); }
+      if (!st.done) { st.failed = true; paint(); resolveDone(false); }
+    },
+  };
+})();
+
+const openSheet = () => {
+  $('xs').classList.remove('hidden'); requestAnimationFrame(() => $('xs').classList.add('on'));
+  document.body.style.overflow = 'hidden';
+  if (!$('fUnlock').classList.contains('hidden')) setTimeout(() => $('uEmail').focus(), 350);
+};
+const closeSheet = () => { $('xs').classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => $('xs').classList.add('hidden'), 300); };
+$('xhUnlock').addEventListener('click', openSheet);
+$('xsX').addEventListener('click', closeSheet);
+$('xs').addEventListener('click', e => { if (e.target === $('xs')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('xs').classList.contains('hidden')) closeSheet(); });
+// The code steps live inside the sheet.
+$('xsSteps').append($('fCode'), $('fWaV'));
+
+$('fUnlock').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('uEmail').value.trim(); splitPhone(); const wa = fullPhone();
+  const badEmail = email && !/^\S+@\S+\.\S+$/.test(email), badWa = wa && wa.replace(/\D/g, '').length < 8;
+  $('uEmail').setAttribute('aria-invalid', !!badEmail); $('uWa').setAttribute('aria-invalid', !!badWa);
+  if (!email && !wa) return msg($('m4'), 'Add your email or WhatsApp number so we can send your report.'), $('uEmail').focus();
+  if (badEmail) return msg($('m4'), 'That email doesn\'t look right.'), $('uEmail').focus();
+  if (badWa) return msg($('m4'), 'That WhatsApp number looks too short.'), $('uWa').focus();
+  msg($('m4'), ''); const b = $('b4'); b.disabled = true; b.textContent = 'Sending…';
+  via = email ? 'email' : 'whatsapp'; other = !!(email && wa);
+  $('email').value = email; $('wa').value = wa;
+  try {
+    const r = await api({action: 'start', via, store: peekState.domain, email, whatsapp: wa, pre: PRE.state.id, device, source: new URLSearchParams(location.search).get('src') || document.referrer.slice(0, 60)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.id) {
+      msg($('m4'), j.message || 'Something went wrong. Please try again.');
+      if (['store_used','person_used','blocked','send_failed'].includes(j.error)) $('m4').insertAdjacentHTML('beforeend', ' <a href="/#book">Book a call →</a>');
+      return;
+    }
+    reqId = j.id; $('fUnlock').classList.add('hidden');
+    if (j.via === 'whatsapp') return waVerify(j, wa);
+    $('sentTo').textContent = `We sent it to ${j.sentTo}.`;
+    $('fCode').classList.remove('hidden'); startResendTimer(); boxes.forEach(x => x.value = ''); boxes[0].focus();
+  } catch { msg($('m4'), 'We could not reach the scanner. Check your connection and try again.'); }
+  finally { b.disabled = false; b.textContent = 'Send my report →'; }
+});
+// WhatsApp didn't come through: get the code by email instead (only when they gave an email).
+$('waMail').addEventListener('click', async () => {
+  $('waMail').disabled = true;
+  try {
+    const r = await api({action: 'resend', id: reqId}); const j = await r.json().catch(() => ({}));
+    if (!r.ok) { msg($('m3'), j.message || 'Could not send the code.'); return; }
+    clearInterval(waPoll); clearTimeout(waHelpT); $('fWaV').classList.add('hidden');
+    $('sentTo').textContent = `We sent it to ${j.sentTo}.`; $('fCode').classList.remove('hidden'); startResendTimer(); boxes[0].focus();
+  } finally { $('waMail').disabled = false; }
+});
+// Verified: wait for the background scan if it's still running, then show the full report building.
+async function afterVerify(token){
+  if (!PRE.state.done && !PRE.state.failed) {
+    $('fCode').classList.add('hidden'); $('fWaV').classList.add('hidden');
+    $('xsSum').classList.remove('hidden'); $('xsSum').innerHTML = '<b>Verified.</b> <span class="s">Finishing your scan, it opens here by itself.</span>';
+    await Promise.race([PRE.state.promise, new Promise(r => setTimeout(r, 6 * 60000))]);
+  }
+  closeSheet(); runScan(token);
+}
+
 /* code boxes */
 const boxes = [...$('codes').querySelectorAll('input')];
 boxes.forEach((inp, i) => {
@@ -698,7 +889,7 @@ $('fCode').addEventListener('submit', async e => {
   try {
     const r = await api({action:'verify', id: reqId, code}); const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.scanToken) { msg($('m2'), j.message || 'That code did not work.'); boxes.forEach(x => x.value = ''); boxes[0].focus(); return; }
-    runScan(j.scanToken);
+    afterVerify(j.scanToken);
   } catch { msg($('m2'), 'We could not reach the scanner. Try again.'); }
   finally { b.disabled = false; b.textContent = 'Verify and start scan →'; }
 });
